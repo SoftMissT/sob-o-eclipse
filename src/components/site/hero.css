@@ -1,0 +1,371 @@
+/* ───────────── Capa: pintura + atmosfera renderizada no Blender ─────────────
+   Camadas em public/hero/ (assets/hero/build_hero_layers.py).
+   Âncoras na pintura 1536x1024: anel em (1179.6, 234.2) px, raio 75.8 px;
+   ponto de fuga da rua em (1170, 720) px. Em % do palco:
+     anel  = 76.797% / 22.871%   ponto de fuga = 76.17% / 70.31%
+   Só transform e opacity animam. Sem suporte a animation-timeline ou com
+   movimento reduzido, a composição fica estática. */
+
+.site-hero {
+    view-timeline: --soe-hero block;
+}
+
+/* Viewport da capa: máscara (antes na <img>) e contêiner para as unidades cq. */
+.site-hero .hero-atmo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+    isolation: isolate;
+    /* Opaca sobre a rua e o céu (o eclipse do fundo vivo não vaza pela pintura);
+       some à esquerda, sob o título, e numa faixa curta na base. */
+    -webkit-mask-image:
+        radial-gradient(ellipse 100% 140% at 72% 30%, white 58%, transparent 100%),
+        linear-gradient(to bottom, white 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        radial-gradient(ellipse 100% 140% at 72% 30%, white 58%, transparent 100%),
+        linear-gradient(to bottom, white 88%, transparent 100%);
+    mask-composite: intersect;
+}
+
+/* Palco 3:2 com a mesma geometria de object-fit: cover + object-position: 62% 30%. */
+.site-hero .hero-stage {
+    position: absolute;
+    width: max(100cqw, 150cqh);
+    height: max(100cqh, 66.6667cqw);
+    left: calc((100cqw - max(100cqw, 150cqh)) * 0.62);
+    top: calc((100cqh - max(100cqh, 66.6667cqw)) * 0.3);
+    transform-origin: 76.17% 70.31%;
+}
+
+.site-hero .hero-stage-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Coroa: quadro de 600 px da pintura centrado no anel (600/1536 = 39.0625%). */
+.site-hero .hero-corona-anchor {
+    position: absolute;
+    left: calc(76.797% - 19.5313%);
+    top: calc(22.871% - 29.2969%);
+    width: 39.0625%;
+    aspect-ratio: 1;
+}
+
+.site-hero .hero-corona-scroll,
+.site-hero .hero-corona,
+.site-hero .hero-corona-flare {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.site-hero .hero-corona,
+.site-hero .hero-corona-flare {
+    display: block;
+    mix-blend-mode: screen;
+}
+
+.site-hero .hero-corona-scroll {
+    opacity: 0.86;
+}
+
+.site-hero .hero-corona-flare {
+    opacity: 0;
+}
+
+/* Névoa baixa sobre a rua e a cidade; some sob o título, à esquerda. */
+.site-hero .hero-mist-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 40%;
+    overflow: hidden;
+    opacity: 0.75;
+    -webkit-mask-image: linear-gradient(90deg, transparent 22%, white 58%);
+    mask-image: linear-gradient(90deg, transparent 22%, white 58%);
+}
+
+/* Ladrilho 4:1 na altura da faixa (40% do palco) = 106.667% da largura do palco;
+   a camada tem dois ladrilhos e desliza um ladrilho (-50%). */
+.site-hero .hero-mist {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 213.334%;
+    background-image: var(--hero-mist);
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+    mix-blend-mode: screen;
+}
+
+/* Camadas de tela (chuva, brasas) em profundidades diferentes. */
+.site-hero .hero-depth {
+    position: absolute;
+    inset: 0;
+}
+
+.site-hero .hero-rain,
+.site-hero .hero-embers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background-repeat: repeat;
+    mix-blend-mode: screen;
+}
+
+.site-hero .hero-rain-far {
+    top: -1024px;
+    bottom: -25%;
+    background-image: var(--hero-rain-far);
+    background-size: 512px 1024px;
+    opacity: 0.85;
+}
+
+.site-hero .hero-rain-near {
+    top: -1024px;
+    bottom: -25%;
+    background-image: var(--hero-rain-near);
+    background-size: 1024px 1024px;
+    opacity: 0.8;
+}
+
+.site-hero .hero-embers-sway {
+    position: absolute;
+    inset: 0;
+}
+
+.site-hero .hero-embers {
+    top: -25%;
+    bottom: -1024px;
+    background-image: var(--hero-embers);
+    background-size: 1024px 1024px;
+    opacity: 0.85;
+}
+
+/* ───────────── Laços (tempo) ───────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-hero .hero-corona {
+        animation: hero-corona-breathe 7.5s ease-in-out infinite alternate;
+    }
+
+    .site-hero .hero-rain-far {
+        animation: hero-rain-fall 1.3s linear infinite;
+    }
+
+    .site-hero .hero-rain-near {
+        animation: hero-rain-fall 0.62s linear infinite;
+    }
+
+    .site-hero .hero-mist {
+        animation: hero-mist-drift 150s linear infinite;
+    }
+
+    .site-hero .hero-embers {
+        animation: hero-embers-rise 46s linear infinite;
+    }
+
+    .site-hero .hero-embers-sway {
+        animation: hero-embers-sway 9s ease-in-out infinite alternate;
+    }
+
+    /* Capa fora da tela: laços pausados (as animações de rolagem não entram aqui). */
+    .site-hero .hero-atmo[data-live='false'] .hero-loop {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes hero-corona-breathe {
+    from {
+        opacity: 0.74;
+        transform: scale(0.992);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.028);
+    }
+}
+
+@keyframes hero-rain-fall {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(0, 1024px, 0);
+    }
+}
+
+@keyframes hero-mist-drift {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes hero-embers-rise {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(0, -1024px, 0);
+    }
+}
+
+@keyframes hero-embers-sway {
+    from {
+        transform: translate3d(-14px, 0, 0);
+    }
+    to {
+        transform: translate3d(14px, 0, 0);
+    }
+}
+
+/* ───────────── Rolagem (animation-timeline) ─────────────
+   Velocidade aparente durante a saída (1x = rolagem): pintura e névoa ~0.68x,
+   chuva distante ~0.84x, brasas ~1.1x, chuva próxima ~1.24x. */
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        /* A capa sai da tela: exit 0% (topo da capa no topo da viewport) → exit 100%. */
+        .site-hero .hero-stage {
+            animation: hero-stage-push linear both;
+            animation-timeline: --soe-hero;
+            animation-range: exit 0% exit 100%;
+        }
+
+        /* O anel passa sob o cabeçalho por volta de 25% da saída: a coroa
+           cresce e explode antes disso, enquanto ainda está à vista. */
+        .site-hero .hero-corona-scroll {
+            animation: hero-corona-swell linear both;
+            animation-timeline: --soe-hero;
+            animation-range: exit 0% exit 24%;
+        }
+
+        .site-hero .hero-corona-flare {
+            animation: hero-corona-flare ease-in both;
+            animation-timeline: --soe-hero;
+            animation-range: exit 2% exit 24%;
+        }
+
+        .site-hero .hero-depth-far {
+            animation: hero-depth-far linear both;
+            animation-timeline: --soe-hero;
+            animation-range: exit 0% exit 100%;
+        }
+
+        .site-hero .hero-depth-near {
+            animation: hero-depth-near linear both;
+            animation-timeline: --soe-hero;
+            animation-range: exit 0% exit 100%;
+        }
+
+        .site-hero .hero-depth-embers {
+            animation: hero-depth-embers linear both;
+            animation-timeline: --soe-hero;
+            animation-range: exit 0% exit 100%;
+        }
+
+        .site-hero .hero-headline {
+            animation: hero-headline-exit linear both;
+            animation-timeline: --soe-hero;
+            animation-range: exit 0% exit 75%;
+        }
+
+        /* Seções abaixo da capa: entram de leve ao chegar na viewport. */
+        .hero-reveal {
+            animation: hero-reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 5% entry 65%;
+        }
+
+        .hero-reveal-card {
+            animation: hero-reveal linear both;
+            animation-timeline: view();
+            animation-range:
+                entry calc(4% + var(--reveal-i, 0) * 6%)
+                entry calc(58% + var(--reveal-i, 0) * 6%);
+        }
+    }
+}
+
+@keyframes hero-stage-push {
+    from {
+        transform: none;
+    }
+    to {
+        transform: translate3d(0, 30%, 0) scale(1.09);
+    }
+}
+
+@keyframes hero-corona-swell {
+    0% {
+        opacity: 0.86;
+        transform: none;
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.14);
+    }
+}
+
+@keyframes hero-corona-flare {
+    0% {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    100% {
+        opacity: 0.9;
+        transform: scale(1.38);
+    }
+}
+
+@keyframes hero-depth-far {
+    to {
+        transform: translate3d(0, 16cqh, 0);
+    }
+}
+
+@keyframes hero-depth-near {
+    to {
+        transform: translate3d(0, -22cqh, 0);
+    }
+}
+
+@keyframes hero-depth-embers {
+    to {
+        transform: translate3d(0, -10cqh, 0);
+    }
+}
+
+@keyframes hero-headline-exit {
+    to {
+        opacity: 0;
+        transform: translate3d(0, -12vh, 0);
+    }
+}
+
+@keyframes hero-reveal {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

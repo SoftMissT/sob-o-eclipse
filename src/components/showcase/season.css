@@ -1,0 +1,548 @@
+/* ───────────── Hero de Classes, Origens e Habilidades (Ref. R3 Season II) ─────────────
+   Composição e geometria do briefing YAKUDŌ (§2), pintadas no estilo sombrio do site:
+   o papel vira chão escuro granulado, a tinta preta continua mais funda que o chão,
+   o texto é osso e o disco é o eclipse carmim da campanha.
+
+   Fora de @layer de propósito: Atmosphere.css e index.css são sem camada e venceriam
+   qualquer regra em camada. Tudo fica sob .sis-hero / .sis-poster para não vazar.
+
+   Coordenadas do palco (16:9) em % do próprio palco, como no painel R3 (735 × 413).
+   O palco é contêiner de inline-size: os tamanhos em cqw escalam com ele, e a
+   geometria de desktop vale sempre que a seção tem ≥ 640 px (inclusive o teste 735 × 413). */
+
+.sis-hero,
+.sis-poster {
+    --sis-ground: #1b171e;
+    --sis-ink: #050407;
+    --sis-bone: #f1e8dd;
+    --sis-bone-soft: #d4cabf;
+    --sis-muted: #a99f98;
+    --sis-crimson: #b3121e;
+    --sis-crimson-deep: #6e0913;
+    --sis-crimson-mark: #e0283a;
+    --sis-line: color-mix(in srgb, var(--sis-bone) 16%, transparent);
+    color: var(--sis-bone);
+    container-type: inline-size;
+    container-name: sis-hero;
+}
+
+/* Faixa do palco: a tinta continua para a esquerda e o chão para a direita quando
+   a janela é mais larga que o palco (telas baixas). */
+.sis-hero-band {
+    background: linear-gradient(90deg, var(--sis-ink) 50%, var(--sis-ground) 50%);
+}
+
+.sis-hero-stage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    container-type: inline-size;
+    margin-inline: auto;
+    width: 100%;
+    min-height: 34rem;
+}
+
+@container sis-hero (min-width: 640px) {
+    .sis-hero-stage {
+        width: min(100%, calc((100svh - var(--site-header-h)) * 16 / 9));
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* 1 · Chão: papel escuro com grão fino */
+.sis-hero-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -6;
+    background-color: var(--sis-ground);
+}
+
+.sis-hero-ground::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--sis-bone);
+    opacity: 0.16;
+    -webkit-mask: url('/sistema/grain.png') 0 0 / 256px 256px repeat;
+    mask: url('/sistema/grain.png') 0 0 / 256px 256px repeat;
+}
+
+/* Marca de fundo discreta (papel de R3): anéis do eclipse, baixo contraste. */
+.sis-hero-watermark {
+    position: absolute;
+    z-index: -5;
+    right: -6%;
+    top: 36%;
+    width: 34%;
+    aspect-ratio: 1;
+    color: color-mix(in srgb, var(--sis-bone) 7%, transparent);
+    pointer-events: none;
+}
+
+/* 2 · Massa de tinta: sangra pela esquerda e pela base (sem moldura de cartão) */
+.sis-hero-ink {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    background: url('/sistema/ink-mass.png') 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+}
+
+/* 3 · Disco do eclipse: massa carmim sólida, centro 42% x 33% y */
+.sis-hero-disc {
+    position: absolute;
+    z-index: -3;
+    left: 42%;
+    top: 33%;
+    width: 46%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 38% 34%, #cf1a2c 0%, transparent 46%),
+        radial-gradient(
+            circle at 50% 50%,
+            var(--sis-crimson) 0%,
+            var(--sis-crimson) 62%,
+            #8c0c18 92%,
+            var(--sis-crimson-deep) 100%
+        );
+    box-shadow:
+        inset 0 0 0 0.18cqw color-mix(in srgb, #ff8a72 55%, transparent),
+        inset -1.2cqw -1.6cqw 3cqw rgb(40 0 8 / 0.45);
+}
+
+/* Coroa (public/hero/corona.png): o anel do PNG fica a ~13,5% da largura do quadro,
+   então o quadro tem ~3,8 × o diâmetro do disco para o anel cair na borda. */
+.sis-hero-corona {
+    position: absolute;
+    z-index: -3;
+    left: 42%;
+    top: 33%;
+    width: 172%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: url('/hero/corona.png') center / contain no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+/* Filete de pincel na cor de destaque da entrada, em volta do disco (o ouro de R3). */
+.sis-hero-ring {
+    position: absolute;
+    z-index: -2;
+    left: 42%;
+    top: 33%;
+    width: 55%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background-color: var(--sis-accent, var(--sis-crimson-mark));
+    -webkit-mask: url('/sistema/ink-ring.png') center / contain no-repeat;
+    mask: url('/sistema/ink-ring.png') center / contain no-repeat;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* Marcas sobre a tinta: emblema no alto à esquerda, pontos e xadrez (R3) */
+.sis-hero-emblem {
+    position: absolute;
+    left: 1.4%;
+    top: 3%;
+    width: 4.2%;
+    aspect-ratio: 1;
+    color: var(--sis-bone);
+}
+
+.sis-hero-dots {
+    position: absolute;
+    left: 1.9%;
+    top: 13%;
+    display: flex;
+    gap: 0.45cqw;
+}
+
+.sis-hero-dots > span,
+.sis-hero-title-dots > span {
+    width: 0.42cqw;
+    height: 0.42cqw;
+    min-width: 4px;
+    min-height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.sis-hero-checker {
+    position: absolute;
+    left: 1.2%;
+    top: 67%;
+    width: 3.6%;
+    aspect-ratio: 1;
+    rotate: 45deg;
+    color: color-mix(in srgb, var(--sis-bone) 78%, transparent);
+    background-image: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%);
+    background-size: 33.4% 33.4%;
+}
+
+/* 4 · Figura: caixa x 5–77%, y 1–98%; contain, sem filtro, sem máscara */
+.sis-hero-figure {
+    position: absolute;
+    z-index: 0;
+    left: 5%;
+    top: 1%;
+    width: 72%;
+    height: 97%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sis-hero-figure > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+}
+
+/* Sem arte aprovada: glifo hanja · hangul no lugar da figura. */
+.sis-hero-fallback {
+    font-size: 12.5cqw;
+    color: var(--sis-bone);
+    text-shadow: 0 0.6cqw 2.4cqw rgb(20 0 4 / 0.55);
+}
+
+/* 5 · Título: início x 68,5%, topo y 9%, margem direita 3% */
+.sis-hero-title {
+    position: absolute;
+    z-index: 2;
+    left: 68.5%;
+    right: 3%;
+    top: 9%;
+}
+
+.sis-hero-micro {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+    font-family: var(--font-mono);
+    font-size: max(10px, 0.82cqw);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sis-bone-soft);
+}
+
+.sis-hero-micro::before {
+    content: '';
+    width: 0.75em;
+    height: 0.75em;
+    flex-shrink: 0;
+    background: var(--sis-accent, var(--sis-crimson-mark));
+}
+
+.sis-hero-name {
+    margin-top: 0.7cqw;
+    font-family: var(--font-display);
+    font-size: 5.2cqw;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--sis-bone);
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    text-wrap: balance;
+}
+
+.sis-hero-name > span {
+    display: block;
+    white-space: nowrap;
+}
+
+/* Subtítulo em tarja estreita: em R3 é preta no papel; aqui, osso sobre o chão escuro. */
+.sis-hero-bar {
+    display: inline-block;
+    margin-top: 1.1cqw;
+    padding: 0.28em 0.75em 0.32em;
+    font-family: var(--font-sans);
+    font-size: max(11px, 1.12cqw);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--sis-ink);
+    background: var(--sis-bone);
+}
+
+.sis-hero-filete {
+    display: flex;
+    align-items: center;
+    gap: 0.9cqw;
+    margin-top: 1.3cqw;
+    margin-right: -3.1cqw;
+    color: var(--sis-accent, var(--sis-crimson-mark));
+}
+
+.sis-hero-filete::before {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sis-line);
+}
+
+.sis-hero-title-dots {
+    display: flex;
+    gap: 0.4cqw;
+    padding-right: 3.1cqw;
+}
+
+/* 6 · Informação: x 73–97%, a partir de y 45% */
+.sis-hero-info {
+    position: absolute;
+    z-index: 2;
+    left: 73%;
+    right: 3%;
+    top: 45%;
+}
+
+.sis-hero-line {
+    font-family: var(--font-sans);
+    font-size: max(12px, 1.42cqw);
+    font-weight: 500;
+    line-height: 1.42;
+    color: var(--sis-bone);
+    text-wrap: pretty;
+}
+
+.sis-hero-info[data-length='long'] .sis-hero-line {
+    font-size: max(11px, 1.18cqw);
+    line-height: 1.45;
+}
+
+.sis-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55em;
+    min-height: 44px;
+    margin-top: 0.9cqw;
+    padding-inline: 0.2em;
+    font-family: var(--font-sans);
+    font-size: max(12px, 0.98cqw);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sis-bone);
+    text-decoration: underline;
+    text-decoration-color: var(--sis-accent, var(--sis-crimson-mark));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+    transition:
+        color 160ms ease,
+        text-underline-offset 160ms ease;
+}
+
+.sis-hero-cta:hover {
+    color: #fff;
+    text-underline-offset: 0.6em;
+}
+
+.sis-hero-cta:focus-visible,
+.sis-sheet :focus-visible {
+    outline: 2px solid var(--sis-bone);
+    outline-offset: 3px;
+}
+
+/* 7 · Índice tipográfico no canto inferior esquerdo, sobre a tinta */
+.sis-hero-index {
+    position: absolute;
+    z-index: 2;
+    left: 2%;
+    bottom: 7.5%;
+    display: grid;
+    gap: 0.35cqw;
+    font-variant-numeric: tabular-nums;
+}
+
+.sis-hero-index-count {
+    font-family: var(--font-display);
+    font-size: max(16px, 2.1cqw);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--sis-bone);
+}
+
+.sis-hero-index-total {
+    color: var(--sis-muted);
+    font-weight: 600;
+}
+
+.sis-hero-index-label {
+    font-family: var(--font-mono);
+    font-size: max(10px, 0.72cqw);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sis-muted);
+}
+
+/* Abaixo de 640 px (fora do alvo desktop): palco empilhado simples. */
+@container sis-hero (max-width: 639px) {
+    .sis-hero-stage {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 2rem;
+    }
+
+    .sis-hero-figure {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: 60vw;
+    }
+
+    .sis-hero-title,
+    .sis-hero-info,
+    .sis-hero-index {
+        position: relative;
+        inset: auto;
+        padding-inline: 1.25rem;
+        margin-top: 1rem;
+    }
+
+    .sis-hero-name {
+        font-size: 2.4rem;
+    }
+
+    .sis-hero-emblem,
+    .sis-hero-dots,
+    .sis-hero-checker,
+    .sis-hero-watermark {
+        display: none;
+    }
+}
+
+/* ───────────── Ficha abaixo do palco (fluxo normal) ─────────────
+   Coluna de rótulo + coluna de texto; corpo 17 px, linhas até 68ch, sem caixas. */
+.sis-sheet {
+    background: var(--sis-ink);
+    padding: clamp(2.5rem, 4.5vw, 4.5rem) clamp(1.25rem, 6vw, 6rem) clamp(3rem, 6vw, 5.5rem);
+}
+
+.sis-sheet-inner {
+    max-width: 74rem;
+    margin-inline: auto;
+}
+
+.sis-sheet-row {
+    position: relative;
+    display: grid;
+    gap: 0.6rem 2.5rem;
+    padding-block: 1.6rem;
+}
+
+.sis-sheet-row-full > * {
+    grid-column: 1 / -1;
+}
+
+@container sis-hero (min-width: 900px) {
+    .sis-sheet-row {
+        grid-template-columns: 13rem minmax(0, 1fr);
+    }
+}
+
+.sis-sheet-row + .sis-sheet-row,
+.sis-sheet-details > :first-child {
+    position: relative;
+}
+
+.sis-sheet-row + .sis-sheet-row::before,
+.sis-sheet-details > .sis-sheet-row:first-child::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 0.7rem;
+    translate: 0 -50%;
+    background-color: color-mix(in srgb, var(--sis-bone) 22%, transparent);
+    -webkit-mask: url('/sistema/ink-rule.png') left center / 100% 100% no-repeat;
+    mask: url('/sistema/ink-rule.png') left center / 100% 100% no-repeat;
+}
+
+.sis-sheet-label {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sis-muted);
+    padding-top: 0.3rem;
+}
+
+.sis-sheet-label strong {
+    display: block;
+    color: var(--sis-accent, var(--sis-crimson-mark));
+    letter-spacing: 0.12em;
+}
+
+.sis-sheet-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 3.5rem;
+}
+
+.sis-sheet-stats dt {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sis-muted);
+}
+
+.sis-sheet-stats dd {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--sis-bone);
+    font-variant-numeric: tabular-nums;
+}
+
+.sis-sheet-lead {
+    max-width: 62ch;
+    font-size: 1.1875rem;
+    line-height: 1.65;
+    color: var(--sis-bone);
+    text-wrap: pretty;
+}
+
+.sis-sheet-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.8vw, 1.625rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    color: var(--sis-bone);
+}
+
+.sis-sheet-body {
+    max-width: 68ch;
+    margin-top: 0.65rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--sis-bone-soft);
+    text-wrap: pretty;
+}
+
+.sis-sheet-details {
+    display: block;
+    scroll-margin-top: var(--site-header-h);
+    outline: none;
+}
+
+/* ───────────── Roster (seletor da coleção: tiras de R3) ───────────── */
+.sis-roster {
+    background: var(--sis-ink);
+    border-top: 1px solid var(--sis-line);
+}

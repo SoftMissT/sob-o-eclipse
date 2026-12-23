@@ -1,0 +1,41 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+package-lock.json
+
+# Environment & secrets
+.env
+.env.*
+MEUS DADOS*.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# GM private vault, raw assets, legacy prototype & internal notes (NEVER publish)
+docs/
+assets/
+arte/
+plans/
+_archive/
+Sob o Eclipse*.html
+Estratégia*.md
+scripts/foundry-import.mjs
+
+# Local AI/editor configs & internal codemaps (private workflow / anti-spoiler refs)
+AGENTS.md
+PRODUCT.md
+codemap.md
+src/**/codemap.md
+.ai-memory.toml
+.claude/
+.cursor/
+.cursorignore
+.impeccable/
+.obsidian/
+.playwright-mcp/
+.tang-rou/
+.archify/
+.slim/
+Prompts-feitos/

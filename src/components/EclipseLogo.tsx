@@ -1,0 +1,387 @@
+interface EclipseLogoProps {
+    size?: number;
+    className?: string;
+}
+
+export function EclipseLogo({ size = 40, className = '' }: EclipseLogoProps) {
+    return (
+        <svg
+            width={size}
+            height={size}
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className={className}
+            aria-hidden="true"
+        >
+            <defs>
+                <radialGradient
+                    id="eclipseHalo"
+                    cx="50%"
+                    cy="50%"
+                    r="50%"
+                >
+                    <stop
+                        offset="52%"
+                        stopColor="#C81E1E"
+                        stopOpacity="0.48"
+                    />
+                    <stop
+                        offset="78%"
+                        stopColor="#7F1D1D"
+                        stopOpacity="0.16"
+                    />
+                    <stop
+                        offset="100%"
+                        stopColor="#07080C"
+                        stopOpacity="0"
+                    />
+                </radialGradient>
+                <linearGradient
+                    id="eclipseRing"
+                    x1="12"
+                    y1="12"
+                    x2="52"
+                    y2="52"
+                    gradientUnits="userSpaceOnUse"
+                >
+                    <stop
+                        offset="0%"
+                        stopColor="#ECEAE4"
+                        stopOpacity="0.92"
+                    />
+                    <stop
+                        offset="48%"
+                        stopColor="#DC2626"
+                        stopOpacity="0.95"
+                    />
+                    <stop
+                        offset="100%"
+                        stopColor="#7F1D1D"
+                        stopOpacity="0.85"
+                    />
+                </linearGradient>
+            </defs>
+            <circle
+                cx="32"
+                cy="32"
+                r="29"
+                fill="url(#eclipseHalo)"
+            />
+            <circle
+                cx="32"
+                cy="32"
+                r="19.5"
+                stroke="url(#eclipseRing)"
+                strokeWidth="1.75"
+            />
+            <circle
+                cx="32"
+                cy="32"
+                r="16.5"
+                fill="#07080C"
+                stroke="#C81E1E"
+                strokeOpacity="0.35"
+                strokeWidth="0.75"
+            />
+            <path
+                d="M17.5 23.5C21.2 17.5 28.8 14.5 36.2 16.1"
+                stroke="#ECEAE4"
+                strokeOpacity="0.55"
+                strokeWidth="1"
+                strokeLinecap="round"
+            />
+        </svg>
+    );
+}
+
+export function EclipseHeroArtwork({ className = '' }: { className?: string }) {
+    return (
+        <svg
+            viewBox="0 0 360 360"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className={className}
+            aria-hidden="true"
+        >
+            <defs>
+                <radialGradient
+                    id="heroCoronaOuter"
+                    cx="50%"
+                    cy="50%"
+                    r="50%"
+                >
+                    <stop
+                        offset="28%"
+                        stopColor="#DC2626"
+                        stopOpacity="0.52"
+                    />
+                    <stop
+                        offset="48%"
+                        stopColor="#991B1B"
+                        stopOpacity="0.24"
+                    />
+                    <stop
+                        offset="72%"
+                        stopColor="#7F1D1D"
+                        stopOpacity="0.08"
+                    />
+                    <stop
+                        offset="100%"
+                        stopColor="#07080C"
+                        stopOpacity="0"
+                    />
+                </radialGradient>
+                <radialGradient
+                    id="heroCoronaRim"
+                    cx="46%"
+                    cy="42%"
+                    r="54%"
+                >
+                    <stop
+                        offset="58%"
+                        stopColor="#07080C"
+                        stopOpacity="0"
+                    />
+                    <stop
+                        offset="78%"
+                        stopColor="#DC2626"
+                        stopOpacity="0.65"
+                    />
+                    <stop
+                        offset="92%"
+                        stopColor="#ECEAE4"
+                        stopOpacity="0.88"
+                    />
+                    <stop
+                        offset="100%"
+                        stopColor="#C69C4D"
+                        stopOpacity="0"
+                    />
+                </radialGradient>
+                <linearGradient
+                    id="heroSlash"
+                    x1="48"
+                    y1="312"
+                    x2="312"
+                    y2="48"
+                    gradientUnits="userSpaceOnUse"
+                >
+                    <stop
+                        offset="0%"
+                        stopColor="#7F1D1D"
+                        stopOpacity="0"
+                    />
+                    <stop
+                        offset="35%"
+                        stopColor="#DC2626"
+                        stopOpacity="0.85"
+                    />
+                    <stop
+                        offset="68%"
+                        stopColor="#ECEAE4"
+                        stopOpacity="0.92"
+                    />
+                    <stop
+                        offset="100%"
+                        stopColor="#ECEAE4"
+                        stopOpacity="0"
+                    />
+                </linearGradient>
+                <linearGradient
+                    id="heroAxis"
+                    x1="180"
+                    y1="10"
+                    x2="180"
+                    y2="350"
+                    gradientUnits="userSpaceOnUse"
+                >
+                    <stop
+                        offset="0%"
+                        stopColor="#C81E1E"
+                        stopOpacity="0"
+                    />
+                    <stop
+                        offset="28%"
+                        stopColor="#C81E1E"
+                        stopOpacity="0.55"
+                    />
+                    <stop
+                        offset="72%"
+                        stopColor="#C81E1E"
+                        stopOpacity="0.55"
+                    />
+                    <stop
+                        offset="100%"
+                        stopColor="#C81E1E"
+                        stopOpacity="0"
+                    />
+                </linearGradient>
+            </defs>
+
+            {/* Atmospheric crimson corona */}
+            <circle
+                cx="180"
+                cy="180"
+                r="172"
+                fill="url(#heroCoronaOuter)"
+            />
+
+            {/* Radial flare rays */}
+            <g
+                stroke="#DC2626"
+                strokeOpacity="0.22"
+                strokeWidth="1"
+            >
+                <line
+                    x1="180"
+                    y1="16"
+                    x2="180"
+                    y2="62"
+                />
+                <line
+                    x1="180"
+                    y1="298"
+                    x2="180"
+                    y2="344"
+                />
+                <line
+                    x1="16"
+                    y1="180"
+                    x2="62"
+                    y2="180"
+                />
+                <line
+                    x1="298"
+                    y1="180"
+                    x2="344"
+                    y2="180"
+                />
+                <line
+                    x1="64"
+                    y1="64"
+                    x2="98"
+                    y2="98"
+                />
+                <line
+                    x1="262"
+                    y1="262"
+                    x2="296"
+                    y2="296"
+                />
+                <line
+                    x1="296"
+                    y1="64"
+                    x2="262"
+                    y2="98"
+                />
+                <line
+                    x1="98"
+                    y1="262"
+                    x2="64"
+                    y2="296"
+                />
+            </g>
+
+            {/* Vertical crimson ritual axis */}
+            <line
+                x1="180"
+                y1="10"
+                x2="180"
+                y2="350"
+                stroke="url(#heroAxis)"
+                strokeWidth="1"
+            />
+
+            {/* Outer astronomical degree rings */}
+            <circle
+                cx="180"
+                cy="180"
+                r="144"
+                stroke="#1E2434"
+                strokeWidth="1"
+                strokeDasharray="2 6"
+            />
+            <circle
+                cx="180"
+                cy="180"
+                r="126"
+                stroke="#7F1D1D"
+                strokeOpacity="0.55"
+                strokeWidth="1"
+            />
+            <circle
+                cx="180"
+                cy="180"
+                r="108"
+                stroke="#C69C4D"
+                strokeOpacity="0.28"
+                strokeWidth="0.75"
+            />
+
+            {/* Gold compass notches */}
+            <path
+                d="M180 30 L183 38 L177 38 Z"
+                fill="#C69C4D"
+                fillOpacity="0.65"
+            />
+            <path
+                d="M180 330 L183 322 L177 322 Z"
+                fill="#C69C4D"
+                fillOpacity="0.65"
+            />
+
+            {/* Glowing corona rim behind occulting moon */}
+            <circle
+                cx="180"
+                cy="180"
+                r="96"
+                fill="url(#heroCoronaRim)"
+            />
+
+            {/* Deep obsidian occulting disc */}
+            <circle
+                cx="180"
+                cy="180"
+                r="82"
+                fill="#07080C"
+                stroke="#DC2626"
+                strokeWidth="2"
+            />
+            <circle
+                cx="180"
+                cy="180"
+                r="76"
+                stroke="#ECEAE4"
+                strokeOpacity="0.14"
+                strokeWidth="0.75"
+            />
+
+            {/* Luminous crescent flare along upper-left rim */}
+            <path
+                d="M106 146C122 108 166 90 208 100"
+                stroke="#ECEAE4"
+                strokeOpacity="0.82"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+            />
+            <path
+                d="M114 222C138 256 186 268 226 246"
+                stroke="#DC2626"
+                strokeOpacity="0.55"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+            />
+
+            {/* Diagonal manhwa katana flash */}
+            <line
+                x1="56"
+                y1="304"
+                x2="304"
+                y2="56"
+                stroke="url(#heroSlash)"
+                strokeWidth="1.75"
+            />
+        </svg>
+    );
+}

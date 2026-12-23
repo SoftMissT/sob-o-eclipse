@@ -1,0 +1,260 @@
+@import 'tailwindcss';
+
+:root {
+    --bg-obsidian: #05060a;
+    --surface-card: #0a0d14;
+    --surface-elevated: #111622;
+    --border-subtle: #1e2434;
+    --border-crimson: #7f1d1d;
+    --border-crimson-bright: #b91c1c;
+    --text-primary: #eceae4;
+    --text-secondary: #9ca3b4;
+    --accent-crimson: #c81e1e;
+    --accent-crimson-bright: #dc2626;
+    --accent-crimson-glow: rgba(200, 30, 30, 0.18);
+    --accent-silver: #cbd5e1;
+    --accent-gold: #c69c4d;
+    /* Altura do cabeçalho fixo: offsets de âncora, sticky e hero. */
+    --site-header-h: 4rem;
+}
+
+@theme {
+    --font-display: 'Cinzel', 'Noto Serif KR', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Fundos dos capítulos da página única (preto → carmim → papel).
+   `static` garante a emissão das variáveis: site.css as lê fora do Tailwind. */
+@theme static {
+    /* Hanja sul-coreano: só fontes coreanas (Noto Serif KR já vem do index.html;
+       Nanum Myeongjo, Batang e AppleMyungjo são fallback). Nunca fonte japonesa. */
+    --font-hanja: 'Noto Serif KR', 'Nanum Myeongjo', 'Batang', 'AppleMyungjo', serif;
+    --color-chapter-black: #07080c;
+    --color-chapter-crimson: #3b0b14;
+    --color-chapter-paper: #141118;
+    --color-chapter-bone: #f1e8dd;
+    --color-chapter-ink: #ece3d4;
+}
+
+@layer base {
+    html {
+        background-color: var(--bg-obsidian);
+        color: var(--text-primary);
+        font-family: var(--font-sans);
+        color-scheme: dark;
+        scroll-behavior: smooth;
+        /* hidden é o fallback; clip não cria contêiner de rolagem e preserva o sticky. */
+        overflow-x: hidden;
+        overflow-x: clip;
+    }
+
+    body {
+        min-height: 100vh;
+        background-color: var(--bg-obsidian);
+        background-image:
+            radial-gradient(ellipse 75% 40% at 50% -8%, rgba(200, 30, 30, 0.1), transparent 68%),
+            radial-gradient(circle at 12% 88%, rgba(198, 156, 77, 0.03), transparent 52%);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        overflow-x: clip;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+        font-family: var(--font-display);
+        letter-spacing: 0.02em;
+    }
+
+    code,
+    pre,
+    .font-mono {
+        font-family: var(--font-mono);
+    }
+}
+
+/* Subtle editorial paper/ink grain texture */
+.eclipse-grain {
+    background-image: radial-gradient(rgba(236, 234, 228, 0.024) 1px, transparent 0);
+    background-size: 24px 24px;
+}
+
+/* Traditional Korean dojang square seal stamp */
+.dojang-seal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-hanja);
+    font-weight: 700;
+    color: #eceae4;
+    background: linear-gradient(145deg, rgba(200, 30, 30, 0.24), rgba(127, 29, 29, 0.44));
+    border: 1px solid #b91c1c;
+    box-shadow:
+        inset 0 0 0 1px rgba(236, 234, 228, 0.08),
+        0 0 14px rgba(200, 30, 30, 0.16);
+    border-radius: 2px;
+    line-height: 1;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.dojang-seal-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-hanja);
+    font-weight: 700;
+    color: #eceae4;
+    background: linear-gradient(155deg, #c81e1e, #7f1d1d);
+    border: 1px solid #dc2626;
+    box-shadow:
+        inset 0 0 0 1px rgba(236, 234, 228, 0.16),
+        0 4px 22px rgba(200, 30, 30, 0.28);
+    border-radius: 2px;
+    line-height: 1;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+/* Editorial hairline divider */
+.manhwa-rule {
+    height: 1px;
+    background: linear-gradient(90deg, #b91c1c 0%, #1e2434 52%, transparent 100%);
+}
+
+/* Sharp manhwa editorial frame with machined Double-Bezel specular rim */
+.editorial-frame {
+    background-color: #0a0d14;
+    border: 1px solid rgba(241, 232, 221, 0.1);
+    border-radius: 6px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 0 1px rgba(5, 6, 10, 0.85),
+        0 18px 42px -24px rgba(0, 0, 0, 0.72);
+}
+
+/* Ceremonial corner tick marks for focal panels */
+.editorial-corners {
+    position: relative;
+}
+
+.editorial-corners::before,
+.editorial-corners::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+}
+
+.editorial-corners::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid #dc2626;
+    border-left: 2px solid #dc2626;
+}
+
+.editorial-corners::after {
+    right: -1px;
+    bottom: -1px;
+    border-right: 2px solid #dc2626;
+    border-bottom: 2px solid #dc2626;
+}
+
+/* Keep the cropped eclipse inside the mobile cover. */
+.manhwa-cover-stage {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 82% 32%, var(--accent-crimson-glow), transparent 60%),
+        linear-gradient(180deg, var(--surface-card), var(--bg-obsidian));
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Sealed bujeok talisman framing */
+.bujeok-card {
+    background: linear-gradient(180deg, #0e1119 0%, #090b11 100%);
+    border: 1px solid #7f1d1d;
+    border-radius: 2px;
+    box-shadow:
+        inset 0 0 0 3px #07080c,
+        inset 0 0 0 4px rgba(185, 28, 28, 0.32);
+}
+
+/* Horizontal scrollable tab strip with hidden scrollbar */
+.tab-strip {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.tab-strip::-webkit-scrollbar {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .eclipse-rule-tabs ~ div,
+    .eclipse-tab-panel {
+        animation: eclipse-rule-reveal 240ms ease-out both;
+    }
+}
+
+@keyframes eclipse-rule-reveal {
+    from {
+        opacity: 0.35;
+        translate: 0 0.35rem;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Skip offscreen card layout/paint until scrolled into view */
+.eclipse-cv-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 120px;
+}
+
+/* Accessible keyboard focus ring */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-crimson-bright);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Custom thin dark scrollbars */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #1e2434 #07080c;
+}
+
+*::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+*::-webkit-scrollbar-track {
+    background: #07080c;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: #1e2434;
+    border-radius: 2px;
+    border: 1px solid #0b0e15;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background-color: #7f1d1d;
+}

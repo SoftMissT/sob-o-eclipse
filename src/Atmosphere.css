@@ -1,0 +1,306 @@
+.eclipse-shell {
+    isolation: isolate;
+    background: var(--bg-obsidian);
+    --scene-paper: #f1e8dd;
+    --scene-border: #50333e;
+    --scene-light: #f1869b;
+}
+
+.eclipse-view .editorial-frame {
+    background: linear-gradient(145deg, #1a1721ed, #0c0d14dd);
+    box-shadow:
+        0 0.65rem 2rem #05030655,
+        inset 0 1px #fffaf208;
+}
+
+.eclipse-view .bujeok-card {
+    background: linear-gradient(150deg, #21141cea, #100b13e8 68%);
+}
+
+.eclipse-interior .system-content > div > header {
+    display: grid;
+    align-content: end;
+    min-height: clamp(8rem, 15vw, 13rem);
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border: 1px solid #d6a5a84a;
+    border-bottom-color: #a64558;
+    background:
+        linear-gradient(90deg, #120f19ed, #130d167a 62%, #18090c0f),
+        linear-gradient(0deg, #0c0c14cf, transparent 90%);
+    box-shadow: 0 1.4rem 3rem #0005;
+}
+
+.eclipse-interior .system-content > div > header h1 {
+    max-width: 25ch;
+    color: var(--scene-paper);
+    font-size: clamp(1.625rem, 3.4vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    text-shadow: 0 0.15em 0.55em #000b;
+}
+
+.eclipse-interior .system-content > div > header p {
+    max-width: 66ch;
+    margin-top: 0.55rem;
+    color: #ddd1d1;
+    line-height: 1.55;
+}
+
+.eclipse-interior .system-content > div > header .manhwa-rule {
+    width: min(100%, 14rem);
+    background: linear-gradient(90deg, #df5277, transparent);
+}
+
+@media (max-width: 40rem) {
+    .eclipse-interior .system-content > div > header {
+        min-height: 13.5rem;
+        background: linear-gradient(0deg, #0c0c14f2 0%, #140b14c7 51%, #18090c08 98%);
+    }
+}
+
+/* Fora da camada: precisa vencer o :focus-visible global (não-camada) do index.css. */
+.chapter-strip-item:focus-visible {
+    outline-offset: -4px;
+}
+
+/* ───────────── HUD · busca, painel do Mestre e índice do Sistema ─────────────
+   Em @layer components para que os utilitários do Tailwind
+   (hidden, md:flex, lg:hidden…) continuem vencendo estas regras. */
+@layer components {
+    .chapter-strip-item::after {
+        content: '';
+        position: absolute;
+        left: 0.8rem;
+        right: 0.8rem;
+        bottom: 0;
+        height: 2px;
+        background: var(--accent-crimson);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    .chapter-strip-item:hover::after {
+        transform: scaleX(0.3);
+    }
+
+    .chapter-strip-item[aria-current='page']::after {
+        transform: scaleX(1);
+    }
+
+    /* Busca como linha de comando */
+    .hud-command {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        border: 1px solid #f1e8dd1f;
+        border-radius: 2px;
+        background: #07080c8c;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--text-secondary);
+        transition:
+            border-color 160ms ease,
+            color 160ms ease;
+    }
+
+    .hud-command:hover {
+        border-color: var(--border-crimson-bright);
+        color: var(--scene-paper);
+    }
+
+    .hud-command-text,
+    .hud-command-kbd {
+        display: none;
+    }
+
+    .hud-command-kbd {
+        margin-left: auto;
+        padding: 0.05rem 0.35rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: 2px;
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: 0.06em;
+        color: #9ca3b4cc;
+    }
+
+    @media (min-width: 64rem) {
+        .hud-command {
+            justify-content: flex-start;
+            width: 15rem;
+            min-height: 2.25rem;
+            padding-inline: 0.7rem;
+        }
+
+        .hud-command-text,
+        .hud-command-kbd {
+            display: inline;
+        }
+    }
+
+    /* Painel do Mestre */
+    .hud-icon-button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 1px solid transparent;
+        border-radius: 2px;
+        transition: border-color 160ms ease;
+    }
+
+    .hud-icon-button:hover {
+        border-color: #c69c4d73;
+    }
+
+    .hud-dot {
+        position: absolute;
+        right: 0.55rem;
+        width: 0.375rem;
+        height: 0.375rem;
+        border-radius: 999px;
+    }
+
+    .hud-dot-gold {
+        top: 0.55rem;
+        background: var(--accent-gold);
+    }
+
+    .hud-dot-crimson {
+        bottom: 0.55rem;
+        background: var(--accent-crimson-bright);
+    }
+
+    /* Superfície de vidro escuro */
+    .hud-glass {
+        background: linear-gradient(160deg, #121018d1, #090a0fc7);
+        border: 1px solid #f1e8dd1a;
+        border-radius: 2px;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Índice lateral do Sistema */
+    .system-index {
+        padding: 0.8rem 0.45rem 0.7rem;
+    }
+
+    .system-index-heading {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 0.55rem 0.6rem;
+        margin-bottom: 0.4rem;
+        border-bottom: 1px solid #f1e8dd14;
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent-gold);
+    }
+
+    .system-index-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: 100%;
+        min-height: 2.5rem;
+        padding: 0.4rem 0.55rem;
+        border-left: 2px solid transparent;
+        font-size: 0.8125rem;
+        line-height: 1.3;
+        text-align: left;
+        color: var(--text-secondary);
+        transition:
+            color 160ms ease,
+            background-color 160ms ease;
+    }
+
+    .system-index-item:hover {
+        color: var(--scene-paper);
+        background: #f1e8dd08;
+    }
+
+    .system-index-item[aria-current='page'] {
+        color: var(--scene-paper);
+        border-left-color: var(--accent-crimson);
+        background: linear-gradient(90deg, #c81e1e24, transparent 85%);
+    }
+
+    .system-index-num {
+        flex-shrink: 0;
+        min-width: 1.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        font-variant-numeric: tabular-nums;
+        color: #c69c4dc2;
+    }
+
+    .system-index-item[aria-current='page'] .system-index-num {
+        color: var(--accent-gold);
+    }
+
+    .system-index-sealed {
+        margin-top: 0.6rem;
+        padding-top: 0.6rem;
+        border-top: 1px dashed #7f1d1d99;
+    }
+
+    .system-index-group {
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #fca5a5;
+    }
+
+    .system-index-sealed-item {
+        min-height: 2.25rem;
+        padding-left: 1.35rem;
+        font-size: 0.75rem;
+    }
+
+    .system-index-note {
+        margin: 0.6rem 0.55rem 0;
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: 0.08em;
+        color: #fca5a5;
+    }
+
+    /* Faixa de capítulos (celular/tablet) */
+    .chapter-strip {
+        background: #0a090edb;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid #f1e8dd14;
+    }
+
+    .chapter-strip-item {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 2.75rem;
+        padding-inline: 0.8rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+        color: var(--text-secondary);
+    }
+
+    .chapter-strip-item[aria-current='page'] {
+        color: var(--scene-paper);
+    }
+
+    .chapter-strip-sealed {
+        color: #fca5a5;
+    }
+}

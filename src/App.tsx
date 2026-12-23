@@ -1,0 +1,434 @@
+import {
+    lazy,
+    Suspense,
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useMemo,
+    useRef,
+    useState,
+    type MouseEvent,
+} from 'react';
+import { flushSync } from 'react-dom';
+import {
+    isNavigableModule,
+    isNavigableModuleId,
+    SEALED_VAULT_ID,
+    type SystemTargetId,
+} from './components/Sidebar';
+import { AmbientLayer } from './components/site/AmbientLayer';
+import { EntityShowcasePage } from './components/EntityShowcasePage';
+import { ArsenalSection } from './components/site/ArsenalSection';
+import { SiteCursor } from './components/site/SiteCursor';
+import { DiarioSection } from './components/site/DiarioSection';
+import { DossieSection } from './components/site/DossieSection';
+import { FichasView } from './components/site/FichasView';
+import { HeroSection } from './components/site/HeroSection';
+import { IntroOverlay } from './components/site/IntroOverlay';
+import { LivingBackground } from './components/site/LivingBackground';
+import { MapaSection } from './components/site/MapaSection';
+import { MundoSection } from './components/site/MundoSection';
+import {
+    INITIAL_ROUTE,
+    nextRouteState,
+    type RouteState,
+    type SiteScreen,
+} from './components/site/route';
+import { SISTEMA_HASH, type SiteSectionId } from './components/site/sections';
+import { SiteHeader } from './components/site/SiteHeader';
+import { SistemaSection } from './components/site/SistemaSection';
+import { GM_RELEASE_CONFIG } from './config/gmReleaseConfig';
+import { MESA_SESSIONS } from './data/mesa';
+import type { ContentPackV1, ModuleId } from './types/system';
+import {
+    applyGmPreviewOverrides,
+    buildMergedCatalog,
+    loadFromStorage,
+    STORAGE_KEYS,
+} from './utils/contentStore';
+import './Atmosphere.css';
+import './components/site/site.css';
+
+const GlobalSearchModal = lazy(() =>
+    import('./components/GlobalSearchModal').then((m) => ({
+        default: m.GlobalSearchModal,
+    }))
+);
+
+/**
+ * Pedido de abertura de capítulo no Sistema. A rolagem e o foco acontecem num
+ * efeito, depois do render, porque a altura do capítulo muda nele.
+ */
+interface ChapterRequest {
+    seq: number;
+    /** "always": busca e links externos; "if-needed": índice do próprio Sistema. */
+    scroll: 'always' | 'if-needed';
+    focus: boolean;
+}
+
+function prefersReducedMotion(): boolean {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** Estado de rota do primeiro render: a prop existe para testes sem `window`. */
+function initialRouteState(initialHash?: string): RouteState {
+    const hash = initialHash ?? (typeof window === 'undefined' ? '' : window.location.hash);
+    return nextRouteState(hash, INITIAL_ROUTE);
+}
+
+export default function App({ initialHash }: { initialHash?: string } = {}) {
+    const [route, setRoute] = useState<RouteState>(() => initialRouteState(initialHash));
+    const isSistema = route.screen === 'sistema';
+    const [systemTarget, setSystemTarget] = useState<SystemTargetId>('overview');
+    const [requestedSubTab, setRequestedSubTab] = useState<string | null>(null);
+    const [chapterRequest, setChapterRequest] = useState<ChapterRequest>({
+        seq: 0,
+        scroll: 'if-needed',
+        focus: false,
+    });
+    const handledChapterSeq = useRef(0);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
+    const [discordNoticeOpen, setDiscordNoticeOpen] = useState(false);
+    const searchButtonRef = useRef<HTMLButtonElement>(null);
+    const searchReturnFocus = useRef<HTMLElement | null>(null);
+    const searchNavigated = useRef(false);
+    const systemContentRef = useRef<HTMLDivElement>(null);
+
+    const [contentPack] = useState<ContentPackV1 | null>(() =>
+        loadFromStorage<ContentPackV1 | null>(STORAGE_KEYS.contentPack, null)
+    );
+
+    const [gmOverrides] = useState<Partial<Record<ModuleId, boolean>> | null>(() =>
+        loadFromStorage<Partial<Record<ModuleId, boolean>> | null>(
+            STORAGE_KEYS.gmPreviewOverrides,
+            null
+        )
+    );
+
+    const activeModules = useMemo(
+        () => applyGmPreviewOverrides(GM_RELEASE_CONFIG, gmOverrides),
+        [gmOverrides]
+    );
+
+    // Lista completa de módulos (com a prévia do Mestre). Não filtrar por selo aqui:
+    // os gates do RulesSectionView/BuildLabView procuram o oni-dossier nesta lista.
+    // Selados não anunciados saem só das listas (isListedModule, em Sidebar).
+    const navModules = useMemo(() => activeModules.filter(isNavigableModule), [activeModules]);
+
+    const catalog = useMemo(() => buildMergedCatalog(contentPack), [contentPack]);
+
+    // Única fonte de navegação por hash: usa View Transitions API quando disponível
+    // para crossfade cinematográfico entre telas dedicadas.
+    const commitRoute = useCallback((hash: string) => {
+        const apply = () => setRoute((prev) => nextRouteState(hash, prev));
+        if (
+            typeof document !== 'undefined' &&
+            'startViewTransition' in document &&
+            !prefersReducedMotion()
+        ) {
+            (
+                document as Document & { startViewTransition: (cb: () => void) => void }
+            ).startViewTransition(() => {
+                flushSync(apply);
+            });
+            return;
+        }
+        apply();
+    }, []);
+
+    const navigate = useCallback(
+        (hash: string) => {
+            commitRoute(hash);
+            if (window.location.hash !== hash) window.location.hash = hash;
+        },
+        [commitRoute]
+    );
+
+    // Links de âncora e botões de voltar do navegador caem aqui.
+    useEffect(() => {
+        const onHashChange = () => commitRoute(window.location.hash);
+        window.addEventListener('hashchange', onHashChange);
+        return () => window.removeEventListener('hashchange', onHashChange);
+    }, [commitRoute]);
+
+    // Rolagem para o topo sempre que trocar de tela dedicada.
+    const lastScreen = useRef<SiteScreen | null>(null);
+    useLayoutEffect(() => {
+        const firstRun = lastScreen.current === null;
+        const screenChanged = lastScreen.current !== route.screen;
+        lastScreen.current = route.screen;
+        if (!firstRun && !screenChanged) return;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    }, [route]);
+
+    const openSearch = useCallback(() => {
+        if (document.activeElement instanceof HTMLElement) {
+            searchReturnFocus.current = document.activeElement;
+        }
+        setIsSearchOpen(true);
+    }, []);
+
+    const closeSearch = useCallback(() => {
+        setIsSearchOpen(false);
+        const target = searchReturnFocus.current;
+        searchReturnFocus.current = null;
+        // Resultado escolhido: o foco vai para o capítulo aberto (efeito abaixo).
+        if (searchNavigated.current) {
+            searchNavigated.current = false;
+            return;
+        }
+        requestAnimationFrame(() => {
+            if (target && target.isConnected && target !== document.body) {
+                target.focus({ preventScroll: true });
+            } else {
+                searchButtonRef.current?.focus();
+            }
+        });
+    }, []);
+
+    const isSearchOpenRef = useRef(isSearchOpen);
+    useEffect(() => {
+        isSearchOpenRef.current = isSearchOpen;
+    }, [isSearchOpen]);
+
+    // Global Ctrl+K / Cmd+K shortcut
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (isSearchOpenRef.current) closeSearch();
+                else openSearch();
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [openSearch, closeSearch]);
+
+    // Abre um capítulo do Sistema, indo para a tela do Sistema se preciso.
+    const openChapter = useCallback(
+        (
+            id: SystemTargetId,
+            subTab?: string,
+            request: Omit<ChapterRequest, 'seq'> = { scroll: 'always', focus: true }
+        ) => {
+            if (id !== SEALED_VAULT_ID && !isNavigableModuleId(id)) return;
+            setSystemTarget(id);
+            setRequestedSubTab(subTab ?? null);
+            setChapterRequest((prev) => ({ seq: prev.seq + 1, ...request }));
+            navigate(SISTEMA_HASH);
+        },
+        [navigate]
+    );
+
+    // Links de dentro do Sistema (índice, faixa, atalhos do capítulo): só rola
+    // se o topo do capítulo já saiu da vista, sem roubar o foco.
+    const selectChapterInPlace = useCallback(
+        (id: SystemTargetId, subTab?: string) =>
+            openChapter(id, subTab, { scroll: 'if-needed', focus: false }),
+        [openChapter]
+    );
+
+    const handleSearchNavigate = useCallback(
+        (id: ModuleId, subTab?: string) => {
+            searchNavigated.current = true;
+            openChapter(id, subTab);
+        },
+        [openChapter]
+    );
+
+    useEffect(() => {
+        if (
+            !isSistema ||
+            chapterRequest.seq === 0 ||
+            chapterRequest.seq === handledChapterSeq.current
+        )
+            return;
+        const content = systemContentRef.current;
+        if (!content) return;
+        handledChapterSeq.current = chapterRequest.seq;
+        const offset = parseFloat(getComputedStyle(content).scrollMarginTop) || 0;
+        const top = content.getBoundingClientRect().top;
+        const outOfView = top < offset - 1 || top > window.innerHeight * 0.6;
+        if (chapterRequest.scroll === 'always' || outOfView) {
+            content.scrollIntoView({
+                block: 'start',
+                behavior: prefersReducedMotion() ? 'instant' : 'smooth',
+            });
+        }
+        if (chapterRequest.focus) content.focus({ preventScroll: true });
+    }, [chapterRequest, isSistema]);
+
+    const hasPreviewOverrides = Boolean(gmOverrides && Object.keys(gmOverrides).length > 0);
+
+    const openDiary = useCallback(() => navigate('#/sessoes'), [navigate]);
+    const openChapterFromPage = useCallback(
+        (id: ModuleId, subTab?: string) => openChapter(id, subTab),
+        [openChapter]
+    );
+
+    // O link de pular é só foco: não passa pelo hash, que trocaria de tela.
+    const skipToMain = (event: MouseEvent<HTMLAnchorElement>) => {
+        event.preventDefault();
+        document.getElementById('main')?.focus();
+    };
+
+    const headerSection: SiteSectionId = route.screen;
+
+    const renderDedicatedScreen = () => {
+        switch (route.screen) {
+            case 'dossie':
+                return (
+                    <DossieSection
+                        modules={navModules}
+                        onOpenChapter={openChapterFromPage}
+                    />
+                );
+            case 'arsenal':
+                return <ArsenalSection modules={navModules} />;
+            case 'mundo':
+                return (
+                    <MundoSection
+                        modules={navModules}
+                        onOpenChapter={openChapterFromPage}
+                    />
+                );
+            case 'mapa':
+                return <MapaSection />;
+            case 'sessoes':
+                return (
+                    <DiarioSection
+                        sessions={MESA_SESSIONS}
+                        modules={navModules}
+                        onOpenChapter={openChapterFromPage}
+                    />
+                );
+            case 'fichas':
+                return <FichasView />;
+            case 'sistema':
+                if (route.subKind) {
+                    return (
+                        <EntityShowcasePage
+                            kind={route.subKind}
+                            entityId={route.subId ?? ''}
+                            catalog={catalog}
+                            onBackToSistema={() => {
+                                setSystemTarget('origins-specializations');
+                                navigate('#/sistema');
+                            }}
+                            onOpenBuildLab={() => {
+                                setSystemTarget('character-builder');
+                                navigate('#/sistema');
+                            }}
+                        />
+                    );
+                }
+                return (
+                    <SistemaSection
+                        modules={navModules}
+                        target={systemTarget}
+                        requestedSubTab={requestedSubTab}
+                        catalog={catalog}
+                        hasPreviewOverrides={hasPreviewOverrides}
+                        contentRef={systemContentRef}
+                        onSelectChapter={selectChapterInPlace}
+                        onNavigateModule={selectChapterInPlace}
+                        onOpenDiary={openDiary}
+                    />
+                );
+            default:
+                return <HeroSection />;
+        }
+    };
+
+    return (
+        <div className="eclipse-shell site-shell min-h-screen text-[#ECEAE4]">
+            <IntroOverlay />
+            <AmbientLayer />
+            <LivingBackground chapter={headerSection} />
+            <SiteCursor />
+            <a
+                href="#main"
+                className="site-skip"
+                onClick={skipToMain}
+            >
+                Pular para o conteúdo
+            </a>
+            <SiteHeader
+                activeSection={headerSection}
+                onOpenSearch={openSearch}
+                onDiscordLogin={() => setDiscordNoticeOpen((prev) => !prev)}
+                searchButtonRef={searchButtonRef}
+            />
+
+            {discordNoticeOpen && (
+                <div
+                    role="dialog"
+                    aria-label="Login com Discord"
+                    className="fixed top-[calc(var(--site-header-h)+0.75rem)] right-4 z-50 max-w-sm rounded-xs border border-[#5865F2]/50 bg-[#0B0E15]/95 backdrop-blur-md p-4 shadow-2xl space-y-2.5"
+                >
+                    <div className="flex items-center justify-between gap-2">
+                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8EA1E1]">
+                            Discord OAuth · Onda 2
+                        </p>
+                        <button
+                            type="button"
+                            onClick={() => setDiscordNoticeOpen(false)}
+                            className="text-xs font-mono text-[#9CA3B4] hover:text-[#ECEAE4]"
+                        >
+                            Fechar
+                        </button>
+                    </div>
+                    <p className="text-xs text-[#D6D2C9] leading-relaxed">
+                        O login via Discord conectará sua conta ao Supabase (RLS) para liberar sua
+                        ficha pessoal, dados 3D salvos e acesso restrito da mesa.
+                    </p>
+                </div>
+            )}
+
+            <main
+                id="main"
+                tabIndex={-1}
+                className="site-main"
+            >
+                <div
+                    key={route.screen}
+                    className="site-screen-stage"
+                >
+                    {renderDedicatedScreen()}
+                </div>
+            </main>
+
+            <footer className="site-footer">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+                    <p>
+                        <span lang="ko">日蝕 · 일식</span> · Sob o Eclipse
+                    </p>
+                    <a
+                        href="#topo"
+                        className="site-footer-link"
+                    >
+                        Voltar à capa
+                    </a>
+                </div>
+            </footer>
+            {/* Sentinela de fim de página do scroll-spy (SCROLL_END_ATTRIBUTE). */}
+            <div
+                data-scroll-end=""
+                aria-hidden="true"
+                className="h-px"
+            />
+
+            {isSearchOpen && (
+                <Suspense fallback={null}>
+                    <GlobalSearchModal
+                        isOpen={isSearchOpen}
+                        onClose={closeSearch}
+                        modules={navModules}
+                        catalog={catalog}
+                        onNavigate={handleSearchNavigate}
+                    />
+                </Suspense>
+            )}
+        </div>
+    );
+}
