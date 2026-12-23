@@ -117,11 +117,18 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
 
     const catalog = useMemo(() => buildMergedCatalog(contentPack), [contentPack]);
 
-    // Única fonte de navegação por hash: usa View Transitions API quando disponível
-    // para crossfade cinematográfico entre telas dedicadas.
+    // Única fonte de navegação por hash: usa View Transitions API apenas ao trocar
+    // de tela principal (evita freeze/flicker ao alternar entre Classes ou Origens).
+    const routeRef = useRef(route);
+    routeRef.current = route;
+
     const commitRoute = useCallback((hash: string) => {
-        const apply = () => setRoute((prev) => nextRouteState(hash, prev));
+        const current = routeRef.current;
+        const next = nextRouteState(hash, current);
+        const apply = () => setRoute(next);
+        const sameScreen = current.screen === next.screen;
         if (
+            !sameScreen &&
             typeof document !== 'undefined' &&
             'startViewTransition' in document &&
             !prefersReducedMotion()

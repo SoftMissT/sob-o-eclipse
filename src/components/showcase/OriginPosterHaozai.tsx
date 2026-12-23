@@ -159,6 +159,7 @@ export function OriginPosterHaozai({
                     </div>
 
                     <OriginAbilityMenu
+                        key={origin.id}
                         origin={origin}
                         accent={accent}
                     />

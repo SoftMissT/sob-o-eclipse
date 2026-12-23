@@ -2024,6 +2024,133 @@ export function RulesSectionView({
         );
     }
 
+    // 9. DOSSIÊ ONI (liberado pelo Mestre)
+    if (moduleConfig.id === 'oni-dossier') {
+        const oniOrigins = catalog.origins.filter(isOniTrack);
+        const oniClasses = catalog.specializations.filter(isOniTrack);
+        const unlockedData = catalog.unlockedModuleContent['oni-dossier'];
+        return (
+            <div className="space-y-6">
+                <SectionHeader
+                    title="Dossiê Oni"
+                    subtitle="Linhagem, origens, classes e regras de jogo liberadas pelo Mestre para o lado Oni."
+                    badge="LIBERADO"
+                />
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button
+                        type="button"
+                        onClick={() => onNavigateModule('origins-specializations', 'oni-origins')}
+                        className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                    >
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626]">
+                                Linhagem · Origens
+                            </span>
+                            <span className="font-mono text-xs text-[#9CA3B4] tabular-nums">
+                                {oniOrigins.length} registradas
+                            </span>
+                        </div>
+                        <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
+                            Origens de Oni
+                        </h2>
+                        <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
+                            Acesse as origens de Oni liberadas e carregadas via pacote da mesa.
+                        </p>
+                        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
+                            Abrir Origens <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => onNavigateModule('origins-specializations', 'oni-classes')}
+                        className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                    >
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626]">
+                                Linhagem · Classes
+                            </span>
+                            <span className="font-mono text-xs text-[#9CA3B4] tabular-nums">
+                                {oniClasses.length} registradas
+                            </span>
+                        </div>
+                        <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
+                            Classes de Oni
+                        </h2>
+                        <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
+                            Consulte as trilhas, especializações e progressões de combate Oni.
+                        </p>
+                        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
+                            Abrir Classes <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => onNavigateModule('character-builder')}
+                        className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                    >
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D]">
+                                Simulação
+                            </span>
+                            <span className="font-mono text-xs text-[#9CA3B4]">3D</span>
+                        </div>
+                        <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
+                            Lab de Builds &amp; Dados
+                        </h2>
+                        <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
+                            Monte fichas com opções Oni desbloqueadas e teste rolagens na bandeja 3D.
+                        </p>
+                        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
+                            Abrir Laboratório <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </span>
+                    </button>
+                </div>
+
+                {unlockedData && (
+                    <div className="space-y-4">
+                        <p className="text-sm text-[#CBD5E1] max-w-[70ch]">{unlockedData.summary}</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {unlockedData.sections.map((sec) => (
+                                <div
+                                    key={sec.title}
+                                    className="editorial-frame p-5"
+                                >
+                                    <h3 className="font-display text-base font-bold text-[#ECEAE4] mb-1.5">
+                                        {sec.title}
+                                    </h3>
+                                    <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                                        {sec.body}
+                                    </p>
+                                    {sec.bullets && sec.bullets.length > 0 && (
+                                        <ul className="mt-2.5 space-y-1 text-xs text-[#9CA3B4] list-disc pl-4">
+                                            {sec.bullets.map((b) => (
+                                                <li key={b}>{b}</li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                {oniOrigins.length === 0 && oniClasses.length === 0 && !unlockedData && (
+                    <div className="editorial-frame p-5 space-y-3">
+                        <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                            O gate do <strong>Dossiê Oni</strong> está liberado na mesa. Para exibir
+                            fichas, origens ou classes Oni customizadas, carregue o pacote JSON nas
+                            Configurações.
+                        </p>
+                        <ExpansionNoticeBanner onOpenSettings={onOpenDataManager} />
+                    </div>
+                )}
+            </div>
+        );
+    }
+
     // Fallback for a module unlocked via ContentPack / GM preview
     const unlockedData = catalog.unlockedModuleContent[moduleConfig.id];
     return (

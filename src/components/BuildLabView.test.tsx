@@ -54,13 +54,16 @@ const oniFirst = {
         ...merged.specializations.filter((s) => s.factionTrack !== 'oni'),
     ],
 };
+const closedModules: ModuleReleaseConfig[] = applyGmPreviewOverrides(GM_RELEASE_CONFIG, {
+    'oni-dossier': false,
+});
 const openModules: ModuleReleaseConfig[] = applyGmPreviewOverrides(GM_RELEASE_CONFIG, {
     'oni-dossier': true,
 });
 
 describe('Lab de Builds: gate do oni-dossier nas opções de origem e classe', () => {
     it('o gate segue o módulo: fechado, ausente ou liberado', () => {
-        expect(isOniDossierReleased(GM_RELEASE_CONFIG)).toBe(false);
+        expect(isOniDossierReleased(closedModules)).toBe(false);
         expect(isOniDossierReleased(GM_RELEASE_CONFIG.filter((m) => m.id !== 'oni-dossier'))).toBe(
             false
         );
@@ -145,7 +148,7 @@ describe('Lab de Builds: gate do oni-dossier nas opções de origem e classe', (
         const html = renderToStaticMarkup(
             <BuildLabView
                 catalog={oniFirst}
-                modules={GM_RELEASE_CONFIG}
+                modules={closedModules}
             />
         );
         expect(html).not.toContain(ONI_MARKER);

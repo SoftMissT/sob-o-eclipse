@@ -118,11 +118,10 @@ export const GM_RELEASE_CONFIG: ModuleReleaseConfig[] = [
         key: 'dossie_oni',
         hanja: '鬼',
         title: 'Dossiê Oni',
-        phase: 'phase1-sealed',
-        released: false,
-        sealNotice:
-            'Este dossiê encontra-se selado pelo Mestre para evitar spoilers mecânicos e narrativos durante a mesa.',
-        releasedAt: null,
+        phase: 'phase1',
+        released: true,
+        sealNotice: '',
+        releasedAt: '2026-12-22',
     },
     {
         id: 'worldbuilding',

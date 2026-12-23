@@ -7,7 +7,7 @@ export const SPECIALIZATIONS_DATA: SpecializationRule[] = [
         name: 'Mestre de Batalha',
         epithet: 'Lâmina da Linha de Frente',
         accentHex: '#DC2626',
-        bannerImage: '/banners/classes/cls-01.png',
+        bannerImage: '/banners/classes/cls-01.webp',
         factionTrack: 'hunter',
         summary:
             'O Exterminador que vence no ataque básico repetido — transformando cada golpe simples com arma proficiente em pressão constante, aproveitamento de crítico, resistência física e contra-ataque. Os bônus valem apenas para ataques básicos (arma, golpe desarmado ou arma natural com rolagem de acerto, incluindo ataques extras de Nitoryu/Ryōtō) com arma proficiente; não se aplicam a Técnicas de Respiração, Kekkijutsu ou técnicas que substituam o ataque da arma.',
@@ -56,7 +56,7 @@ export const SPECIALIZATIONS_DATA: SpecializationRule[] = [
         name: 'Usuário de Veneno',
         epithet: 'Alquimista de Toxinas',
         accentHex: '#8E55C7',
-        bannerImage: '/banners/classes/cls-02.png',
+        bannerImage: '/banners/classes/cls-02.webp',
         factionTrack: 'hunter',
         summary:
             'O Exterminador que vence por desgaste — cada acerto continua ferindo após a lâmina sair, acumulando doses de veneno e reduzindo a cura/regeneração inimiga. Vale para ataques com rolagem de acerto que atingem alvo diretamente e causam dano de arma/fixo/básico (não dano automático, área sem alvo direto, terreno, aura, Sangramento ou Envenenamento já ativo). Até o Rank S, o Veneno do Usuário é Efeito de Contato (aplicável apenas 1x por ação, mesmo com múltiplos acertos).',
@@ -105,7 +105,7 @@ export const SPECIALIZATIONS_DATA: SpecializationRule[] = [
         name: 'Kakushi',
         epithet: 'Suporte & Retirada Tática',
         accentHex: '#C69C4D',
-        bannerImage: '/banners/classes/cls-03.png',
+        bannerImage: '/banners/classes/cls-03.webp',
         factionTrack: 'hunter',
         summary:
             'O Exterminador de suporte que mantém o grupo de pé por meio de cura direta, estabilização, reposicionamento, recuperação de PDR e incentivo tático. Pode afetar a si mesmo, aliados conscientes/inconscientes/a 0 PDV ou companheiros aceitos pelo Mestre. Habilidades de toque exigem alcance de 1,5m (salvo exceção de cena aprovada pelo Mestre) e não funcionam Atordoado, Paralisado, sem mover as mãos ou separado do alvo por barreira total.',
@@ -154,7 +154,7 @@ export const SPECIALIZATIONS_DATA: SpecializationRule[] = [
         name: 'Companheiro de Oni',
         epithet: 'Vínculo de Dois Mundos',
         accentHex: '#E11D48',
-        bannerImage: '/banners/classes/cls-04.png',
+        bannerImage: '/banners/classes/cls-04.webp',
         factionTrack: 'hunter',
         summary:
             'Dois seres perigosos lutando lado a lado por confiança mútua — o Oni intercepta golpes fatais e coordena ataques com o Exterminador. O Oni Companheiro tem ficha própria aprovada pelo Mestre e progride junto até o limite da campanha; só age fora do próprio turno quando a habilidade permitir, não concede ações extras ao Exterminador salvo indicado, e fome, instinto ou lealdade podem exigir teste ou interpretação.',
@@ -203,7 +203,7 @@ export const SPECIALIZATIONS_DATA: SpecializationRule[] = [
         name: 'Usuário de Duas Respirações',
         epithet: 'Convergência de Estilos',
         accentHex: '#38BDF8',
-        bannerImage: '/banners/classes/cls-05.png',
+        bannerImage: '/banners/classes/cls-05.webp',
         factionTrack: 'hunter',
         summary:
             'Exterminador raro que sustenta uma Respiração Primária e uma Secundária (NR 1 no Nv2, NR 2 no Nv6, NR 3 no Nv10, NR 4 no Nv14) e cria Variações aprovadas e registradas na ficha — remodelando estrutura (Elemento, Forma, Movimento, Condição, Defesa ou Ritmo) sem jamais conceder buffs gratuitos. Usar técnica ou Variação da Secundária custa +1 PDR se Compatível, ou +2 PDR e +2 PDV se Incompatível.',

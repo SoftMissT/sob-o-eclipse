@@ -20,12 +20,12 @@ import {
     validateContentPackV1,
 } from './foundryExport';
 describe('Sob o Eclipse — Data Cardinalities & Anti-Spoiler Config', () => {
-    it('has 14 modules: 8 released in Phase 1 and 6 sealed by default', () => {
+    it('has 14 modules: 9 released in Phase 1 and 5 sealed by default', () => {
         expect(GM_RELEASE_CONFIG).toHaveLength(14);
         const released = GM_RELEASE_CONFIG.filter((m) => m.released);
         const sealed = GM_RELEASE_CONFIG.filter((m) => !m.released);
-        expect(released).toHaveLength(8);
-        expect(sealed).toHaveLength(6);
+        expect(released).toHaveLength(9);
+        expect(sealed).toHaveLength(5);
     });
     it('has exact counts for rules data entities', () => {
         expect(CORE_RULES_DATA.attributes).toHaveLength(7);

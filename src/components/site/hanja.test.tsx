@@ -21,8 +21,8 @@ const HANGUL = /[가-힣]/;
 /** Hanja de uma tela: as seções listadas, e o título da tela quando ele tem hanja próprio. */
 const hanjaOf = (ids: readonly SiteSectionId[]) => ids.map((id) => getSiteSection(id).hanja);
 
-// Tela do Sistema: a logo, o título da seção e o índice do Sistema (目次 · 목차).
-const SISTEMA_HANJA = new Set([...hanjaOf(['topo', 'sistema']), '目次']);
+// Tela do Sistema: a logo e o título da seção (navegação unificada em faixa horizontal).
+const SISTEMA_HANJA = new Set(hanjaOf(['topo', 'sistema']));
 
 function ideographRuns(html: string): string[] {
     return [...html.matchAll(IDEOGRAPH_RUN)].map((m) => m[0]);
@@ -61,7 +61,7 @@ describe('hanja na interface', () => {
         expectOnlyPairedHanja(html);
     });
 
-    it('a tela do Sistema só mostra o hanja do Sistema e do índice, pareados com hangul', () => {
+    it('a tela do Sistema só mostra o hanja do Sistema e do título, pareados com hangul', () => {
         const html = renderToStaticMarkup(<App initialHash="#/sistema" />);
         expect(new Set(ideographRuns(html))).toEqual(SISTEMA_HANJA);
         expectOnlyPairedHanja(html);

@@ -75,7 +75,9 @@ export function ArsenalModel({ url, poster, reduced, hasPact = false }: ArsenalM
                 sceneRef.current = scene;
                 scene.setPlaying(playingRef.current);
                 scene.setPact(pact.current.marks, pact.current.reduced);
-                setReady(true);
+                requestAnimationFrame(() => {
+                    if (!signal.aborted) setReady(true);
+                });
             })
             .catch(() => {
                 if (!signal.aborted) setReady(false);

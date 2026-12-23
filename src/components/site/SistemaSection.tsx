@@ -7,7 +7,6 @@ import {
     ChapterTabStrip,
     isListedModule,
     SEALED_VAULT_ID,
-    SystemIndex,
     type SystemTargetId,
 } from '../Sidebar';
 import { ChapterFrame } from './ChapterFrame';
@@ -55,11 +54,8 @@ export function SistemaSection({
         const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
         if (motion.matches) return;
         const entrance = contentRef.current?.animate?.(
-            [
-                { opacity: 0.28, transform: 'translateY(14px)' },
-                { opacity: 1, transform: 'translateY(0)' },
-            ],
-            { duration: 360, easing: 'cubic-bezier(.2,.75,.25,1)' }
+            [{ opacity: 0.72 }, { opacity: 1 }],
+            { duration: 140, easing: 'ease-out' }
         );
         if (!entrance) return;
 
@@ -105,50 +101,29 @@ export function SistemaSection({
         );
     };
 
-    const isWideShowcase =
-        target === 'origins-specializations' ||
-        target === 'breathings' ||
-        target === 'weapons-gear' ||
-        target === 'character-builder';
-
     return (
         <ChapterFrame
             id="sistema"
-            lede="Regras de referência da campanha, capítulo a capítulo. Só os capítulos liberados pelo Mestre são exibidos."
+            lede="Regras de referência da campanha, capítulo a capítulo. Navegação unificada em tela cheia."
         >
-            <div
-                className={
-                    isWideShowcase
-                        ? 'mt-6 max-w-384 mx-auto px-4 sm:px-8 lg:px-12'
-                        : 'lg:hidden sticky top-(--site-header-h) z-20 mt-6'
-                }
-            >
-                <ChapterTabStrip
-                    modules={modules}
-                    activeTarget={target}
-                    onSelect={onSelectChapter}
-                />
+            <div className="sticky top-(--site-header-h) z-20 mt-4 bg-[#07080C]/92 border-y border-[#1E2434]/80">
+                <div className="max-w-384 mx-auto px-4 sm:px-8 lg:px-12">
+                    <ChapterTabStrip
+                        modules={modules}
+                        activeTarget={target}
+                        onSelect={onSelectChapter}
+                    />
+                </div>
             </div>
             <div
                 className="eclipse-view eclipse-interior"
                 data-module={target}
             >
-                <div
-                    className={
-                        isWideShowcase
-                            ? 'max-w-384 mx-auto px-4 sm:px-8 lg:px-12 pt-6 lg:pt-8'
-                            : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 lg:pt-10 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8 lg:items-start'
-                    }
-                >
-                    {!isWideShowcase && (
-                        <aside className="hidden lg:block sticky top-[calc(var(--site-header-h)+1.5rem)]">
-                            <SystemIndex
-                                modules={modules}
-                                activeTarget={target}
-                                onSelect={onSelectChapter}
-                                hasPreviewOverrides={hasPreviewOverrides}
-                            />
-                        </aside>
+                <div className="max-w-384 mx-auto px-4 sm:px-8 lg:px-12 pt-6 lg:pt-8">
+                    {hasPreviewOverrides && (
+                        <div className="mb-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-amber-300/90">
+                            <span>Prévia local de selos GM ativa</span>
+                        </div>
                     )}
                     <div
                         ref={contentRef}

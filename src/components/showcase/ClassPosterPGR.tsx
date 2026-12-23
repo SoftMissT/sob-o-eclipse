@@ -212,6 +212,7 @@ export function ClassPosterPGR({
                                 </span>
                             </p>
                             <RankGallery
+                                key={spec.id}
                                 spec={spec}
                                 accent={accent}
                                 imageSrc={src}

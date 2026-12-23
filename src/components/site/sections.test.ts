@@ -129,11 +129,10 @@ describe('pickActiveSection', () => {
 });
 
 describe('registros por capítulo', () => {
-    it('só referencia módulos existentes e selados por padrão', () => {
+    it('só referencia módulos existentes (selados ou liberados pelo Mestre)', () => {
         for (const ids of Object.values(SECTION_RECORDS)) {
             const modules = pickModules(GM_RELEASE_CONFIG, ids ?? []);
             expect(modules).toHaveLength(ids?.length ?? 0);
-            expect(modules.every((m) => !m.released)).toBe(true);
         }
     });
 });

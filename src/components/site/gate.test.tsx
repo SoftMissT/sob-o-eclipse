@@ -192,10 +192,11 @@ describe('abas de Oni em Origens & Classes', () => {
         );
 
     it('com o gate fechado, as abas de Oni mostram só o lacre, sem item nem contagem', () => {
-        const oniModule = GM_RELEASE_CONFIG.find((m) => m.id === 'oni-dossier');
+        const sealedOni = applyGmPreviewOverrides(GM_RELEASE_CONFIG, { 'oni-dossier': false });
+        const oniModule = sealedOni.find((m) => m.id === 'oni-dossier');
         expect(oniModule?.released).toBe(false);
         for (const subTab of ['oni-origins', 'oni-classes']) {
-            const html = renderTab(subTab);
+            const html = renderTab(subTab, sealedOni);
             expect(html, subTab).not.toContain(ONI_MARKER);
             expect(html, subTab).toContain('Linhagem Selada pelo Mestre');
             expect(html, subTab).toContain('Origens de Oni');
@@ -205,10 +206,10 @@ describe('abas de Oni em Origens & Classes', () => {
             expect(html, subTab).toContain('<span>Classes de Oni</span></button>');
         }
         // As abas de Caçador continuam com 12 e 5, sem contar o item injetado.
-        const hunter = renderTab('origins');
+        const hunter = renderTab('origins', sealedOni);
         expect(hunter).not.toContain(ONI_MARKER);
         expect(hunter).toContain('/ 12');
-        expect(renderTab('specializations')).toContain('/ 05');
+        expect(renderTab('specializations', sealedOni)).toContain('/ 05');
     });
 
     it('controle positivo: liberado na prévia, o item de Oni aparece na própria aba', () => {

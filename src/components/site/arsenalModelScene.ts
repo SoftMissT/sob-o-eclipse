@@ -25,6 +25,24 @@ export interface ArsenalModelScene {
 const PACT_REACTION_SEC = 1.45;
 const PACT_MARK_SEC = 0.22;
 
+/** Cache em memória dos bytes GLB para eliminar travada e re-download ao alternar armas. */
+const glbBufferCache = new Map<string, Promise<ArrayBuffer>>();
+
+async function loadGlbBuffer(url: string, signal: AbortSignal): Promise<ArrayBuffer> {
+    let pending = glbBufferCache.get(url);
+    if (!pending) {
+        pending = fetch(url).then(async (res) => {
+            if (!res.ok) throw new Error('Falha ao carregar o modelo do Arsenal.');
+            return res.arrayBuffer();
+        });
+        glbBufferCache.set(url, pending);
+        pending.catch(() => glbBufferCache.delete(url));
+    }
+    const buf = await pending;
+    signal.throwIfAborted();
+    return buf.slice(0);
+}
+
 /** Guarda a silhueta de todo o ciclo para a câmera não mudar de escala a cada pose. */
 function sampleAnimatedBounds(model: Object3D, mixer: AnimationMixer, duration: number) {
     const meshes: {
@@ -97,11 +115,8 @@ export async function mountArsenalModel(
             renderer.forceContextLoss();
             canvas.remove();
         });
-        const response = await fetch(url, {
-            signal,
-        });
-        if (!response.ok) throw new Error('Falha ao carregar o modelo do Arsenal.');
-        const gltf = await new GLTFLoader().parseAsync(await response.arrayBuffer(), '');
+        const buffer = await loadGlbBuffer(url, signal);
+        const gltf = await new GLTFLoader().parseAsync(buffer, '');
         cleanups.push(() =>
             gltf.scene.traverse((object) => {
                 if (!(object instanceof Mesh)) return;
