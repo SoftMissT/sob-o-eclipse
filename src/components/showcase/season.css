@@ -546,3 +546,155 @@
     background: var(--sis-ink);
     border-top: 1px solid var(--sis-line);
 }
+
+/* ───────────── Hero Editorial Full-Bleed dos Capítulos de #/sistema ─────────────
+   Unifica Visão Geral, Regras Base, Combate, Armas, Progressão e Dossiê Oni
+   com o mesmo DNA visual de Classes e Origens (chão granulado, eclipse, hanja, tinta). */
+.sis-chapter-hero {
+    --sis-ground: #1b171e;
+    --sis-ink: #050407;
+    --sis-bone: #f1e8dd;
+    --sis-bone-soft: #d4cabf;
+    --sis-muted: #a99f98;
+    --sis-crimson: #b3121e;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: clamp(2rem, 4.2vw, 3.5rem) clamp(1rem, 4vw, 3rem) clamp(1.75rem, 3.5vw, 2.75rem);
+    border-bottom: 1px solid color-mix(in srgb, var(--sis-bone) 12%, transparent);
+    color: var(--sis-bone);
+}
+
+.sis-chapter-hero-ground {
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    background: linear-gradient(108deg, var(--sis-ink) 0%, #100d14 48%, var(--sis-ground) 100%);
+}
+
+.sis-chapter-hero-ground::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--sis-bone);
+    opacity: 0.11;
+    -webkit-mask: url('/sistema/grain.png') 0 0 / 256px 256px repeat;
+    mask: url('/sistema/grain.png') 0 0 / 256px 256px repeat;
+}
+
+.sis-chapter-hero-glow {
+    position: absolute;
+    z-index: -3;
+    right: 6%;
+    top: -30%;
+    width: clamp(18rem, 34vw, 32rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--sis-accent, var(--sis-crimson)) 26%, transparent) 0%,
+        transparent 68%
+    );
+    pointer-events: none;
+}
+
+.sis-chapter-hero-watermark {
+    position: absolute;
+    z-index: -2;
+    right: -3%;
+    top: 50%;
+    translate: 0 -50%;
+    width: clamp(14rem, 24vw, 24rem);
+    aspect-ratio: 1;
+    color: color-mix(in srgb, var(--sis-bone) 7%, transparent);
+    pointer-events: none;
+}
+
+.sis-chapter-hero-hanja {
+    position: absolute;
+    z-index: -1;
+    right: clamp(1rem, 4vw, 3.5rem);
+    top: 50%;
+    translate: 0 -50%;
+    font-family: var(--font-hanja);
+    font-size: clamp(5.5rem, 12vw, 10.5rem);
+    font-weight: 700;
+    line-height: 0.9;
+    color: color-mix(in srgb, var(--sis-bone) 8%, transparent);
+    letter-spacing: 0.04em;
+    user-select: none;
+    pointer-events: none;
+}
+
+.sis-chapter-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 96rem;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+}
+
+.sis-chapter-hero-copy {
+    max-width: 52rem;
+}
+
+.sis-chapter-hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3.8vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--sis-bone);
+}
+
+.sis-chapter-hero-subtitle {
+    margin-top: 0.75rem;
+    max-width: 64ch;
+    font-size: clamp(0.9rem, 1.1vw, 1.025rem);
+    line-height: 1.6;
+    color: var(--sis-bone-soft);
+}
+
+.sis-chapter-hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.25rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid
+        color-mix(in srgb, var(--sis-accent, var(--sis-crimson)) 70%, transparent);
+}
+
+.sis-chapter-hero-stats dt {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sis-muted);
+}
+
+.sis-chapter-hero-stats dd {
+    margin-top: 0.15rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--sis-bone);
+}
+
+.sis-chapter-hero-rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        var(--sis-accent, var(--sis-crimson)) 0%,
+        color-mix(in srgb, var(--sis-bone) 22%, transparent) 48%,
+        transparent 100%
+    );
+}

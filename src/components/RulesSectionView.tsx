@@ -38,6 +38,7 @@ import { getSealedModules } from './Sidebar';
 import { BuildLabView } from './BuildLabView';
 import { BreathingFormCard } from './breathing/BreathingFormCard';
 import { ShowcaseBannerDeck } from './ShowcaseBannerDeck';
+import { ChapterHeroBand } from './showcase/ChapterHeroBand';
 import { SealedOniPanel } from './showcase/SealedOniPanel';
 import type {
     ManeuverCost,
@@ -177,32 +178,26 @@ function SectionHeader({
     title,
     subtitle,
     badge,
+    hanja,
+    accentHex,
+    stats,
 }: {
     title: string;
     subtitle: string;
     badge?: string;
+    hanja?: string;
+    accentHex?: string;
+    stats?: ReadonlyArray<{ label: string; value: string }>;
 }) {
     return (
-        <header className="mb-5">
-            <div className="flex flex-wrap items-center gap-3.5">
-                <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#ECEAE4] tracking-wide text-balance">
-                            {title}
-                        </h1>
-                        {badge && (
-                            <span className="px-2 py-0.5 rounded-xs text-[10px] font-mono uppercase tracking-wider bg-[#7F1D1D]/30 border border-[#B91C1C]/70 text-[#FCA5A5]">
-                                {badge}
-                            </span>
-                        )}
-                    </div>
-                    <p className="text-sm sm:text-base text-[#B4BAC8] mt-1.5 max-w-[72ch] leading-relaxed">
-                        {subtitle}
-                    </p>
-                </div>
-            </div>
-            <div className="manhwa-rule mt-4" />
-        </header>
+        <ChapterHeroBand
+            title={title}
+            subtitle={subtitle}
+            badge={badge}
+            hanja={hanja}
+            accentHex={accentHex}
+            stats={stats}
+        />
     );
 }
 
@@ -357,6 +352,12 @@ export function RulesSectionView({
                 <SectionHeader
                     title={moduleConfig.title}
                     subtitle="Referência rápida, fluxo de turno e protocolo de vida e morte."
+                    hanja={moduleConfig.hanja}
+                    stats={[
+                        { label: 'Respirações', value: String(catalog.breathings.length) },
+                        { label: 'Manobras', value: String(catalog.maneuvers.length) },
+                        { label: 'Origens', value: String(catalog.origins.length) },
+                    ]}
                 />
 
                 <section
@@ -696,7 +697,13 @@ export function RulesSectionView({
             <div>
                 <SectionHeader
                     title={moduleConfig.title}
-                    subtitle="Núcleo d20, 7 Atributos, Economia de Ações, Descanso e Mecânica de Vida e Morte."
+                    subtitle="Núcleo d20, 7 Atributos, Economia de Ações, Descanso, Vida e Morte e Dons do Sangue (1d100)."
+                    hanja={moduleConfig.hanja}
+                    stats={[
+                        { label: 'Atributos', value: String(CORE_RULES_DATA.attributes.length) },
+                        { label: 'Ações', value: String(CORE_RULES_DATA.actionTypes.length) },
+                        { label: 'Dons 1d100', value: String(BLOOD_GIFTS_DATA.length) },
+                    ]}
                 />
 
                 <UnderlineTabs
@@ -1048,6 +1055,12 @@ export function RulesSectionView({
                 <SectionHeader
                     title={moduleConfig.title}
                     subtitle="Fôlego de Combate, todas as 26 Manobras reais, Tipos de Dano e 19 Status."
+                    hanja={moduleConfig.hanja}
+                    stats={[
+                        { label: 'Manobras', value: String(catalog.maneuvers.length) },
+                        { label: 'Tipos de Dano', value: String(DAMAGE_AND_STATUS_DATA.damageTypes.length) },
+                        { label: 'Status', value: String(DAMAGE_AND_STATUS_DATA.statuses.length) },
+                    ]}
                 />
 
                 <UnderlineTabs
@@ -1722,6 +1735,13 @@ export function RulesSectionView({
                 <SectionHeader
                     title={moduleConfig.title}
                     subtitle="Regra de Proficiência Nominal, 9 Propriedades de Armas, 12 Cores de Nichirin e Arsenal."
+                    hanja={moduleConfig.hanja}
+                    accentHex="#C69C4D"
+                    stats={[
+                        { label: 'Propriedades', value: String(catalog.weaponProperties.length) },
+                        { label: 'Cores Aetherion', value: String(catalog.nichirinColors.length) },
+                        { label: 'Arsenal Base', value: String(catalog.basicArsenal.length) },
+                    ]}
                 />
 
                 <div className="editorial-frame border-l-2 border-l-[#DC2626] p-4">
@@ -1869,7 +1889,14 @@ export function RulesSectionView({
             <div>
                 <SectionHeader
                     title={moduleConfig.title}
-                    subtitle="Progressão sem XP, Patentes 1–14, Maestria 15–20 (Em Avaliação), NR e Vida Civil."
+                    subtitle="Progressão sem XP, Patentes 1–14, Maestria 15–20 (Em Avaliação), NR, Salário, Interlúdio e Vida Civil."
+                    hanja={moduleConfig.hanja}
+                    accentHex="#C69C4D"
+                    stats={[
+                        { label: 'Patentes', value: 'Nv. 1–14' },
+                        { label: 'Maestria', value: 'Nv. 15–20' },
+                        { label: 'NR Máx.', value: '4' },
+                    ]}
                 />
 
                 <UnderlineTabs
@@ -2214,6 +2241,13 @@ export function RulesSectionView({
                     title="Dossiê Oni"
                     subtitle="Linhagem, Metamorfose, Progressão 1–20, Kekkijutsus, 20 Origens e 10 Classes liberadas para o lado Oni."
                     badge="LIBERADO"
+                    hanja={moduleConfig.hanja}
+                    accentHex="#B3121E"
+                    stats={[
+                        { label: 'Origens d20', value: String(oniOrigins.length) },
+                        { label: 'Classes Oni', value: String(oniClasses.length) },
+                        { label: 'Progressão', value: 'Nv. 1–20' },
+                    ]}
                 />
 
                 <UnderlineTabs
