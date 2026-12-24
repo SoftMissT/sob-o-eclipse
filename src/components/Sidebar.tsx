@@ -225,7 +225,7 @@ export function ChapterTabStrip({ modules, activeTarget, onSelect }: ChapterTabS
         >
             <ol
                 ref={listRef}
-                className="tab-strip max-w-7xl mx-auto px-3 sm:px-6 flex items-stretch gap-1 overflow-x-auto"
+                className="tab-strip w-full flex items-stretch gap-1 overflow-x-auto"
             >
                 {overview && (
                     <li className="shrink-0 flex">

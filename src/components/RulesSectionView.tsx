@@ -108,7 +108,7 @@ function UnderlineTabs<T extends string>({
         <div
             role="tablist"
             aria-label={ariaLabel}
-            className="eclipse-rule-tabs tab-strip mb-6 border-b border-[#1E2434] flex items-center gap-1 overflow-x-auto"
+            className="eclipse-rule-tabs tab-strip mb-6 border-b border-[#1E2434] flex items-center gap-1.5 overflow-x-auto pb-px"
         >
             {tabs.map((tab) => {
                 const active = tab.id === activeId;
@@ -119,19 +119,19 @@ function UnderlineTabs<T extends string>({
                         role="tab"
                         aria-selected={active}
                         onClick={() => onChange(tab.id)}
-                        className={`shrink-0 min-h-11 inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626] ${
+                        className={`shrink-0 min-h-11 inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 rounded-t-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DC2626] ${
                             active
-                                ? 'border-[#DC2626] text-[#ECEAE4] bg-[#121722]/60'
-                                : 'border-transparent text-[#9CA3B4] hover:text-[#ECEAE4] hover:bg-[#0B0E15]'
+                                ? 'border-[#DC2626] text-[#ECEAE4] bg-[#141A26]/85'
+                                : 'border-transparent text-[#A8B0C2] hover:text-[#ECEAE4] hover:bg-[#0E121C]'
                         }`}
                     >
                         <span>{tab.label}</span>
                         {typeof tab.count === 'number' && (
                             <span
-                                className={`font-mono tabular-nums text-[10px] px-1.5 py-0.5 rounded-xs border ${
+                                className={`font-mono tabular-nums text-[10px] font-bold px-1.5 py-0.5 rounded-xs border ${
                                     active
-                                        ? 'bg-[#7F1D1D]/40 border-[#B91C1C] text-[#FCA5A5]'
-                                        : 'bg-[#0B0E15] border-[#1E2434] text-[#9CA3B4]'
+                                        ? 'bg-[#7F1D1D]/45 border-[#DC2626]/80 text-[#FECACA]'
+                                        : 'bg-[#0B0E15] border-[#262E42] text-[#A8B0C2]'
                                 }`}
                             >
                                 {tab.count}
@@ -196,7 +196,7 @@ function SectionHeader({
                             </span>
                         )}
                     </div>
-                    <p className="text-sm sm:text-base text-[#9CA3B4] mt-1 max-w-[65ch] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#B4BAC8] mt-1.5 max-w-[72ch] leading-relaxed">
                         {subtitle}
                     </p>
                 </div>
@@ -2094,15 +2094,15 @@ export function RulesSectionView({
                                     diferença e prova clara rende a diferença completa.
                                 </p>
                                 <div className="overflow-x-auto">
-                                    <table className="w-full text-xs text-left">
+                                    <table className="sistema-table">
                                         <thead>
-                                            <tr className="border-b border-[#1E2434] font-mono text-[10px] uppercase text-[#9CA3B4]">
-                                                <th className="py-2 pr-3">Classe</th>
-                                                <th className="py-2 pr-3">Perigo</th>
-                                                <th className="py-2 text-right">Recompensa</th>
+                                            <tr>
+                                                <th>Classe</th>
+                                                <th>Perigo</th>
+                                                <th className="text-right">Recompensa</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-[#1E2434]/60">
+                                        <tbody>
                                             {[
                                                 ['C', 'Pouco perigo', '30 Moedas'],
                                                 ['B', 'Intermediário', '50 Moedas'],
@@ -2111,13 +2111,11 @@ export function RulesSectionView({
                                                 ['SS', 'Mortal', '130 Moedas'],
                                             ].map(([cls, danger, pay]) => (
                                                 <tr key={cls}>
-                                                    <td className="py-2 pr-3 font-mono font-bold text-[#C69C4D]">
+                                                    <td className="font-mono font-bold text-[#E0B96B]">
                                                         Classe {cls}
                                                     </td>
-                                                    <td className="py-2 pr-3 text-[#CBD5E1]">
-                                                        {danger}
-                                                    </td>
-                                                    <td className="py-2 text-right font-mono font-bold text-[#ECEAE4]">
+                                                    <td>{danger}</td>
+                                                    <td className="text-right font-mono font-bold text-[#ECEAE4] tabular-nums">
                                                         {pay}
                                                     </td>
                                                 </tr>
@@ -2242,7 +2240,7 @@ export function RulesSectionView({
                                 onClick={() =>
                                     onNavigateModule('origins-specializations', 'oni-origins')
                                 }
-                                className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                                className="editorial-frame editorial-frame-interactive p-5 text-left"
                             >
                                 <div className="flex items-center justify-between gap-2 mb-2">
                                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626]">
@@ -2268,7 +2266,7 @@ export function RulesSectionView({
                                 onClick={() =>
                                     onNavigateModule('origins-specializations', 'oni-classes')
                                 }
-                                className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                                className="editorial-frame editorial-frame-interactive p-5 text-left"
                             >
                                 <div className="flex items-center justify-between gap-2 mb-2">
                                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626]">
@@ -2292,7 +2290,7 @@ export function RulesSectionView({
                             <button
                                 type="button"
                                 onClick={() => onNavigateModule('character-builder')}
-                                className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                                className="editorial-frame editorial-frame-interactive p-5 text-left"
                             >
                                 <div className="flex items-center justify-between gap-2 mb-2">
                                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D]">
@@ -2419,20 +2417,18 @@ export function RulesSectionView({
                                     CD = 12 + ⌈Nível / 2⌉ + Modificador do Sangue
                                 </p>
                                 <div className="overflow-x-auto">
-                                    <table className="w-full text-left text-xs">
+                                    <table className="sistema-table">
                                         <thead>
-                                            <tr className="border-b border-[#1E2434] text-[#9CA3B4] font-mono text-[10px] uppercase">
-                                                <th className="py-2 pr-3">Fonte do Sangue</th>
-                                                <th className="py-2 text-right">Mod.</th>
+                                            <tr>
+                                                <th>Fonte do Sangue</th>
+                                                <th className="text-right">Mod.</th>
                                             </tr>
                                         </thead>
-                                        <tbody className="divide-y divide-[#1E2434]/60">
+                                        <tbody>
                                             {METAMORFOSE_BLOOD_MODS.map((row) => (
                                                 <tr key={row.source}>
-                                                    <td className="py-2 pr-3 text-[#CBD5E1]">
-                                                        {row.source}
-                                                    </td>
-                                                    <td className="py-2 text-right font-mono font-bold text-[#DC2626]">
+                                                    <td>{row.source}</td>
+                                                    <td className="text-right font-mono font-bold text-[#FCA5A5] tabular-nums">
                                                         {row.modifier}
                                                     </td>
                                                 </tr>
@@ -2608,39 +2604,37 @@ export function RulesSectionView({
                         </div>
 
                         <div className="editorial-frame overflow-x-auto">
-                            <table className="w-full text-left text-xs">
+                            <table className="sistema-table">
                                 <thead>
-                                    <tr className="border-b border-[#1E2434] bg-[#07080C] font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4]">
-                                        <th className="px-4 py-3">Nível</th>
-                                        <th className="px-4 py-3">Título</th>
-                                        <th className="px-4 py-3">Faixa</th>
-                                        <th className="px-4 py-3">PDV Acumulado (+Origem)</th>
-                                        <th className="px-4 py-3 text-right">PDK Acumulado</th>
+                                    <tr>
+                                        <th>Nível</th>
+                                        <th>Título</th>
+                                        <th>Faixa</th>
+                                        <th>PDV Acumulado (+Origem)</th>
+                                        <th className="text-right">PDK Acumulado</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#1E2434]/60">
+                                <tbody>
                                     {ONI_PROGRESSION_TABLE.map((row) => (
-                                        <tr key={row.level} className="hover:bg-[#121722]/60">
-                                            <td className="px-4 py-2.5 font-mono font-bold text-[#ECEAE4] tabular-nums">
+                                        <tr key={row.level}>
+                                            <td className="font-mono font-bold text-[#ECEAE4] tabular-nums">
                                                 {String(row.level).padStart(2, '0')}
                                             </td>
-                                            <td className="px-4 py-2.5 font-medium text-[#ECEAE4]">
+                                            <td className="font-medium text-[#ECEAE4]">
                                                 {row.title}
                                             </td>
-                                            <td className="px-4 py-2.5 text-[#9CA3B4]">
-                                                {row.tier}
-                                            </td>
-                                            <td className="px-4 py-2.5 font-mono text-[#CBD5E1]">
+                                            <td className="text-[#A8B0C2]">{row.tier}</td>
+                                            <td className="font-mono text-[#D6DBE6]">
                                                 {row.pdvBonus}
                                             </td>
-                                            <td className="px-4 py-2.5 text-right font-mono font-bold text-[#C69C4D]">
+                                            <td className="text-right font-mono font-bold text-[#E0B96B] tabular-nums">
                                                 {row.pdkBonus}
                                             </td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
-                            <p className="px-4 py-2.5 border-t border-[#1E2434] text-[11px] text-[#9CA3B4]">
+                            <p className="px-4 py-2.5 border-t border-[#1E2434] text-[11px] text-[#A8B0C2]">
                                 * No Nível 9, o ganho de PDK inclui +10 PDK do nível e +10 PDK
                                 Máximo do Pulso de Sangue Superior.
                             </p>
