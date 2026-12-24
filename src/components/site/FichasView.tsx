@@ -7,6 +7,14 @@ import {
     type CharacterStatus,
     type FactionId,
 } from '../../data/characters';
+import { PlayerSheetView } from './PlayerSheetView';
+
+export type FichasMode = 'arquivo' | 'minhas-fichas';
+
+interface FichasViewProps {
+    initialMode?: FichasMode;
+    onConnectDiscord?: () => void;
+}
 
 const STATUS_LABELS: Record<CharacterStatus, string> = {
     ativo: 'ATIVO',
@@ -20,9 +28,14 @@ function prefersReducedMotion(): boolean {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function FichasView() {
+export function FichasView({ initialMode = 'arquivo', onConnectDiscord }: FichasViewProps = {}) {
+    const [mode, setMode] = useState<FichasMode>(initialMode);
     const [selectedFaction, setSelectedFaction] = useState<FactionId>('todas');
     const [activeCard, setActiveCard] = useState<CharacterCard | null>(null);
+
+    useEffect(() => {
+        setMode(initialMode);
+    }, [initialMode]);
 
     const trackRef = useRef<HTMLDivElement>(null);
     const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -160,6 +173,44 @@ export function FichasView() {
                     </p>
                 </header>
 
+                {/* Alternador: Arquivo da Campanha vs Minhas Fichas (Jogador) */}
+                <div
+                    role="tablist"
+                    aria-label="Modo de visualização das Fichas"
+                    className="mb-6 border-b border-[#1E2434] flex items-center gap-1.5 overflow-x-auto pb-px"
+                >
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={mode === 'arquivo'}
+                        onClick={() => setMode('arquivo')}
+                        className={`shrink-0 min-h-11 inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 rounded-t-sm transition-colors ${
+                            mode === 'arquivo'
+                                ? 'border-[#DC2626] text-[#ECEAE4] bg-[#141A26]/85'
+                                : 'border-transparent text-[#A8B0C2] hover:text-[#ECEAE4] hover:bg-[#0E121C]'
+                        }`}
+                    >
+                        Arquivo da Campanha
+                    </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={mode === 'minhas-fichas'}
+                        onClick={() => setMode('minhas-fichas')}
+                        className={`shrink-0 min-h-11 inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 rounded-t-sm transition-colors ${
+                            mode === 'minhas-fichas'
+                                ? 'border-[#DC2626] text-[#ECEAE4] bg-[#141A26]/85'
+                                : 'border-transparent text-[#A8B0C2] hover:text-[#ECEAE4] hover:bg-[#0E121C]'
+                        }`}
+                    >
+                        Minhas Fichas (Jogador)
+                    </button>
+                </div>
+
+                {mode === 'minhas-fichas' ? (
+                    <PlayerSheetView onConnectDiscord={onConnectDiscord} />
+                ) : (
+                    <>
                 {/* Filtros de facção */}
                 <div className="fichas-toolbar">
                     <div
@@ -394,6 +445,8 @@ export function FichasView() {
                         ))}
                     </div>
                 </div>
+                    </>
+                )}
             </div>
 
             {/* Modal de Dossiê Completo */}

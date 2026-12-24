@@ -22,7 +22,7 @@ import { ArsenalSection } from './components/site/ArsenalSection';
 import { SiteCursor } from './components/site/SiteCursor';
 import { DiarioSection } from './components/site/DiarioSection';
 import { DossieSection } from './components/site/DossieSection';
-import { FichasView } from './components/site/FichasView';
+import { FichasView, type FichasMode } from './components/site/FichasView';
 import { HeroSection } from './components/site/HeroSection';
 import { IntroOverlay } from './components/site/IntroOverlay';
 import { LivingBackground } from './components/site/LivingBackground';
@@ -89,6 +89,7 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
     const handledChapterSeq = useRef(0);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [discordNoticeOpen, setDiscordNoticeOpen] = useState(false);
+    const [fichasMode, setFichasMode] = useState<FichasMode>('arquivo');
     const searchButtonRef = useRef<HTMLButtonElement>(null);
     const searchReturnFocus = useRef<HTMLElement | null>(null);
     const searchNavigated = useRef(false);
@@ -310,7 +311,12 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                     />
                 );
             case 'fichas':
-                return <FichasView />;
+                return (
+                    <FichasView
+                        initialMode={fichasMode}
+                        onConnectDiscord={() => setDiscordNoticeOpen(true)}
+                    />
+                );
             case 'sistema':
                 if (route.subKind) {
                     const oniReleased =
@@ -404,9 +410,20 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                         </button>
                     </div>
                     <p className="text-xs text-[#D6D2C9] leading-relaxed">
-                        O login via Discord conectará sua conta ao Supabase (RLS) para liberar sua
-                        ficha pessoal, dados 3D salvos e acesso restrito da mesa.
+                        O login via Discord conectará sua conta ao Supabase (RLS) para liberar suas
+                        fichas atribuídas pelo Mestre, diário privado e dados 3D salvos.
                     </p>
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setDiscordNoticeOpen(false);
+                            setFichasMode('minhas-fichas');
+                            navigate('#/fichas');
+                        }}
+                        className="w-full py-2 px-3 rounded-xs bg-[#5865F2] hover:bg-[#4752C4] font-mono text-[11px] font-bold uppercase tracking-wider text-[#ECEAE4] transition-colors"
+                    >
+                        Abrir Minhas Fichas (Prévia)
+                    </button>
                 </div>
             )}
 
