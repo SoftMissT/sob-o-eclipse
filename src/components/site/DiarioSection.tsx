@@ -125,10 +125,10 @@ export function DiarioSection({ sessions, modules, onOpenChapter }: DiarioSectio
                 </div>
                 <div className="lg:col-span-5 space-y-8">
                     <MediaSlot
-                        ratio="3 / 4"
-                        caption="Sessão 06 · O Nome que a Névoa Não Apaga"
-                        src="foundry/sessoes/ses-06.webp"
-                        alt="Banner oficial da Sessão 06 — O Nome que a Névoa Não Apaga"
+                        ratio="16 / 9"
+                        caption="Sessão 07 · A Chama da Verdade"
+                        src="foundry/sessoes/ses-07.jpg"
+                        alt="Banner oficial da Sessão 07 · A Chama da Verdade"
                     />
                     <SealedRecordList
                         modules={records}

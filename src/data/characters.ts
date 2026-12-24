@@ -154,22 +154,6 @@ export const CHARACTER_CARDS: readonly CharacterCard[] = [
 
     // ── OUTROS PERSONAGENS (ELENCO ESSENCIAL, YUSUNG, TOEMASA & DONGBAEK) ──
     {
-        id: 'npc-noah',
-        code: 'NPC · 01',
-        discovered: true,
-        name: 'Noah',
-        alias: 'Novo Rosto · Recruta Toemasa',
-        faction: 'toemasa',
-        factionLabel: 'Toemasa',
-        origin: 'Chegada recente · Sessão 04',
-        style: 'Em revelação em mesa',
-        status: 'ativo',
-        portrait: 'personagens/noah.png',
-        summary:
-            'O novo rosto que passa a caminhar pelos corredores de Yuseong-gu na segunda-feira após a Seleção, antes do convite à Toemasa.',
-        notes: ['Apresentado no gancho público da Sessão 04 (Novos Nomes, Antigas Portas).'],
-    },
-    {
         id: 'npc-kwon-seong-jin',
         code: 'NPC · 02',
         discovered: true,

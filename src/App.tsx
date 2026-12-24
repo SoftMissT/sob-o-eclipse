@@ -26,7 +26,7 @@ import { FichasView, type FichasMode } from './components/site/FichasView';
 import { HeroSection } from './components/site/HeroSection';
 import { IntroOverlay } from './components/site/IntroOverlay';
 import { LivingBackground } from './components/site/LivingBackground';
-import { MapaSection } from './components/site/MapaSection';
+import { MissionsSection } from './components/site/MissionsSection';
 import { MundoSection } from './components/site/MundoSection';
 import { PrivacyPolicyModal } from './components/site/PrivacyPolicyModal';
 import { deleteOwnAccount, exportOwnPersonalData } from './lib/supabaseClient';
@@ -313,8 +313,8 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                         onOpenChapter={openChapterFromPage}
                     />
                 );
-            case 'mapa':
-                return <MapaSection />;
+            case 'missoes':
+                return <MissionsSection />;
             case 'sessoes':
                 return (
                     <DiarioSection
@@ -474,9 +474,8 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                                 type="button"
                                 onClick={async () => {
                                     setDsarFeedback(null);
-                                    const { payload, error } = await exportOwnPersonalData(
-                                        authProfile
-                                    );
+                                    const { payload, error } =
+                                        await exportOwnPersonalData(authProfile);
                                     if (error || !payload) {
                                         setDsarFeedback(
                                             error ?? 'Não foi possível exportar seus dados.'

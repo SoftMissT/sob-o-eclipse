@@ -44,8 +44,8 @@ describe('perfil da cena por capítulo', () => {
     });
 
     it('seção desconhecida ou ausente cai no perfil padrão', () => {
-        expect(sceneProfileFor(null)).toEqual(sceneProfileFor('mapa'));
-        expect(sceneProfileFor('inexistente')).toEqual(sceneProfileFor('mapa'));
+        expect(sceneProfileFor(null)).toEqual(sceneProfileFor('missoes'));
+        expect(sceneProfileFor('inexistente')).toEqual(sceneProfileFor('missoes'));
     });
 
     it('valores ficam entre 0 e 1', () => {

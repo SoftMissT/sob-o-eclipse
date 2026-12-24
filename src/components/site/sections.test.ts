@@ -19,7 +19,7 @@ describe('seções da página única', () => {
             'dossie',
             'arsenal',
             'mundo',
-            'mapa',
+            'missoes',
             'sessoes',
         ]);
         expect(PORTAL_SECTION_IDS).not.toContain('fichas');
@@ -31,7 +31,7 @@ describe('seções da página única', () => {
             'Dossiê',
             'Arsenal',
             'Mundo',
-            'Mapa',
+            'Missões',
             'Sessões',
             'Fichas',
             'Sistema',
@@ -40,7 +40,7 @@ describe('seções da página única', () => {
             '#/dossie',
             '#/arsenal',
             '#/mundo',
-            '#/mapa',
+            '#/missoes',
             '#/sessoes',
             '#/fichas',
             '#/sistema',
@@ -52,7 +52,7 @@ describe('seções da página única', () => {
             'Arquivo da campanha',
             'Lâminas e armas',
             'Cronologia',
-            'Yuseong-gu',
+            'Atuais & Emergenciais',
             'Toda sexta, 21h',
             'Arquivo & facções',
             'Manual de regras',
@@ -78,9 +78,9 @@ describe('seções da página única', () => {
     it('alterna os fundos e informa o tema anterior para a emenda', () => {
         expect(getPreviousTheme('topo')).toBeNull();
         expect(getPreviousTheme('dossie')).toBe('black');
-        expect(getPreviousTheme('arsenal')).toBe('crimson');
-        expect(getPreviousTheme('mapa')).toBe('paper');
-        expect(getPreviousTheme('sessoes')).toBe('crimson');
+        expect(getPreviousTheme('arsenal')).toBe('black');
+        expect(getPreviousTheme('missoes')).toBe('paper');
+        expect(getPreviousTheme('sessoes')).toBe('black');
         expect(getPreviousTheme('sistema')).toBeNull();
     });
 

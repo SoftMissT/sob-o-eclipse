@@ -26,7 +26,7 @@ const DEDICATED_SCREENS: readonly SiteScreen[] = [
     'dossie',
     'arsenal',
     'mundo',
-    'mapa',
+    'missoes',
     'sessoes',
     'fichas',
     'sistema',
@@ -34,11 +34,12 @@ const DEDICATED_SCREENS: readonly SiteScreen[] = [
 
 /**
  * Resolve o hash para uma tela dedicada (`#/dossie`, `#/arsenal`, `#/mundo`,
- * `#/mapa`, `#/sessoes`, `#/fichas`, `#/sistema`), aceitando também âncoras
- * legadas (`#dossie`, `#arsenal`, etc.). Qualquer outro hash abre a capa (`topo`).
+ * `#/missoes`, `#/sessoes`, `#/fichas`, `#/sistema`), aceitando também âncoras
+ * legadas (`#dossie`, `#/mapa` → `missoes`, etc.). Qualquer outro hash abre a capa (`topo`).
  */
 export function parseRoute(hash: string): SiteScreen {
     const clean = hash.replace(/^#\/?/, '').split('/')[0]?.toLowerCase() ?? '';
+    if (clean === 'mapa') return 'missoes';
     const match = DEDICATED_SCREENS.find((s) => s === clean);
     return match ?? 'topo';
 }

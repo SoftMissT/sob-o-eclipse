@@ -20,7 +20,7 @@ describe('SiteHeader', () => {
         ).toHaveLength(2);
         expect(html.match(/aria-current="page"/g)).toHaveLength(2);
         expect(html).toContain('data-tone="black"');
-        expect(renderHeader({ activeSection: 'dossie' })).toContain('data-tone="crimson"');
+        expect(renderHeader({ activeSection: 'dossie' })).toContain('data-tone="black"');
     });
 
     it('na capa nenhuma aba fica ativa', () => {
@@ -49,7 +49,7 @@ describe('SiteHeader', () => {
             'Arquivo da campanha',
             'Lâminas e armas',
             'Cronologia',
-            'Yuseong-gu',
+            'Atuais &amp; Emergenciais',
             'Toda sexta, 21h',
             'Arquivo &amp; facções',
             'Manual de regras',

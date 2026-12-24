@@ -841,22 +841,23 @@
         cursor: grabbing;
     }
 
-    /* Feixe vertical de vitrine focado na arma ativa */
+    /* Halo suave de vitrine focado na arma ativa (sem cone cinza chapado) */
     .arsenal-beam {
         position: absolute;
         left: 50%;
-        top: 0;
-        width: min(36rem, 62%);
-        height: 100%;
-        translate: -50% 0;
+        top: 50%;
+        width: min(30rem, 56%);
+        height: 76%;
+        translate: -50% -50%;
         pointer-events: none;
-        clip-path: polygon(38% 0, 62% 0, 88% 100%, 12% 100%);
-        background: linear-gradient(
-            180deg,
-            color-mix(in oklab, var(--blade) 16%, transparent) 0%,
-            color-mix(in oklab, var(--arsenal-hot) 6%, transparent) 62%,
-            transparent 100%
+        border-radius: 999px;
+        background: radial-gradient(
+            ellipse 55% 60% at 50% 50%,
+            color-mix(in oklab, var(--blade) 14%, rgb(220 38 38 / 0.14)) 0%,
+            rgb(198 156 77 / 0.05) 45%,
+            transparent 75%
         );
+        filter: blur(22px);
     }
 
     /* Brilho no chão sob a arma */

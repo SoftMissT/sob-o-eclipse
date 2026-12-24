@@ -115,7 +115,7 @@ export const CHAPTER_PROFILES: Readonly<Record<SiteSectionId, SceneProfile>> = {
         fog: 0.7,
         beam: 0,
     },
-    mapa: DEFAULT_PROFILE,
+    missoes: DEFAULT_PROFILE,
     sessoes: {
         halo: 0.3,
         field: 0.08,
@@ -169,7 +169,8 @@ export type SceneMode = 'static' | 'animated';
 
 /** Celular, toque, movimento reduzido, sem GPU ou sem WebGL2: só o gradiente CSS, sem loop. */
 export function decideSceneMode(env: SceneEnvironment): SceneMode {
-    if (!env.webgl || env.hardwareAccelerated === false || env.reducedMotion || env.coarsePointer) return 'static';
+    if (!env.webgl || env.hardwareAccelerated === false || env.reducedMotion || env.coarsePointer)
+        return 'static';
     return env.width < STATIC_MAX_WIDTH ? 'static' : 'animated';
 }
 

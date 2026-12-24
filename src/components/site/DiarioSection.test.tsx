@@ -58,9 +58,9 @@ describe('Sessões (#sessoes)', () => {
         expect(html).toContain('Dossiê · 05');
         expect(html).not.toContain('Registro selado pelo Mestre');
         expect(html).not.toContain('Crônicas &amp; Sessões');
-        // A página pública de Sessões continua: relatos e o recorte ilustrado.
+        // A página pública de Sessões continua: relatos e o recorte ilustrado da Sessão 07.
         expect(html).toContain('Sem relatos publicados');
-        expect(html).toContain('foundry/sessoes/ses-06.webp');
+        expect(html).toContain('foundry/sessoes/ses-07.jpg');
     });
 
     it('liberadas pelo Mestre, as crônicas voltam como registro com link para o Sistema', () => {

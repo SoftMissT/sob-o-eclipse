@@ -200,13 +200,27 @@ export const MESA_SESSIONS: readonly MesaSession[] = [
     {
         id: 'arco1-s06',
         date: '2026-12-25',
-        arc: 'Arco I · Retorno Sombrio · Próxima Sessão',
-        status: 'Próxima Sessão',
+        arc: 'Arco I · Retorno Sombrio',
+        status: 'Finalizada',
         title: 'Sessão 06 · O Nome que a Névoa Não Apaga',
-        summary: 'Pauta em breve.',
+        summary:
+            'Entre as sombras do passado e os caminhos ocultos pela névoa, Han Jong-Un enfrenta forças ancestrais que desafiam os limites de sua determinação e de sua vontade de alcançar o impossível.',
         cover: {
             file: 'foundry/sessoes/ses-06.webp',
-            alt: 'Banner 16:9 · Arco I Sessão 06 — O Nome que a Névoa Não Apaga',
+            alt: 'Banner 16:9 · Arco I Sessão 06 · O Nome que a Névoa Não Apaga',
+        },
+    },
+    {
+        id: 'arco1-s07',
+        date: '2027-01-01',
+        arc: 'Arco I · Retorno Sombrio · Sessão Atual',
+        status: 'Próxima Sessão',
+        title: 'Sessão 07 · A Chama da Verdade',
+        summary:
+            'Entre chamas e neve, Hwan Enko confronta forças ancestrais que colocam sua determinação à prova e desafiam o verdadeiro significado de proteger aqueles que ama.',
+        cover: {
+            file: 'foundry/sessoes/ses-07.jpg',
+            alt: 'Banner 16:9 · Arco I Sessão 07 · A Chama da Verdade',
         },
     },
 ];

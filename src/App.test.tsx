@@ -8,7 +8,7 @@ describe('App na capa (#topo)', () => {
     it('monta a capa isolada com atalhos para todas as telas dedicadas', () => {
         const ids = [...html.matchAll(/<section id="([a-z]+)"/g)].map((match) => match[1]);
         expect(ids).toEqual(['topo']);
-        for (const id of ['dossie', 'arsenal', 'mundo', 'mapa', 'sessoes', 'fichas', 'sistema']) {
+        for (const id of ['dossie', 'arsenal', 'mundo', 'missoes', 'sessoes', 'fichas', 'sistema']) {
             expect(html).toContain(`href="#/${id}"`);
         }
         expect(html).not.toContain('href="#/estudio"');
@@ -22,7 +22,7 @@ describe('App na capa (#topo)', () => {
     });
 
     it('o cabeçalho fixo leva às 7 telas dedicadas, com busca e sem Estúdio/Painel do Mestre', () => {
-        for (const id of ['dossie', 'arsenal', 'mundo', 'mapa', 'sessoes', 'fichas', 'sistema']) {
+        for (const id of ['dossie', 'arsenal', 'mundo', 'missoes', 'sessoes', 'fichas', 'sistema']) {
             expect(html).toContain(`href="#/${id}"`);
         }
         expect(html).toContain('href="#topo"');

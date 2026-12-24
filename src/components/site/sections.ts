@@ -5,7 +5,7 @@ import type { ModuleId, ModuleReleaseConfig } from '../../types/system';
  * #/mundo, #/mapa, #/sessoes, #/fichas, #/sistema), mantendo a capa em #topo.
  */
 export type SiteSectionId =
-    'topo' | 'dossie' | 'arsenal' | 'mundo' | 'mapa' | 'sessoes' | 'fichas' | 'sistema';
+    'topo' | 'dossie' | 'arsenal' | 'mundo' | 'missoes' | 'sessoes' | 'fichas' | 'sistema';
 
 /** Fundo do capítulo; os valores vêm dos tokens `--color-chapter-*` de index.css. */
 export type ChapterTheme = 'black' | 'crimson' | 'paper';
@@ -52,7 +52,7 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
         tagline: 'Arquivo da campanha',
         hanja: '文書',
         hangul: '문서',
-        theme: 'crimson',
+        theme: 'black',
     },
     {
         id: 'arsenal',
@@ -74,16 +74,15 @@ export const SITE_SECTIONS: readonly SiteSection[] = [
         hangul: '세계',
         theme: 'paper',
     },
-    // Âncora reservada: o mapa interativo vem em outra entrega.
     {
-        id: 'mapa',
-        label: 'Mapa',
+        id: 'missoes',
+        label: 'Missões',
         number: '04',
-        subject: 'Cartografia',
-        tagline: 'Yuseong-gu',
-        hanja: '地圖',
-        hangul: '지도',
-        theme: 'crimson',
+        subject: 'Quadro operacional',
+        tagline: 'Atuais & Emergenciais',
+        hanja: '任務',
+        hangul: '임무',
+        theme: 'black',
     },
     {
         id: 'sessoes',

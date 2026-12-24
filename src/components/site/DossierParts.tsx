@@ -17,13 +17,14 @@ interface MediaSlotProps {
 export function MediaSlot({ ratio, caption, src, alt }: MediaSlotProps) {
     const ratioLabel = ratio.replace(/\s*\/\s*/, ':');
     if (src) {
-        const resolvedSrc = src.startsWith('http') || src.startsWith('/')
-            ? src
-            : `${import.meta.env.BASE_URL}${src}`;
+        const resolvedSrc =
+            src.startsWith('http') || src.startsWith('/')
+                ? src
+                : `${import.meta.env.BASE_URL}${src}`;
         return (
             <figure className="media-slot-figure">
                 <div
-                    className="media-slot overflow-hidden p-0 border border-white/10"
+                    className="relative w-full overflow-hidden rounded-xs border border-[#F1E8DD]/15 bg-chapter-black shadow-2xl"
                     style={{ aspectRatio: ratio }}
                 >
                     <img
@@ -31,7 +32,7 @@ export function MediaSlot({ ratio, caption, src, alt }: MediaSlotProps) {
                         alt={alt ?? caption}
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover"
+                        className="absolute inset-0 w-full h-full object-cover"
                     />
                 </div>
                 <figcaption className="media-slot-caption">{caption}</figcaption>

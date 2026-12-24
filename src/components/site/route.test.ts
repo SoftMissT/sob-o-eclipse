@@ -10,7 +10,8 @@ describe('rota por hash (arquitetura multi-telas)', () => {
         expect(parseRoute('#dossie')).toBe('dossie');
         expect(parseRoute('#/arsenal')).toBe('arsenal');
         expect(parseRoute('#/mundo')).toBe('mundo');
-        expect(parseRoute('#/mapa')).toBe('mapa');
+        expect(parseRoute('#/missoes')).toBe('missoes');
+        expect(parseRoute('#/mapa')).toBe('missoes');
         expect(parseRoute('#/sessoes')).toBe('sessoes');
         expect(parseRoute('#/estudio')).toBe('topo');
         expect(parseRoute('')).toBe('topo');
