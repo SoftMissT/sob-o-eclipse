@@ -10,4 +10,4 @@
 4. **Operadores e Transferência Internacional (Arts. 33 e 39)**: Supabase Inc. (EUA — `us-east-2`), Vercel Inc. (EUA) e Discord Inc. (EUA).
 5. **Direitos do Titular (Art. 18) e Autoatendimento**: botões **Exportar meus dados (JSON)** e **Excluir minha conta (LGPD)** disponíveis diretamente no menu da conta logada, além do canal de comunicação com o titular (prazos ATPP: até 15 dias declaração simplificada / até 30 dias declaração completa).
 6. **Retenção e Exclusão (Arts. 15 e 16)**: exclusão imediata de perfil, fichas e diário via `delete_my_account()`, mantendo apenas o código anônimo sem vínculo pessoal em `account_code_registry` para impedir reuso.
-7. **Canal de Comunicação com o Titular (Res. 2/2022, Art. 11, § 1º)**: atualizar com e-mail dedicado do Controlador antes de iniciar cobranças comerciais.
+7. **Canal de Comunicação com o Titular (Res. 2/2022, Art. 11, § 1º)**: `softmisstt@gmail.com` (e Discord oficial da campanha).

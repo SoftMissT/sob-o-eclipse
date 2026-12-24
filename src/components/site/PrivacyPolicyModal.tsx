@@ -160,9 +160,14 @@ export function PrivacyPolicyModal({ isOpen, onClose }: PrivacyPolicyModalProps)
                         </h3>
                         <p className="text-xs text-[#ECEAE4]">
                             Para dúvidas, solicitações LGPD ou exercício de direitos de titular,
-                            entre em contato diretamente com o Controlador / Mestre pelo Discord
-                            oficial da campanha ou pelo canal de privacidade divulgado no servidor
-                            da mesa.
+                            entre em contato diretamente com o Controlador pelo e-mail{' '}
+                            <a
+                                href="mailto:softmisstt@gmail.com"
+                                className="font-mono text-[#C69C4D] underline underline-offset-4 hover:text-[#ECEAE4]"
+                            >
+                                softmisstt@gmail.com
+                            </a>{' '}
+                            ou pelo Discord oficial da campanha.
                         </p>
                     </section>
                 </div>

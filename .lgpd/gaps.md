@@ -7,7 +7,7 @@ Data: 2026-12-24 | Regime: ATPP (Res. CD/ANPD nº 2/2022) + intenção comercial
 ## P0 — Prioridade Crítica (CONCLUÍDO NO CÓDIGO E NO BANCO — 2026-12-24)
 
 1. ~~**Política de Privacidade ausente no site**~~ *(Resolvido — `PrivacyPolicyModal.tsx` no rodapé e no modal Discord, v1.0 alinhada ao Art. 9º e cláusula 18+)*
-2. ~~**Canal de comunicação com o titular não divulgado**~~ *(Resolvido no layout — seção 7 de `PrivacyPolicyModal.tsx`; pendência residual: incluir e-mail comercial dedicado antes de vender mesas)*
+2. ~~**Canal de comunicação com o titular não divulgado**~~ *(Resolvido — `softmisstt@gmail.com` divulgado na seção 7 de `PrivacyPolicyModal.tsx` e `.lgpd/policies/privacy-policy-v1.md`)*
 3. ~~**Direitos do titular (DSAR: acesso, portabilidade e exclusão de conta)**~~ *(Resolvido — botões `Exportar meus dados (JSON)` e `Excluir minha conta (LGPD)` via RPC `public.delete_my_account()` + limpeza de `localStorage`)*
 
 ## P1 — Prioridade Alta (Operacional / Contratual — fora do código)

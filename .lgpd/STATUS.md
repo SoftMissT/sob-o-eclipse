@@ -6,7 +6,7 @@
 **Público / ECA Digital**: Maiores de 18 anos / mesa fechada controlada pelo Mestre (cláusula 18+ publicada na Política de Privacidade)
 **Início**: 2026-12-24
 **Última atualização**: 2026-12-24
-**Encarregado / Canal (Res. 2/2022, Art. 11)**: Canal divulgado no modal de Política de Privacidade (pendente incluir e-mail comercial dedicado antes de iniciar vendas)
+**Encarregado / Canal (Res. 2/2022, Art. 11)**: ATPP baixo risco — canal dedicado do titular: `softmisstt@gmail.com` (divulgado em `PrivacyPolicyModal.tsx`)
 
 ## Escopo verificado vs. fora do repositório
 - **Verificado no código**: `PrivacyPolicyModal.tsx`, `supabaseClient.ts` (`exportOwnPersonalData`, `deleteOwnAccount`), migration `add_lgpd_dsar_delete_account` (`delete_my_account()`), `App.tsx`, `FichasView.tsx`, `vercel.json` (CSP), Supabase Security Advisor (0 alertas em nossas funções).
@@ -24,9 +24,8 @@
 
 ## Pendências organizacionais antes de iniciar vendas comerciais
 1. Arquivar os DPAs da Supabase e Vercel (transferência internacional EUA — LGPD Art. 33 / Res. CD/ANPD nº 19/2024).
-2. Adicionar e-mail dedicado do Controlador no Canal do Titular (`PrivacyPolicyModal.tsx` e `.lgpd/policies/privacy-policy-v1.md`).
-3. Ao ativar cobranças de mesas, integrar gateway regulado (sem armazenar cartão no Supabase) e atualizar `.lgpd/ROPA.md` com a operação de faturamento/guarda fiscal (Art. 7º, II e V; Art. 16, I).
-4. Submeter Política v1.0 e ROPA à revisão jurídica formal.
+2. Ao ativar cobranças de mesas, integrar gateway regulado (sem armazenar cartão no Supabase) e atualizar `.lgpd/ROPA.md` com a operação de faturamento/guarda fiscal (Art. 7º, II e V; Art. 16, I).
+3. Submeter Política v1.0 e ROPA à revisão jurídica formal.
 
 ## Artefatos gerados
 - `.lgpd/STATUS.md` — atualizado, 2026-12-24
