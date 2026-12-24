@@ -313,11 +313,14 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                 return <FichasView />;
             case 'sistema':
                 if (route.subKind) {
+                    const oniReleased =
+                        navModules.find((m) => m.id === 'oni-dossier')?.released === true;
                     return (
                         <EntityShowcasePage
                             kind={route.subKind}
                             entityId={route.subId ?? ''}
                             catalog={catalog}
+                            oniReleased={oniReleased}
                             onBackToSistema={() => {
                                 setSystemTarget('origins-specializations');
                                 navigate('#/sistema');

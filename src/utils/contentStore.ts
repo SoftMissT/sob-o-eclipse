@@ -1,5 +1,6 @@
 import { BREATHINGS_DATA } from '../data/breathings';
 import { MANEUVERS_DATA } from '../data/maneuvers';
+import { ONI_ORIGINS_DATA, ONI_SPECIALIZATIONS_DATA } from '../data/oniCatalog';
 import { ORIGINS_DATA } from '../data/origins';
 import { SPECIALIZATIONS_DATA } from '../data/specializations';
 import { WEAPONS_AND_GEAR_DATA } from '../data/weaponsAndGear';
@@ -50,11 +51,17 @@ function mergeById<T extends { id: string }>(base: T[], incoming?: T[]): T[] {
     return Array.from(map.values());
 }
 
+const BASE_ORIGINS: OriginRule[] = [...ORIGINS_DATA, ...ONI_ORIGINS_DATA];
+const BASE_SPECIALIZATIONS: SpecializationRule[] = [
+    ...SPECIALIZATIONS_DATA,
+    ...ONI_SPECIALIZATIONS_DATA,
+];
+
 export function buildMergedCatalog(pack: ContentPackV1 | null): MergedSystemCatalog {
     if (!pack) {
         return {
-            origins: ORIGINS_DATA,
-            specializations: SPECIALIZATIONS_DATA,
+            origins: BASE_ORIGINS,
+            specializations: BASE_SPECIALIZATIONS,
             breathings: BREATHINGS_DATA,
             maneuvers: MANEUVERS_DATA.maneuvers,
             weaponProperties: WEAPONS_AND_GEAR_DATA.properties,
@@ -66,11 +73,11 @@ export function buildMergedCatalog(pack: ContentPackV1 | null): MergedSystemCata
     }
 
     return {
-        origins: mergeById(ORIGINS_DATA, pack.origins).map((origin) => ({
+        origins: mergeById(BASE_ORIGINS, pack.origins).map((origin) => ({
             ...origin,
             awaitingFullPack: origin.abilities.length > 0 ? false : origin.awaitingFullPack,
         })),
-        specializations: mergeById(SPECIALIZATIONS_DATA, pack.specializations).map((spec) => ({
+        specializations: mergeById(BASE_SPECIALIZATIONS, pack.specializations).map((spec) => ({
             ...spec,
             awaitingFullPack: spec.ranks.some((r) => !r.awaitingFullPack)
                 ? spec.ranks.some((r) => r.awaitingFullPack)

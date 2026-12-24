@@ -8,7 +8,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Artista Marcial',
         epithet: 'O Corpo de Diamante',
         accentHex: '#DC2626',
-        bannerImage: '/banners/origens/org-01.png',
+        bannerImage: '/banners/origens/org-01.webp',
         heroLine: 'A Respiração percorre ossos e tendões e se concentra no impacto.',
         basePdv: 16,
         basePdr: 10,
@@ -37,7 +37,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Civilizado',
         epithet: 'O Mestre da Lábia',
         accentHex: '#C69C4D',
-        bannerImage: '/banners/origens/org-02.png',
+        bannerImage: '/banners/origens/org-02.webp',
         basePdv: 10,
         basePdr: 5,
         summary:
@@ -65,7 +65,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Corsário',
         epithet: 'Bandeira Negra',
         accentHex: '#EA580C',
-        bannerImage: '/banners/origens/org-03.png',
+        bannerImage: '/banners/origens/org-03.webp',
         basePdv: 14,
         basePdr: 7,
         summary:
@@ -93,7 +93,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Criado por Ex-Hashira',
         epithet: 'O Legado Traumatizado',
         accentHex: '#B91C1C',
-        bannerImage: '/banners/origens/org-04.png',
+        bannerImage: '/banners/origens/org-04.webp',
         basePdv: 12,
         basePdr: 9,
         summary:
@@ -121,7 +121,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Descendente Perdido',
         epithet: 'O Sangue Antigo',
         accentHex: '#9333EA',
-        bannerImage: '/banners/origens/org-05.png',
+        bannerImage: '/banners/origens/org-05.webp',
         basePdv: 12,
         basePdr: 10,
         summary:
@@ -149,7 +149,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Estrangeiro',
         epithet: 'O Estilo Exótico',
         accentHex: '#0EA5E9',
-        bannerImage: '/banners/origens/org-06.png',
+        bannerImage: '/banners/origens/org-06.webp',
         basePdv: 13,
         basePdr: 8,
         summary:
@@ -177,7 +177,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Isolado',
         epithet: 'O Sobrevivente Primal',
         accentHex: '#16A34A',
-        bannerImage: '/banners/origens/org-07.png',
+        bannerImage: '/banners/origens/org-07.webp',
         basePdv: 16,
         basePdr: 4,
         summary:
@@ -205,7 +205,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Militar',
         epithet: 'O Tático de Campo',
         accentHex: '#64748B',
-        bannerImage: '/banners/origens/org-08.png',
+        bannerImage: '/banners/origens/org-08.webp',
         basePdv: 13,
         basePdr: 6,
         summary:
@@ -233,7 +233,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Monge',
         epithet: 'O Pilar Espiritual',
         accentHex: '#D97706',
-        bannerImage: '/banners/origens/org-09.png',
+        bannerImage: '/banners/origens/org-09.webp',
         basePdv: 12,
         basePdr: 14,
         summary:
@@ -261,7 +261,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Ninja',
         epithet: 'A Sombra Silenciosa',
         accentHex: '#4F46E5',
-        bannerImage: '/banners/origens/org-10.png',
+        bannerImage: '/banners/origens/org-10.webp',
         basePdv: 13,
         basePdr: 14,
         summary:
@@ -289,7 +289,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Samurai',
         epithet: 'Honra Acima de Tudo',
         accentHex: '#E11D48',
-        bannerImage: '/banners/origens/org-11.png',
+        bannerImage: '/banners/origens/org-11.webp',
         basePdv: 14,
         basePdr: 6,
         summary:
@@ -317,7 +317,7 @@ export const ORIGINS_DATA: OriginRule[] = [
         name: 'Tsuguko',
         epithet: 'Herdeiro do Pilar',
         accentHex: '#F59E0B',
-        bannerImage: '/banners/origens/org-12.png',
+        bannerImage: '/banners/origens/org-12.webp',
         basePdv: 12,
         basePdr: 16,
         summary:

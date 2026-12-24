@@ -8,6 +8,7 @@ interface EntityShowcasePageProps {
     kind: SistemaSubKind;
     entityId: string;
     catalog: MergedSystemCatalog;
+    oniReleased?: boolean;
     onBackToSistema: () => void;
     onOpenBuildLab: () => void;
 }
@@ -38,13 +39,25 @@ export function EntityShowcasePage({
     kind,
     entityId,
     catalog,
+    oniReleased = false,
     onBackToSistema,
     onOpenBuildLab,
 }: EntityShowcasePageProps) {
-    const classes = catalog.specializations.filter(
-        (c) => (c.factionTrack ?? 'hunter') === 'hunter'
+    const isOniClass =
+        oniReleased &&
+        kind === 'classes' &&
+        catalog.specializations.some((c) => c.id === entityId && c.factionTrack === 'oni');
+    const isOniOrigin =
+        oniReleased &&
+        kind === 'origens' &&
+        catalog.origins.some((o) => o.id === entityId && o.factionTrack === 'oni');
+
+    const classes = catalog.specializations.filter((c) =>
+        isOniClass ? c.factionTrack === 'oni' : (c.factionTrack ?? 'hunter') === 'hunter'
     );
-    const origins = catalog.origins.filter((o) => (o.factionTrack ?? 'hunter') === 'hunter');
+    const origins = catalog.origins.filter((o) =>
+        isOniOrigin ? o.factionTrack === 'oni' : (o.factionTrack ?? 'hunter') === 'hunter'
+    );
 
     const classIndex = Math.max(
         0,

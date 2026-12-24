@@ -225,12 +225,20 @@ describe('abas de Oni em Origens & Classes', () => {
         const preview = applyGmPreviewOverrides(GM_RELEASE_CONFIG, { 'oni-dossier': true }).filter(
             isNavigableModule
         );
+        const base = buildMergedCatalog(null);
+        const hunterOnlyCatalog = {
+            ...base,
+            origins: base.origins.filter((o) => (o.factionTrack ?? 'hunter') === 'hunter'),
+            specializations: base.specializations.filter(
+                (s) => (s.factionTrack ?? 'hunter') === 'hunter'
+            ),
+        };
         const html = renderToStaticMarkup(
             <SistemaSection
                 modules={preview}
                 target="origins-specializations"
                 requestedSubTab="oni-classes"
-                catalog={buildMergedCatalog(null)}
+                catalog={hunterOnlyCatalog}
                 hasPreviewOverrides
                 contentRef={createRef<HTMLDivElement>()}
                 onSelectChapter={noop}

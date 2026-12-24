@@ -70,7 +70,9 @@ export function ClassPosterPGR({
                             className="h-3.5 w-3.5"
                             aria-hidden="true"
                         />
-                        Sistema · Classes
+                        {spec.factionTrack === 'oni'
+                            ? 'Sistema · Classes de Oni'
+                            : 'Sistema · Classes'}
                     </button>
                     <ul className="flex max-w-full gap-5 overflow-x-auto px-1">
                         {classes.map((c) => {

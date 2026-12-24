@@ -70,7 +70,10 @@ export function OriginPosterHaozai({
     const stats = [
         { label: 'PDV', value: `${origin.basePdv} + VIT` },
         { label: 'PDR', value: `${origin.basePdr} + FDV` },
-        { label: 'd12', value: `Nº ${pad2(origin.rollNumber)}` },
+        {
+            label: origin.factionTrack === 'oni' ? 'd20' : 'd12',
+            value: `Nº ${pad2(origin.rollNumber)}`,
+        },
     ];
 
     return (
@@ -115,7 +118,9 @@ export function OriginPosterHaozai({
                                 className="h-3.5 w-3.5"
                                 aria-hidden="true"
                             />
-                            Sistema · Origens
+                            {origin.factionTrack === 'oni'
+                                ? 'Sistema · Origens de Oni'
+                                : 'Sistema · Origens'}
                         </button>
                         <span className="flex items-center">
                             <a

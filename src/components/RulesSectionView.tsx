@@ -1240,7 +1240,10 @@ export function RulesSectionView({
             id: origin.id,
             title: origin.name,
             epithet: origin.epithet,
-            badge: `d12 #${origin.rollNumber}`,
+            badge:
+                origin.factionTrack === 'oni'
+                    ? `d20 #${origin.rollNumber}`
+                    : `d12 #${origin.rollNumber}`,
             summary: origin.summary,
             heroLine: origin.heroLine,
             accentHex: origin.accentHex,
@@ -1248,7 +1251,13 @@ export function RulesSectionView({
             stats: [
                 { label: 'PDV Base', value: `${origin.basePdv} + VIT` },
                 { label: 'PDR Base', value: `${origin.basePdr} + FDV` },
-                { label: 'Despertar', value: 'Nível 1 & Nível 6' },
+                {
+                    label: 'Despertar',
+                    value:
+                        origin.factionTrack === 'oni'
+                            ? `${origin.abilities.length} Traços Oni`
+                            : 'Nível 1 & Nível 6',
+                },
             ],
             origin,
         });
