@@ -100,6 +100,33 @@ export function BuildLabView({ catalog, modules }: BuildLabViewProps) {
         [sheet.nichirinColorId, stageIndex, baptismPdr, derived.primaryNr]
     );
 
+    const selectedOrigin = useMemo(
+        () => options.origins.find((o) => o.id === sheet.originId),
+        [options.origins, sheet.originId]
+    );
+    const selectedSpec = useMemo(
+        () => options.specializations.find((s) => s.id === sheet.specializationId),
+        [options.specializations, sheet.specializationId]
+    );
+    const isOniBuild =
+        selectedOrigin?.factionTrack === 'oni' || selectedSpec?.factionTrack === 'oni';
+    const hunterOrigins = useMemo(
+        () => options.origins.filter((o) => (o.factionTrack ?? 'hunter') === 'hunter'),
+        [options.origins]
+    );
+    const oniOrigins = useMemo(
+        () => options.origins.filter((o) => o.factionTrack === 'oni'),
+        [options.origins]
+    );
+    const hunterSpecs = useMemo(
+        () => options.specializations.filter((s) => (s.factionTrack ?? 'hunter') === 'hunter'),
+        [options.specializations]
+    );
+    const oniSpecs = useMemo(
+        () => options.specializations.filter((s) => s.factionTrack === 'oni'),
+        [options.specializations]
+    );
+
     const hitStat = sheet.hitMode === 'FOR' ? sheet.attributes.FOR : sheet.attributes.DEX;
     const totalAttackBonus = hitStat + aetherion.bonusHit;
     const totalPdrWithAetherion = derived.maxPdr + aetherion.totalPdr;
@@ -260,27 +287,52 @@ export function BuildLabView({ catalog, modules }: BuildLabViewProps) {
 
                         <label className="space-y-1 min-w-0">
                             <span className="block font-mono text-[10px] uppercase text-[#9CA3B4]">
-                                Origem (d12)
+                                {oniOrigins.length > 0 ? 'Origem (Caçador d12 / Oni d20)' : 'Origem (d12)'}
                             </span>
                             <select
                                 value={sheet.originId}
                                 onChange={(e) => setSheet({ ...sheet, originId: e.target.value })}
                                 className="w-full bg-[#0B0E15] border border-[#1E2434] rounded-xs px-2.5 py-2 text-xs text-[#ECEAE4]"
                             >
-                                {options.origins.map((o) => (
-                                    <option
-                                        key={o.id}
-                                        value={o.id}
-                                    >
-                                        {o.rollNumber}. {o.name} ({o.basePdv} PDV)
-                                    </option>
-                                ))}
+                                {oniOrigins.length > 0 ? (
+                                    <>
+                                        <optgroup label={`Caçador (${hunterOrigins.length})`}>
+                                            {hunterOrigins.map((o) => (
+                                                <option
+                                                    key={o.id}
+                                                    value={o.id}
+                                                >
+                                                    {o.rollNumber}. {o.name} ({o.basePdv} PDV)
+                                                </option>
+                                            ))}
+                                        </optgroup>
+                                        <optgroup label={`Oni (${oniOrigins.length})`}>
+                                            {oniOrigins.map((o) => (
+                                                <option
+                                                    key={o.id}
+                                                    value={o.id}
+                                                >
+                                                    Oni #{o.rollNumber}. {o.name} ({o.basePdv} PDV)
+                                                </option>
+                                            ))}
+                                        </optgroup>
+                                    </>
+                                ) : (
+                                    hunterOrigins.map((o) => (
+                                        <option
+                                            key={o.id}
+                                            value={o.id}
+                                        >
+                                            {o.rollNumber}. {o.name} ({o.basePdv} PDV)
+                                        </option>
+                                    ))
+                                )}
                             </select>
                         </label>
 
                         <label className="space-y-1 min-w-0">
                             <span className="block font-mono text-[10px] uppercase text-[#9CA3B4]">
-                                Classe
+                                {oniSpecs.length > 0 ? 'Classe (Caçador / Oni)' : 'Classe'}
                             </span>
                             <select
                                 value={sheet.specializationId}
@@ -289,14 +341,39 @@ export function BuildLabView({ catalog, modules }: BuildLabViewProps) {
                                 }
                                 className="w-full bg-[#0B0E15] border border-[#1E2434] rounded-xs px-2.5 py-2 text-xs text-[#ECEAE4]"
                             >
-                                {options.specializations.map((s) => (
-                                    <option
-                                        key={s.id}
-                                        value={s.id}
-                                    >
-                                        {s.name}
-                                    </option>
-                                ))}
+                                {oniSpecs.length > 0 ? (
+                                    <>
+                                        <optgroup label={`Caçador (${hunterSpecs.length})`}>
+                                            {hunterSpecs.map((s) => (
+                                                <option
+                                                    key={s.id}
+                                                    value={s.id}
+                                                >
+                                                    {s.name}
+                                                </option>
+                                            ))}
+                                        </optgroup>
+                                        <optgroup label={`Oni (${oniSpecs.length})`}>
+                                            {oniSpecs.map((s) => (
+                                                <option
+                                                    key={s.id}
+                                                    value={s.id}
+                                                >
+                                                    Oni · {s.name}
+                                                </option>
+                                            ))}
+                                        </optgroup>
+                                    </>
+                                ) : (
+                                    hunterSpecs.map((s) => (
+                                        <option
+                                            key={s.id}
+                                            value={s.id}
+                                        >
+                                            {s.name}
+                                        </option>
+                                    ))
+                                )}
                             </select>
                         </label>
 
@@ -457,7 +534,7 @@ export function BuildLabView({ catalog, modules }: BuildLabViewProps) {
                             </div>
                             <div className="bg-[#0B0E15] border border-[#1E2434] p-3 rounded-xs">
                                 <dt className="font-mono text-[10px] uppercase text-[#9CA3B4]">
-                                    PDR Total
+                                    {isOniBuild ? 'PDK Total' : 'PDR Total'}
                                 </dt>
                                 <dd className="font-mono text-xl font-bold text-[#C69C4D]">
                                     {totalPdrWithAetherion}

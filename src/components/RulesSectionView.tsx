@@ -14,6 +14,7 @@ import {
     Trophy,
 } from 'lucide-react';
 import { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { BLOOD_GIFT_ROLL_RULE, BLOOD_GIFTS_DATA } from '../data/bloodGifts';
 import { CORE_RULES_DATA } from '../data/coreRules';
 import { DAMAGE_AND_STATUS_DATA } from '../data/damageAndStatus';
 import { MANEUVERS_DATA } from '../data/maneuvers';
@@ -215,7 +216,7 @@ export function RulesSectionView({
     onOpenDiary,
 }: RulesSectionViewProps) {
     // Core rules sub-tab
-    const [coreTab, setCoreTab] = useState<'attributes' | 'actions' | 'rest' | 'death'>(
+    const [coreTab, setCoreTab] = useState<'attributes' | 'actions' | 'rest' | 'death' | 'gifts'>(
         'attributes'
     );
     // Combat & maneuvers sub-tab + filters
@@ -271,7 +272,7 @@ export function RulesSectionView({
     useEffect(() => {
         if (!requestedSubTab) return;
         if (moduleConfig.id === 'core-rules') {
-            if (['attributes', 'actions', 'rest', 'death'].includes(requestedSubTab)) {
+            if (['attributes', 'actions', 'rest', 'death', 'gifts'].includes(requestedSubTab)) {
                 setCoreTab(requestedSubTab as typeof coreTab);
             }
         } else if (moduleConfig.id === 'combat-maneuvers') {
@@ -715,6 +716,11 @@ export function RulesSectionView({
                         },
                         { id: 'rest', label: 'Descanso', count: CORE_RULES_DATA.rests.length },
                         { id: 'death', label: 'Vida & Morte' },
+                        {
+                            id: 'gifts',
+                            label: 'Dons do Sangue (1d100)',
+                            count: BLOOD_GIFTS_DATA.length,
+                        },
                     ]}
                 />
 
@@ -967,6 +973,67 @@ export function RulesSectionView({
                                     </div>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                )}
+
+                {coreTab === 'gifts' && (
+                    <div className="space-y-4">
+                        <div className="editorial-frame border-l-2 border-l-[#DC2626] p-4 space-y-1.5">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D]">
+                                Habilidades Especiais · Tabela 1d100
+                            </p>
+                            <p className="text-xs text-[#ECEAE4] leading-relaxed">
+                                {BLOOD_GIFT_ROLL_RULE}
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            {BLOOD_GIFTS_DATA.map((gift) => (
+                                <article
+                                    key={gift.id}
+                                    className="editorial-frame p-4 space-y-3"
+                                >
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div>
+                                            <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                                {gift.name}
+                                            </h3>
+                                            <p className="text-xs text-[#9CA3B4] mt-0.5">
+                                                {gift.summary}
+                                            </p>
+                                        </div>
+                                        <span className="font-mono text-xs font-bold px-2.5 py-1 bg-[#121722] border border-[#7F1D1D]/70 text-[#C69C4D] shrink-0">
+                                            {gift.rollRange}
+                                        </span>
+                                    </div>
+
+                                    <ul className="space-y-2 border-t border-[#1E2434] pt-2.5">
+                                        {gift.tiers.map((tier) => (
+                                            <li
+                                                key={`${gift.id}-${tier.level}`}
+                                                className="text-xs leading-relaxed"
+                                            >
+                                                <span className="font-mono text-[10px] uppercase px-1.5 py-0.5 bg-[#1E2434] text-[#ECEAE4] mr-1.5">
+                                                    Nv.{tier.level}
+                                                </span>
+                                                <strong className="text-[#ECEAE4]">
+                                                    {tier.name}:
+                                                </strong>{' '}
+                                                <span className="text-[#CBD5E1]">
+                                                    {tier.effect}
+                                                </span>
+                                            </li>
+                                        ))}
+                                    </ul>
+
+                                    {gift.costNote && (
+                                        <p className="text-[11px] text-[#FCA5A5] bg-[#7F1D1D]/20 border border-[#7F1D1D]/50 px-3 py-2">
+                                            <strong>Custo / Risco:</strong> {gift.costNote}
+                                        </p>
+                                    )}
+                                </article>
+                            ))}
                         </div>
                     </div>
                 )}
@@ -1266,6 +1333,7 @@ export function RulesSectionView({
             heroLine: origin.heroLine,
             accentHex: origin.accentHex,
             bannerImage: origin.bannerImage,
+            pageHref: `#/sistema/origens/${origin.id}`,
             stats: [
                 { label: 'PDV Base', value: `${origin.basePdv} + VIT` },
                 { label: 'PDR Base', value: `${origin.basePdr} + FDV` },
@@ -1288,6 +1356,7 @@ export function RulesSectionView({
             summary: spec.summary,
             accentHex: spec.accentHex,
             bannerImage: spec.bannerImage,
+            pageHref: `#/sistema/classes/${spec.id}`,
             stats: [
                 { label: 'Progressão', value: 'Ranks C · B · A · S · SS' },
                 {
@@ -1467,7 +1536,7 @@ export function RulesSectionView({
                     ) : (
                         <ShowcaseBannerDeck
                             items={oniOrigins.map(toOriginBanner)}
-                            activeId={selectedOniOriginId}
+                            activeId={selectedOniOriginId || oniOrigins[0]?.id || ''}
                             onSelect={setSelectedOniOriginId}
                             ariaLabel="Origens de Oni"
                             categoryLabel="Origens de Oni"
@@ -1514,7 +1583,7 @@ export function RulesSectionView({
                     ) : (
                         <ShowcaseBannerDeck
                             items={oniSpecs.map(toSpecBanner)}
-                            activeId={selectedOniSpecId}
+                            activeId={selectedOniSpecId || oniSpecs[0]?.id || ''}
                             onSelect={(id) => {
                                 setSelectedOniSpecId(id);
                                 setSelectedSpecRank('C');
@@ -2010,30 +2079,115 @@ export function RulesSectionView({
                 )}
 
                 {progressionTab === 'civil' && (
-                    <div className="editorial-frame p-5">
-                        <div className="flex items-center gap-2 mb-3">
-                            <Trophy className="w-4 h-4 text-[#C69C4D]" />
-                            <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
-                                Vida Civil &amp; Interlúdio: Esportes Escolares
-                            </h2>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                            {PROGRESSION_AND_CIVIL_DATA.civilSports.map((sp) => (
-                                <div
-                                    key={sp.id}
-                                    className="rounded-xs bg-[#121722] border border-[#1E2434] p-4"
-                                >
-                                    <div className="text-[10px] font-mono uppercase text-[#C69C4D]">
-                                        {sp.context}
-                                    </div>
-                                    <h3 className="font-display text-base font-bold text-[#ECEAE4] mt-0.5">
-                                        {sp.name}
-                                    </h3>
-                                    <p className="text-xs text-[#9CA3B4] mt-1.5 leading-relaxed">
-                                        {sp.summary}
-                                    </p>
+                    <div className="space-y-5">
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div className="editorial-frame p-5 space-y-3">
+                                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D]">
+                                    Salário da Corporação · Moedas de Honra
+                                </p>
+                                <h2 className="font-display text-base font-bold text-[#ECEAE4]">
+                                    Recompensa Base por Classe de Missão
+                                </h2>
+                                <p className="text-xs text-[#9CA3B4] leading-relaxed">
+                                    Pagamento oficial por Exterminador sobrevivente. Se a Classe
+                                    Real superar a Classe Oficial, prova parcial rende metade da
+                                    diferença e prova clara rende a diferença completa.
+                                </p>
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-xs text-left">
+                                        <thead>
+                                            <tr className="border-b border-[#1E2434] font-mono text-[10px] uppercase text-[#9CA3B4]">
+                                                <th className="py-2 pr-3">Classe</th>
+                                                <th className="py-2 pr-3">Perigo</th>
+                                                <th className="py-2 text-right">Recompensa</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-[#1E2434]/60">
+                                            {[
+                                                ['C', 'Pouco perigo', '30 Moedas'],
+                                                ['B', 'Intermediário', '50 Moedas'],
+                                                ['A', 'Considerável', '80 Moedas'],
+                                                ['S', 'Extremo', '100 Moedas'],
+                                                ['SS', 'Mortal', '130 Moedas'],
+                                            ].map(([cls, danger, pay]) => (
+                                                <tr key={cls}>
+                                                    <td className="py-2 pr-3 font-mono font-bold text-[#C69C4D]">
+                                                        Classe {cls}
+                                                    </td>
+                                                    <td className="py-2 pr-3 text-[#CBD5E1]">
+                                                        {danger}
+                                                    </td>
+                                                    <td className="py-2 text-right font-mono font-bold text-[#ECEAE4]">
+                                                        {pay}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
                                 </div>
-                            ))}
+                            </div>
+
+                            <div className="editorial-frame p-5 space-y-3">
+                                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D]">
+                                    Entre Missões · 1 Semana = 1 Ação de Interlúdio
+                                </p>
+                                <h2 className="font-display text-base font-bold text-[#ECEAE4]">
+                                    Interlúdio, Treino &amp; Reabilitação
+                                </h2>
+                                <p className="text-xs text-[#9CA3B4] leading-relaxed">
+                                    Cada semana permite <strong>1 Atividade Principal</strong> +{' '}
+                                    <strong>1 Atividade Secundária leve</strong> compatível (ex.:
+                                    Treino de Arma + Meditação leve ou Reabilitação leve).
+                                </p>
+                                <ul className="space-y-1.5 text-xs text-[#CBD5E1] list-disc pl-4">
+                                    <li>
+                                        <strong>Treino Físico (VIT / FOR / DEX):</strong> falha por
+                                        4–7 gera Fadiga Corporal (24h); por 8+ soma +1 Exaustão.
+                                    </li>
+                                    <li>
+                                        <strong>Treino Mental (INT / SAB / CAR):</strong> falha por
+                                        4–7 gera Fadiga Mental (24h); por 8+ impõe Desvantagem em
+                                        treinos mentais por 48h.
+                                    </li>
+                                    <li>
+                                        <strong>Treino Espiritual (FDV):</strong> falha por 8+ gera
+                                        Fadiga Espiritual + perda temporária de{' '}
+                                        <code className="font-mono text-[#C69C4D]">FDV × 2</code>{' '}
+                                        PDR até Sono Completo.
+                                    </li>
+                                    <li>
+                                        <strong>20 Natural no Treino:</strong> concede sucesso
+                                        normal, <strong>+10 Ecos</strong> e 1 Iluminação Parcial.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div className="editorial-frame p-5">
+                            <div className="flex items-center gap-2 mb-3">
+                                <Trophy className="w-4 h-4 text-[#C69C4D]" />
+                                <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
+                                    Vida Civil &amp; Interlúdio: Esportes Escolares
+                                </h2>
+                            </div>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                                {PROGRESSION_AND_CIVIL_DATA.civilSports.map((sp) => (
+                                    <div
+                                        key={sp.id}
+                                        className="rounded-xs bg-[#121722] border border-[#1E2434] p-4"
+                                    >
+                                        <div className="text-[10px] font-mono uppercase text-[#C69C4D]">
+                                            {sp.context}
+                                        </div>
+                                        <h3 className="font-display text-base font-bold text-[#ECEAE4] mt-0.5">
+                                            {sp.name}
+                                        </h3>
+                                        <p className="text-xs text-[#9CA3B4] mt-1.5 leading-relaxed">
+                                            {sp.summary}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 )}

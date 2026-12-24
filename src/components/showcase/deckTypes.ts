@@ -13,6 +13,8 @@ export interface ShowcaseBannerItem {
     heroLine?: string;
     accentHex?: string;
     bannerImage?: string;
+    /** Rota dedicada em tela cheia (#/sistema/origens/:id ou #/sistema/classes/:id). */
+    pageHref?: string;
     stats?: readonly ShowcaseBannerStat[];
 }
 

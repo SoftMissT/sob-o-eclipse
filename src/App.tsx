@@ -315,6 +315,15 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                 if (route.subKind) {
                     const oniReleased =
                         navModules.find((m) => m.id === 'oni-dossier')?.released === true;
+                    const isOniEntity =
+                        oniReleased &&
+                        (route.subKind === 'classes'
+                            ? catalog.specializations.some(
+                                  (c) => c.id === route.subId && c.factionTrack === 'oni'
+                              )
+                            : catalog.origins.some(
+                                  (o) => o.id === route.subId && o.factionTrack === 'oni'
+                              ));
                     return (
                         <EntityShowcasePage
                             kind={route.subKind}
@@ -322,12 +331,18 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                             catalog={catalog}
                             oniReleased={oniReleased}
                             onBackToSistema={() => {
-                                setSystemTarget('origins-specializations');
-                                navigate('#/sistema');
+                                const backSubTab =
+                                    route.subKind === 'classes'
+                                        ? isOniEntity
+                                            ? 'oni-classes'
+                                            : 'specializations'
+                                        : isOniEntity
+                                          ? 'oni-origins'
+                                          : 'origins';
+                                openChapter('origins-specializations', backSubTab);
                             }}
                             onOpenBuildLab={() => {
-                                setSystemTarget('character-builder');
-                                navigate('#/sistema');
+                                openChapter('character-builder');
                             }}
                         />
                     );

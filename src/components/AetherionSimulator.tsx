@@ -81,7 +81,6 @@ export function AetherionSimulator() {
                 summary:
                     'Os 4 constituintes (Mithril, Ferro de Areia Solar, Acclorite Refinado e Cristal de Essência) fundidos em substância única.',
                 accentHex: '#A7D1C8',
-                bannerImage: '/banners/metais/met-00.webp',
                 stats: [
                     { label: 'Bônus Material', value: '+1 Acerto (Padrão)' },
                     { label: 'Teto de PDR', value: '+51 PDR (Camada)' },
@@ -95,7 +94,6 @@ export function AetherionSimulator() {
                 badge: `d12: ${c.d12}`,
                 summary: c.resumo,
                 accentHex: c.hex,
-                bannerImage: `/banners/metais/met-${String(c.d12).padStart(2, '0')}.webp`,
                 stats: [
                     { label: 'Categoria', value: c.cat.toUpperCase() },
                     { label: 'Hex Oficial', value: c.hexReal ?? c.hex },
@@ -110,7 +108,6 @@ export function AetherionSimulator() {
                 badge: `d6: ${m.d6}`,
                 summary: m.vantagem,
                 accentHex: '#C69C4D',
-                bannerImage: `/banners/metais/met-${String(12 + m.d6).padStart(2, '0')}.webp`,
                 stats: [
                     { label: 'Fraqueza', value: 'Ver detalhes' },
                     { label: 'Status', value: 'Pré-v3.1' },

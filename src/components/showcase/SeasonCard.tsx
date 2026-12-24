@@ -1,4 +1,4 @@
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import type { CSSProperties, ReactNode, Ref } from 'react';
 import { jumpToBlock } from '../../utils/inPageJump';
 import type { PosterGlyphKind } from '../posterGlyph';
@@ -172,17 +172,31 @@ export function SeasonCard({
                         data-length={line.length > LONG_LINE_CHARS ? 'long' : undefined}
                     >
                         <p className="sis-hero-line">{line}</p>
-                        <a
-                            href={`#${detailsId}`}
-                            onClick={(event) => jumpToBlock(event, detailsId)}
-                            className="sis-hero-cta"
-                        >
-                            Ver habilidades
-                            <ArrowDown
-                                aria-hidden="true"
-                                className="h-4 w-4"
-                            />
-                        </a>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <a
+                                href={`#${detailsId}`}
+                                onClick={(event) => jumpToBlock(event, detailsId)}
+                                className="sis-hero-cta"
+                            >
+                                Ver habilidades
+                                <ArrowDown
+                                    aria-hidden="true"
+                                    className="h-4 w-4"
+                                />
+                            </a>
+                            {item.pageHref && (
+                                <a
+                                    href={item.pageHref}
+                                    className="sis-hero-cta"
+                                >
+                                    Página completa
+                                    <ArrowUpRight
+                                        aria-hidden="true"
+                                        className="h-4 w-4"
+                                    />
+                                </a>
+                            )}
+                        </div>
                     </div>
 
                     {/* Índice tipográfico discreto, sobre a tinta (substitui o carimbo vertical) */}
