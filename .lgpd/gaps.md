@@ -4,21 +4,11 @@ Data: 2026-12-24 | Regime: ATPP (Res. CD/ANPD nº 2/2022) + intenção comercial
 
 > Distinção obrigatória: cada item indica se é **Obrigação Legal Expressa** ou **Boa Prática Técnica / Gestão de Risco**.
 
-## P0 — Prioridade Crítica (antes de abrir para jogadores pagantes)
+## P0 — Prioridade Crítica (CONCLUÍDO NO CÓDIGO E NO BANCO — 2026-12-24)
 
-1. **Política de Privacidade ausente no site** *(Obrigação Legal Expressa — LGPD Art. 9º)*
-   - **Achado**: não existe página ou modal de Política de Privacidade acessível no rodapé ou antes do botão `Entrar com Discord`.
-   - **Correção técnica**: criar tela/modal de Política de Privacidade v1.0 com os 7 elementos do Art. 9º (finalidade, forma/duração, identificação do controlador, canal de contato, uso compartilhado e transferência internacional para EUA — Supabase/Vercel/Discord, responsabilidades e direitos do Art. 18) + declaração 18+.
-
-2. **Canal de comunicação com o titular não divulgado** *(Obrigação Legal Expressa — Res. CD/ANPD nº 2/2022, Art. 11, § 1º)*
-   - **Achado**: como ATPP sem alto risco, o controlador é dispensado de nomear Encarregado (DPO) formal, **mas é obrigado a divulgar um canal de comunicação** visível para requisições dos titulares.
-   - **Correção técnica**: adicionar o e-mail/canal do controlador no rodapé do site e na Política de Privacidade.
-
-3. **Direitos do titular (DSAR: acesso, portabilidade e exclusão de conta) sem fluxo no app** *(Obrigação Legal Expressa — LGPD Art. 18, II, V e VI; Art. 19 com prazos ATPP da Res. 2/2022, Art. 14)*
-   - **Achado**: o jogador logado consegue sair da conta (`Sair da Conta`), mas não tem botão para **exportar seus dados pessoais em JSON** nem para **excluir sua conta e seus dados** (`auth.users` + `profiles` + `localStorage`).
-   - **Correção técnica**:
-     - Botão **"Exportar meus dados (JSON)"** no menu da conta logada (baixa perfil + fichas + diário do próprio titular).
-     - Botão **"Excluir minha conta"** chamando RPC segura `delete_my_account()` no Supabase (deleta o próprio `auth.users`, disparando `ON DELETE CASCADE` em `profiles` e desvinculando/apagando fichas conforme política de retenção, mantendo apenas o código anônimo em `account_code_registry` sem vínculo pessoal para impedir reuso) + limpeza das chaves `soe_*` em `localStorage`.
+1. ~~**Política de Privacidade ausente no site**~~ *(Resolvido — `PrivacyPolicyModal.tsx` no rodapé e no modal Discord, v1.0 alinhada ao Art. 9º e cláusula 18+)*
+2. ~~**Canal de comunicação com o titular não divulgado**~~ *(Resolvido no layout — seção 7 de `PrivacyPolicyModal.tsx`; pendência residual: incluir e-mail comercial dedicado antes de vender mesas)*
+3. ~~**Direitos do titular (DSAR: acesso, portabilidade e exclusão de conta)**~~ *(Resolvido — botões `Exportar meus dados (JSON)` e `Excluir minha conta (LGPD)` via RPC `public.delete_my_account()` + limpeza de `localStorage`)*
 
 ## P1 — Prioridade Alta (Operacional / Contratual — fora do código)
 

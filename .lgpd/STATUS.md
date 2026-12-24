@@ -18,8 +18,15 @@
 - [x] L2 — Inventário de dados e terceiros (`.lgpd/data-map.md`)
 - [x] F6–F10 — Controles técnicos P0 no site e no banco (Política de Privacidade + DSAR Exportar JSON + Excluir Conta + `delete_my_account()`)
 - [x] F11 — Registro interno de incidentes de 5 anos (`.lgpd/incidents/log.md`)
-- [x] F12 — ROPA consolidado (`.lgpd/ROPA.md`) — **CHECKPOINT**
-- [x] F14 — Política de Privacidade v1.0 (`.lgpd/policies/privacy-policy-v1.md`) — **CHECKPOINT**
+- [x] F12 — ROPA consolidado (`.lgpd/ROPA.md`) — aprovado em 2026-12-24
+- [x] F14 — Política de Privacidade v1.0 (`.lgpd/policies/privacy-policy-v1.md`) — aprovada em 2026-12-24
+- [x] F15 — Encerramento da rodada de auditoria técnica (pendências organizacionais residuais registradas em `.lgpd/gaps.md`)
+
+## Pendências organizacionais antes de iniciar vendas comerciais
+1. Arquivar os DPAs da Supabase e Vercel (transferência internacional EUA — LGPD Art. 33 / Res. CD/ANPD nº 19/2024).
+2. Adicionar e-mail dedicado do Controlador no Canal do Titular (`PrivacyPolicyModal.tsx` e `.lgpd/policies/privacy-policy-v1.md`).
+3. Ao ativar cobranças de mesas, integrar gateway regulado (sem armazenar cartão no Supabase) e atualizar `.lgpd/ROPA.md` com a operação de faturamento/guarda fiscal (Art. 7º, II e V; Art. 16, I).
+4. Submeter Política v1.0 e ROPA à revisão jurídica formal.
 
 ## Artefatos gerados
 - `.lgpd/STATUS.md` — atualizado, 2026-12-24
