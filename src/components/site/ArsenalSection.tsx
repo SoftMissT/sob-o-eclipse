@@ -15,6 +15,7 @@ import {
     decayVelocity,
     formatRingCounter,
     itemDepth,
+    nearestAngleForIndex,
     ringRadiusFactor,
     ringStep,
     snapAngle,
@@ -60,6 +61,7 @@ function useReducedMotion(): boolean {
 
 interface RingControl {
     step: (direction: 1 | -1) => void;
+    goTo: (index: number) => void;
 }
 
 /**
@@ -174,7 +176,12 @@ function ArsenalRing() {
             const target = base + direction * ringStep(RING_COUNT);
             apply(target, !reduced);
         };
-        controlRef.current = { step };
+        const goTo = (index: number) => {
+            stopInertia();
+            const target = nearestAngleForIndex(index, angleRef.current, RING_COUNT);
+            apply(target, !reduced);
+        };
+        controlRef.current = { step, goTo };
 
         // Movimento reduzido: sem giro automático nem inércia.
         if (reduced) {
@@ -350,7 +357,24 @@ function ArsenalRing() {
                 onKeyDown={onKeyDown}
                 data-snapping="false"
                 data-dragging="false"
+                data-mode={current.model ? 'model' : 'blade'}
             >
+                <span
+                    className="arsenal-corner arsenal-corner-tl"
+                    aria-hidden="true"
+                />
+                <span
+                    className="arsenal-corner arsenal-corner-tr"
+                    aria-hidden="true"
+                />
+                <span
+                    className="arsenal-corner arsenal-corner-bl"
+                    aria-hidden="true"
+                />
+                <span
+                    className="arsenal-corner arsenal-corner-br"
+                    aria-hidden="true"
+                />
                 <div className="arsenal-ring-viewport">
                     <span
                         className="arsenal-beam"
@@ -358,6 +382,10 @@ function ArsenalRing() {
                     />
                     <span
                         className="arsenal-spotlight"
+                        aria-hidden="true"
+                    />
+                    <span
+                        className="arsenal-pedestal"
                         aria-hidden="true"
                     />
                     <div
@@ -374,6 +402,7 @@ function ArsenalRing() {
                                     }}
                                     className="arsenal-ring-item"
                                     data-active={index === active ? 'true' : 'false'}
+                                    data-has-model={item.model ? 'true' : 'false'}
                                     aria-hidden={index === active ? undefined : 'true'}
                                     style={
                                         {
@@ -445,23 +474,68 @@ function ArsenalRing() {
                 </button>
 
                 <div className="arsenal-panel">
-                    <p className="arsenal-panel-name">{current.name}</p>
-                    <p
-                        className="arsenal-counter"
-                        aria-hidden="true"
+                    <div className="arsenal-panel-meta">
+                        <p
+                            className="arsenal-counter"
+                            aria-hidden="true"
+                        >
+                            {formatRingCounter(active, RING_COUNT)}
+                        </p>
+                        <p className="arsenal-panel-name">{current.name}</p>
+                        <p
+                            className="arsenal-hint"
+                            id="arsenal-weapon-hint"
+                        >
+                            {current.model
+                                ? 'Arraste a arma para orbitar · setas laterais para trocar de arma'
+                                : reduced
+                                  ? 'Use as setas ← → do teclado.'
+                                  : 'Arraste para girar · passe o mouse para pausar'}
+                        </p>
+                    </div>
+
+                    <div
+                        className="arsenal-rail"
+                        role="tablist"
+                        aria-label="Selecionar arma"
                     >
-                        {formatRingCounter(active, RING_COUNT)}
-                    </p>
-                    <p
-                        className="arsenal-hint"
-                        id="arsenal-weapon-hint"
-                    >
-                        {current.model
-                            ? 'Arraste a arma para orbitar · setas laterais para trocar de arma'
-                            : reduced
-                              ? 'Use as setas ← → do teclado.'
-                              : 'Arraste para girar · passe o mouse para pausar'}
-                    </p>
+                        {RING_ITEMS.map((item, index) => {
+                            const isCurrent = index === active;
+                            return (
+                                <button
+                                    key={item.id}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={isCurrent}
+                                    aria-label={item.name}
+                                    title={item.name}
+                                    data-current={isCurrent ? 'true' : 'false'}
+                                    data-kind={item.model ? '3d' : 'blade'}
+                                    className="arsenal-rail-item"
+                                    style={{ '--item-color': item.color } as CSSProperties}
+                                    onClick={() => controlRef.current?.goTo(index)}
+                                >
+                                    <span className="arsenal-rail-idx">
+                                        {String(index + 1).padStart(2, '0')}
+                                    </span>
+                                    {item.src ? (
+                                        <img
+                                            src={item.src}
+                                            alt=""
+                                            loading="lazy"
+                                            draggable={false}
+                                            className="arsenal-rail-thumb"
+                                        />
+                                    ) : (
+                                        <span
+                                            className="arsenal-rail-swatch"
+                                            aria-hidden="true"
+                                        />
+                                    )}
+                                </button>
+                            );
+                        })}
+                    </div>
                 </div>
 
                 <p

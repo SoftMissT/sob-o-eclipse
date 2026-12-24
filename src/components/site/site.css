@@ -738,23 +738,33 @@
         color: var(--chapter-kicker);
     }
 
-    /* Palco livre (sem prender o scroll da página): giro automático contínuo. */
+    /* Palco de vitrine editorial: moldura limpa, pedestal e foco absoluto na arma. */
     .arsenal-track {
-        --item-h: clamp(18rem, 60svh, 38rem);
-        --item-w: calc(var(--item-h) / 2.4);
+        --item-h: clamp(19rem, 56svh, 36rem);
+        --item-w: calc(var(--item-h) / 2.2);
         --ring-ease: cubic-bezier(0.16, 1, 0.3, 1);
         position: relative;
+        max-width: 96rem;
+        margin-inline: auto;
+        padding-inline: clamp(0.75rem, 2.5vw, 2.5rem);
         height: auto;
     }
 
-    /* Palco full-bleed: sem sticky, flui normalmente com a página. */
     .arsenal-stage {
         --blade: var(--color-chapter-bone);
         position: relative;
         display: grid;
         grid-template-rows: minmax(0, 1fr) auto;
-        height: clamp(30rem, 78svh, 46rem);
-        min-height: 30rem;
+        height: clamp(34rem, 80svh, 52rem);
+        min-height: 34rem;
+        border: 1px solid color-mix(in oklab, var(--chapter-line-strong) 75%, transparent);
+        background:
+            radial-gradient(
+                ellipse 70% 55% at 50% 42%,
+                color-mix(in oklab, var(--blade) 10%, transparent) 0%,
+                transparent 70%
+            ),
+            linear-gradient(180deg, #0b0d14 0%, #07080c 68%, #0a090e 100%);
         overflow: clip;
         outline: none;
     }
@@ -763,24 +773,64 @@
         box-shadow: inset 0 0 0 2px var(--chapter-accent);
     }
 
-    /* Vinheta escura nas bordas: o centro deixa o canvas aparecer. */
+    /* Cantoneiras metálicas da vitrine */
+    .arsenal-corner {
+        position: absolute;
+        z-index: 3;
+        width: 18px;
+        height: 18px;
+        pointer-events: none;
+        border-color: color-mix(in oklab, var(--blade) 55%, var(--chapter-line-strong));
+        border-style: solid;
+        border-width: 0;
+    }
+
+    .arsenal-corner-tl {
+        top: 10px;
+        left: 10px;
+        border-top-width: 1.5px;
+        border-left-width: 1.5px;
+    }
+
+    .arsenal-corner-tr {
+        top: 10px;
+        right: 10px;
+        border-top-width: 1.5px;
+        border-right-width: 1.5px;
+    }
+
+    .arsenal-corner-bl {
+        bottom: 10px;
+        left: 10px;
+        border-bottom-width: 1.5px;
+        border-left-width: 1.5px;
+    }
+
+    .arsenal-corner-br {
+        bottom: 10px;
+        right: 10px;
+        border-bottom-width: 1.5px;
+        border-right-width: 1.5px;
+    }
+
+    /* Vinheta sutil nas bordas */
     .arsenal-stage::before {
         content: '';
         position: absolute;
         inset: 0;
         pointer-events: none;
         background: radial-gradient(
-            ellipse 90% 80% at 50% 46%,
-            transparent 50%,
-            rgb(8 6 10 / 0.5) 100%
+            ellipse 86% 76% at 50% 44%,
+            transparent 48%,
+            rgb(7 8 12 / 0.65) 100%
         );
     }
 
     .arsenal-ring-viewport {
         position: relative;
         min-height: 0;
-        perspective: 1100px;
-        perspective-origin: 50% 38%;
+        perspective: 1200px;
+        perspective-origin: 50% 40%;
         cursor: grab;
         touch-action: pan-y;
         user-select: none;
@@ -791,39 +841,56 @@
         cursor: grabbing;
     }
 
-    /* Feixe de luz estreito, vindo de cima sobre a arma central. */
+    /* Feixe vertical de vitrine focado na arma ativa */
     .arsenal-beam {
         position: absolute;
         left: 50%;
         top: 0;
-        width: calc(var(--item-w) * 1.5);
+        width: min(36rem, 62%);
         height: 100%;
         translate: -50% 0;
         pointer-events: none;
-        clip-path: polygon(42% 0, 58% 0, 84% 100%, 16% 100%);
+        clip-path: polygon(38% 0, 62% 0, 88% 100%, 12% 100%);
         background: linear-gradient(
             180deg,
-            color-mix(in oklab, var(--arsenal-hot) 22%, transparent) 0,
-            color-mix(in oklab, var(--arsenal-hot) 4%, transparent) 72%,
+            color-mix(in oklab, var(--blade) 16%, transparent) 0%,
+            color-mix(in oklab, var(--arsenal-hot) 6%, transparent) 62%,
             transparent 100%
         );
     }
 
-    /* Brilho fraco no chão, com a cor da Nichirin em destaque. */
+    /* Brilho no chão sob a arma */
     .arsenal-spotlight {
         position: absolute;
         left: 50%;
-        top: 88%;
-        width: calc(var(--item-w) * 3.4);
-        height: calc(var(--item-w) * 0.9);
+        top: 86%;
+        width: min(44rem, 78%);
+        height: 7.5rem;
         translate: -50% -50%;
         border-radius: 50%;
         pointer-events: none;
         background: radial-gradient(
             ellipse at center,
-            color-mix(in oklab, var(--arsenal-hot) 34%, transparent) 0,
-            transparent 68%
+            color-mix(in oklab, var(--blade) 28%, transparent) 0%,
+            color-mix(in oklab, var(--arsenal-hot) 12%, transparent) 44%,
+            transparent 72%
         );
+    }
+
+    /* Anel de pedestal no chão da vitrine */
+    .arsenal-pedestal {
+        position: absolute;
+        left: 50%;
+        top: 86%;
+        width: min(30rem, 58%);
+        height: 3.2rem;
+        translate: -50% -50%;
+        border-radius: 50%;
+        border: 1px solid color-mix(in oklab, var(--blade) 35%, transparent);
+        box-shadow:
+            0 0 24px color-mix(in oklab, var(--blade) 18%, transparent),
+            inset 0 0 18px color-mix(in oklab, var(--blade) 10%, transparent);
+        pointer-events: none;
     }
 
     /* `overflow` visível no elemento preserve-3d, ou o 3D achata. */
@@ -839,6 +906,13 @@
         transform-style: preserve-3d;
         transform: translateZ(calc(var(--ring-radius) * -1)) rotateY(var(--ring-angle, 0deg));
         will-change: transform;
+        transition: opacity 260ms ease;
+    }
+
+    /* Quando um modelo 3D está em foco no centro, recua visualmente o anel de fundo
+       para eliminar sobreposição confusa com as armas laterais. */
+    .arsenal-stage[data-mode='model'] .arsenal-ring {
+        opacity: 0.22;
     }
 
     .arsenal-ring-list {
@@ -855,7 +929,7 @@
         place-items: center;
         transform: rotateY(calc(var(--i) * 360deg / var(--ring-count, 1)))
             translateZ(var(--ring-radius));
-        opacity: calc(0.08 + 0.92 * var(--depth, 1) * var(--depth, 1) * var(--depth, 1));
+        opacity: calc(0.06 + 0.94 * var(--depth, 1) * var(--depth, 1) * var(--depth, 1));
         will-change: transform, opacity;
     }
 
@@ -864,8 +938,13 @@
         display: block;
         width: 100%;
         height: 100%;
-        transform: scale(calc(0.7 + 0.3 * var(--depth, 1)));
+        transform: scale(calc(0.68 + 0.32 * var(--depth, 1)));
         transform-origin: 50% 60%;
+    }
+
+    .arsenal-ring-item[data-has-model='true'] .arsenal-ring-blade {
+        width: 165%;
+        height: 68%;
     }
 
     .arsenal-ring-blade > svg,
@@ -877,16 +956,16 @@
     }
 
     .arsenal-ring-item[data-active='true'] .arsenal-ring-blade {
-        transform: scale(1.06);
+        transform: scale(1.08);
     }
 
     .arsenal-model {
         position: absolute;
         top: 46%;
         left: 50%;
-        z-index: 1;
-        width: min(76%, 58rem);
-        height: 90%;
+        z-index: 2;
+        width: min(82%, 62rem);
+        height: 92%;
         translate: -50% -50%;
         pointer-events: none;
     }
@@ -1080,22 +1159,29 @@
         stroke-width: 0.8;
     }
 
-    /* Nome e contador: pequenos, sobre o chão. Sem parágrafos. */
+    /* Rodapé editorial de vitrine + trilha clicável de seleção direta */
     .arsenal-panel {
         position: relative;
-        z-index: 1;
+        z-index: 3;
+        display: grid;
+        gap: 0.85rem;
+        padding: 1rem clamp(1rem, 3vw, 2.25rem) clamp(1rem, 2.5vh, 1.5rem);
+        border-top: 1px solid color-mix(in oklab, var(--chapter-line-strong) 65%, transparent);
+        background: linear-gradient(180deg, rgb(7 8 12 / 0.78) 0%, rgb(7 8 12 / 0.96) 100%);
+    }
+
+    .arsenal-panel-meta {
         display: grid;
         justify-items: center;
-        gap: 0.35rem;
-        padding: 0 1rem clamp(1rem, 3vh, 2rem);
+        gap: 0.3rem;
         text-align: center;
-        pointer-events: none;
     }
 
     .arsenal-panel-name {
         font-family: var(--font-display);
-        font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+        font-size: clamp(1.35rem, 2.8vw, 2rem);
         font-weight: 700;
+        letter-spacing: 0.02em;
         line-height: 1.1;
         color: var(--chapter-fg);
     }
@@ -1104,12 +1190,13 @@
     .arsenal-hint {
         font-family: var(--font-mono);
         font-size: 0.6875rem;
-        letter-spacing: 0.2em;
+        letter-spacing: 0.22em;
         text-transform: uppercase;
     }
 
     .arsenal-counter {
-        color: var(--chapter-fg);
+        color: color-mix(in oklab, var(--blade) 75%, var(--color-chapter-bone));
+        font-weight: 700;
     }
 
     .arsenal-hint {
@@ -1117,37 +1204,111 @@
         letter-spacing: 0.14em;
     }
 
-    /* Setas circulares de 44 px, nas laterais do meio do palco. */
+    .arsenal-rail {
+        display: flex;
+        align-items: center;
+        justify-content: safe center;
+        gap: 0.45rem;
+        overflow-x: auto;
+        padding: 0.25rem 0.25rem 0.15rem;
+        scrollbar-width: thin;
+    }
+
+    .arsenal-rail-item {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        flex: 0 0 auto;
+        min-width: 3.25rem;
+        height: 3.1rem;
+        padding: 0.25rem 0.4rem;
+        border: 1px solid color-mix(in oklab, var(--chapter-line-strong) 65%, transparent);
+        border-radius: 2px;
+        background: rgb(11 14 21 / 0.85);
+        color: var(--chapter-muted);
+        cursor: pointer;
+        transition:
+            border-color 150ms ease,
+            background-color 150ms ease,
+            transform 150ms ease;
+    }
+
+    .arsenal-rail-item[data-kind='3d'] {
+        min-width: 4.5rem;
+    }
+
+    .arsenal-rail-item:hover,
+    .arsenal-rail-item:focus-visible {
+        border-color: var(--item-color, var(--chapter-accent));
+        color: var(--chapter-fg);
+        outline: none;
+    }
+
+    .arsenal-rail-item[data-current='true'] {
+        border-color: var(--item-color, var(--chapter-accent));
+        background: color-mix(in oklab, var(--item-color, var(--chapter-accent)) 18%, #0b0e15);
+        color: var(--chapter-fg);
+        box-shadow: inset 0 -2px 0 var(--item-color, var(--chapter-accent));
+    }
+
+    .arsenal-rail-idx {
+        font-family: var(--font-mono);
+        font-size: 0.625rem;
+        letter-spacing: 0.1em;
+        line-height: 1;
+    }
+
+    .arsenal-rail-thumb {
+        width: 3.2rem;
+        height: 1.55rem;
+        object-fit: contain;
+        pointer-events: none;
+    }
+
+    .arsenal-rail-swatch {
+        width: 1.4rem;
+        height: 0.35rem;
+        border-radius: 999px;
+        background: var(--item-color, var(--color-chapter-bone));
+        box-shadow: 0 0 8px color-mix(in oklab, var(--item-color, var(--color-chapter-bone)) 55%, transparent);
+    }
+
+    /* Setas laterais de vitrine (48 px, contraste nítido e resposta na cor da lâmina). */
     .arsenal-control {
         position: absolute;
-        top: 46%;
-        z-index: 2;
+        top: 42%;
+        z-index: 4;
         display: inline-grid;
         place-items: center;
-        width: 44px;
-        height: 44px;
+        width: 48px;
+        height: 48px;
         translate: 0 -50%;
-        border: 1px solid var(--chapter-line-strong);
-        border-radius: 50%;
-        background: color-mix(in oklab, var(--color-chapter-black) 45%, transparent);
+        border: 1px solid color-mix(in oklab, var(--chapter-line-strong) 85%, transparent);
+        border-radius: 2px;
+        background: rgb(11 14 21 / 0.82);
         color: var(--chapter-fg);
         transition:
             border-color 160ms ease,
-            background-color 160ms ease;
+            background-color 160ms ease,
+            box-shadow 160ms ease;
     }
 
     .arsenal-control-prev {
-        left: clamp(0.75rem, 3vw, 2.5rem);
+        left: clamp(0.75rem, 2.5vw, 1.75rem);
     }
 
     .arsenal-control-next {
-        right: clamp(0.75rem, 3vw, 2.5rem);
+        right: clamp(0.75rem, 2.5vw, 1.75rem);
     }
 
     .arsenal-control:hover,
     .arsenal-control:focus-visible {
-        border-color: var(--chapter-accent);
-        background-color: color-mix(in oklab, var(--chapter-accent) 14%, transparent);
+        border-color: var(--blade);
+        background-color: color-mix(in oklab, var(--blade) 16%, #0b0e15);
+        box-shadow: 0 0 18px color-mix(in oklab, var(--blade) 25%, transparent);
     }
 
     /* Movimento reduzido: carrossel simples, sem trilho pinado nem transições.
