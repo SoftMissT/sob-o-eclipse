@@ -1273,7 +1273,8 @@
         height: 0.35rem;
         border-radius: 999px;
         background: var(--item-color, var(--color-chapter-bone));
-        box-shadow: 0 0 8px color-mix(in oklab, var(--item-color, var(--color-chapter-bone)) 55%, transparent);
+        box-shadow: 0 0 8px
+            color-mix(in oklab, var(--item-color, var(--color-chapter-bone)) 55%, transparent);
     }
 
     /* Setas laterais de vitrine (48 px, contraste nítido e resposta na cor da lâmina). */
@@ -2080,7 +2081,7 @@ html.site-cursor-on
 
 /* ───────────── Arquivo de Personagens & Facções (#/fichas · 9:16) ───────────── */
 .fichas-page {
-    padding-top: clamp(2rem, 4vw, 3.25rem);
+    padding-top: calc(var(--site-header-h) + clamp(2.25rem, 4vw, 3.25rem));
 }
 
 .fichas-toolbar {

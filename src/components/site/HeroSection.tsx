@@ -245,8 +245,8 @@ export function HeroSection() {
                                 </span>
                             </div>
                             <div className="p-3.5 space-y-1 bg-chapter-black">
-                                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#C69C4D] truncate">
-                                    {char.code} · {char.origin ?? char.factionLabel}
+                                <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#C69C4D] truncate">
+                                    {char.code} · {char.factionLabel}
                                 </span>
                                 <h3 className="font-display text-lg font-bold text-[#ECEAE4] leading-tight">
                                     {char.name}
