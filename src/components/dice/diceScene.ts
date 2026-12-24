@@ -62,7 +62,7 @@ interface KindSkin {
     color: THREE.CanvasTexture;
     glow: THREE.CanvasTexture;
     edge: THREE.LineBasicMaterial;
-    materials: Map<Variant, THREE.MeshPhysicalMaterial>;
+    materials: Map<Variant, THREE.MeshStandardMaterial>;
 }
 
 interface DieInstance {
@@ -133,7 +133,7 @@ function appearanceFor(profile: DiceSoNiceProfile, kind: DieKind): DiceSoNiceApp
 
 /** Feltro: obsidiana/carmim da mesa Sob o Eclipse com fibras e selo sutil no centro. */
 function paintFelt(): HTMLCanvasElement {
-    const size = 1024;
+    const size = 512;
     const canvas = document.createElement('canvas');
     canvas.width = size;
     canvas.height = size;
@@ -155,26 +155,26 @@ function paintFelt(): HTMLCanvasElement {
 
     // Anel sutil do Eclipse gravado no feltro
     ctx.save();
-    ctx.strokeStyle = 'rgba(198, 156, 77, 0.12)';
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = 'rgba(198, 156, 77, 0.14)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.arc(size / 2, size * 0.48, size * 0.22, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.strokeStyle = 'rgba(200, 30, 30, 0.14)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(200, 30, 30, 0.16)';
+    ctx.lineWidth = 1.1;
     ctx.beginPath();
     ctx.arc(size / 2, size * 0.48, size * 0.245, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
 
     const random = seededRandom(31);
-    for (let i = 0; i < 24000; i += 1) {
+    ctx.lineWidth = 0.75;
+    for (let i = 0; i < 1800; i += 1) {
         const x = random() * size;
         const y = random() * size;
         const angle = random() * Math.PI;
-        const len = 1 + random() * 3;
-        ctx.strokeStyle = random() < 0.5 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.08)';
-        ctx.lineWidth = 0.8;
+        const len = 1 + random() * 2.5;
+        ctx.strokeStyle = random() < 0.5 ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.09)';
         ctx.beginPath();
         ctx.moveTo(x, y);
         ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
@@ -185,8 +185,8 @@ function paintFelt(): HTMLCanvasElement {
 
 /** Madeira escura (ébano/nogueira carbonizada) com veios ondulados ao longo do comprimento. */
 function paintWood(): HTMLCanvasElement {
-    const width = 1024;
-    const height = 256;
+    const width = 512;
+    const height = 128;
     const canvas = document.createElement('canvas');
     canvas.width = width;
     canvas.height = height;
@@ -199,10 +199,10 @@ function paintWood(): HTMLCanvasElement {
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, width, height);
     const random = seededRandom(11);
-    for (let i = 0; i < 110; i += 1) {
+    for (let i = 0; i < 48; i += 1) {
         const y0 = random() * height;
-        const amp = 1 + random() * 5;
-        const freq = 0.004 + random() * 0.01;
+        const amp = 0.8 + random() * 3.2;
+        const freq = 0.008 + random() * 0.015;
         const phase = random() * Math.PI * 2;
         ctx.beginPath();
         for (let x = 0; x <= width; x += 8) {
@@ -211,7 +211,7 @@ function paintWood(): HTMLCanvasElement {
             else ctx.lineTo(x, y);
         }
         ctx.strokeStyle = random() < 0.6 ? 'rgba(24,12,6,0.35)' : 'rgba(150,96,56,0.18)';
-        ctx.lineWidth = 0.6 + random() * 2.2;
+        ctx.lineWidth = 0.6 + random() * 1.8;
         ctx.stroke();
     }
     return canvas;
@@ -233,7 +233,7 @@ export async function createDiceScene(
         alpha: true,
         powerPreference: hwAccel ? 'high-performance' : 'default',
     });
-    renderer.setPixelRatio(hwAccel ? Math.min(window.devicePixelRatio || 1, 2) : 1);
+    renderer.setPixelRatio(hwAccel ? Math.min(window.devicePixelRatio || 1, 1.5) : 1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     renderer.shadowMap.enabled = hwAccel;
@@ -245,16 +245,19 @@ export async function createDiceScene(
     canvas.style.height = '100%';
     canvas.setAttribute('aria-hidden', 'true');
     host.appendChild(canvas);
-    const anisotropy = hwAccel ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1;
+    const anisotropy = hwAccel ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 1;
 
     const scene = new THREE.Scene();
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const room = new RoomEnvironment();
-    const envTexture = pmrem.fromScene(room, 0.04).texture;
-    room.dispose();
-    pmrem.dispose();
-    scene.environment = envTexture;
-    scene.environmentIntensity = 0.95;
+    let envTexture: THREE.Texture | null = null;
+    if (hwAccel) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const room = new RoomEnvironment();
+        envTexture = pmrem.fromScene(room, 0.04).texture;
+        room.dispose();
+        pmrem.dispose();
+        scene.environment = envTexture;
+        scene.environmentIntensity = 0.95;
+    }
 
     const camera = new THREE.PerspectiveCamera(
         TABLE_CAMERA.fov,
@@ -267,12 +270,12 @@ export async function createDiceScene(
     camera.lookAt(...TABLE_CAMERA.target);
 
     // Luz quente de lampião por cima, preenchimento suave e um contraluz dourado.
-    scene.add(new THREE.HemisphereLight(0xfff1dc, 0x101410, 0.5));
-    const key = new THREE.DirectionalLight(0xfff0d8, 2.4);
+    scene.add(new THREE.HemisphereLight(0xfff1dc, 0x101410, hwAccel ? 0.5 : 0.95));
+    const key = new THREE.DirectionalLight(0xfff0d8, hwAccel ? 2.4 : 2.8);
     key.position.set(-4.5, 14, 6.5);
-    key.castShadow = true;
-    key.shadow.mapSize.set(2048, 2048);
-    key.shadow.radius = 4;
+    key.castShadow = hwAccel;
+    key.shadow.mapSize.set(1024, 1024);
+    key.shadow.radius = 3;
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.02;
     key.shadow.camera.near = 1;
@@ -414,18 +417,30 @@ export async function createDiceScene(
         return skin;
     }
 
-    function materialFor(kind: DieKind, variant: Variant): THREE.MeshPhysicalMaterial {
+    function materialFor(kind: DieKind, variant: Variant): THREE.MeshStandardMaterial {
         const skin = skinFor(kind);
         let material = skin.materials.get(variant);
         if (material) return material;
         const params = materialParams(appearanceFor(profile, kind));
-        material = new THREE.MeshPhysicalMaterial({
-            ...params,
-            map: skin.color,
-            emissiveMap: skin.glow,
-            emissive: 0xffffff,
-            emissiveIntensity: variant === 'crit' ? 0.9 : variant === 'fumble' ? 0.65 : 0.18,
-        });
+        const emissiveIntensity = variant === 'crit' ? 0.9 : variant === 'fumble' ? 0.65 : 0.18;
+        if (!hwAccel) {
+            material = new THREE.MeshStandardMaterial({
+                metalness: params.metalness ?? 0.08,
+                roughness: params.roughness ?? 0.32,
+                map: skin.color,
+                emissiveMap: skin.glow,
+                emissive: 0xffffff,
+                emissiveIntensity,
+            });
+        } else {
+            material = new THREE.MeshPhysicalMaterial({
+                ...params,
+                map: skin.color,
+                emissiveMap: skin.glow,
+                emissive: 0xffffff,
+                emissiveIntensity,
+            });
+        }
         skin.materials.set(variant, material);
         return material;
     }
@@ -445,7 +460,8 @@ export async function createDiceScene(
     let insets: ScreenInsets = { top: 0, right: 0, bottom: 0, left: 0 };
     let dice: DieInstance[] = [];
     let lastRequest: DiceRollRequest | null = null;
-    let animStart = 0;
+    let animElapsedMs = 0;
+    let lastFrameNow = 0;
     let animating = false;
     let reducedMotion = false;
     let pulseUntil = 0;
@@ -547,8 +563,8 @@ export async function createDiceScene(
             const geometry = geometryFor(body.kind);
             const skin = skinFor(body.kind);
             const mesh = new THREE.Mesh(geometry.mesh, materialFor(body.kind, variantOf(body)));
-            mesh.castShadow = true;
-            mesh.receiveShadow = true;
+            mesh.castShadow = hwAccel;
+            mesh.receiveShadow = hwAccel;
             const edges = new THREE.LineSegments(geometry.edges, skin.edge);
             mesh.add(edges);
             diceGroup.add(mesh);
@@ -618,13 +634,20 @@ export async function createDiceScene(
         if (disposed) return;
         let t = 1;
         if (animating) {
-            t = Math.min(1, (now - animStart) / THROW_DURATION_MS);
+            // Delta limitado a 34 ms: compilação de shader ou GC nunca faz o dado teleportar/travar.
+            const dt = lastFrameNow === 0 ? 16 : Math.min(34, Math.max(0, now - lastFrameNow));
+            lastFrameNow = now;
+            animElapsedMs += dt;
+            t = Math.min(1, animElapsedMs / THROW_DURATION_MS);
             if (t >= LANDED_AT && landedAt === 0) {
                 landedAt = now;
                 pulseUntil = dice.some((d) => d.ring) ? now + PULSE_MS : 0;
             }
             if (t >= 1) {
                 animating = false;
+                if (hasDropped()) {
+                    dropStart = now + DROP_PAUSE_MS;
+                }
                 if (relayoutPending && lastRequest) {
                     relayoutPending = false;
                     buildDice({ ...lastRequest, insets });
@@ -651,11 +674,10 @@ export async function createDiceScene(
             reducedMotion = request.reducedMotion;
             buildDice(request);
             animating = !request.reducedMotion;
-            animStart = performance.now();
-            // Sem animação, o descartado já começa fora da mesa.
-            dropStart = animating
-                ? animStart + THROW_DURATION_MS + DROP_PAUSE_MS
-                : Number.NEGATIVE_INFINITY;
+            animElapsedMs = 0;
+            lastFrameNow = 0;
+            // Sem animação, o descartado já começa fora da mesa; com animação, agenda no pouso.
+            dropStart = animating ? Number.POSITIVE_INFINITY : Number.NEGATIVE_INFINITY;
             landedAt = 0;
             pulseUntil = 0;
             relayoutPending = false;
@@ -723,10 +745,10 @@ export async function createDiceScene(
                 floorMaterial,
                 ringMaterials.crit,
                 ringMaterials.fumble,
-                envTexture,
             ]) {
                 disposable.dispose();
             }
+            envTexture?.dispose();
             key.shadow.map?.dispose();
             scene.environment = null;
             renderer.dispose();
