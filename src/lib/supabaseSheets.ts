@@ -62,6 +62,19 @@ const DEFAULT_ATTRS: Array<[string, number, string]> = [
     ['CAR', 2, '#a855f7'],
     ['FDV', 2, '#14b8a6'],
 ];
+function sanitizeMediaUrl(url: string | undefined, fallback: string): string {
+    if (!url) return fallback;
+    const trimmed = url.trim();
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
+    try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === 'https:') return parsed.toString();
+    } catch {
+        // URL inválida cai no fallback seguro
+    }
+    return fallback;
+}
+
 function rowToRecord(row: RemoteSheetRow): PlayerSheetRecord {
     const data = row.sheet_data ?? {};
     const isOni = row.faction_track === 'oni';
@@ -81,7 +94,7 @@ function rowToRecord(row: RemoteSheetRow): PlayerSheetRecord {
         kicker: row.kicker || (isOni ? 'Linhagem Sombria' : 'Corporação de Exterminadores'),
         hanja: row.hanja || (isOni ? '鬼' : '劍'),
         quote: row.quote || '',
-        portrait: row.portrait_url || '/banners/origens/org-11.webp',
+        portrait: sanitizeMediaUrl(row.portrait_url, '/banners/origens/org-11.webp'),
         meta: Array.isArray(data.meta) ? data.meta : [],
         vitals: {
             pdv: data.vitals?.pdv ?? [20, 20],
@@ -93,13 +106,14 @@ function rowToRecord(row: RemoteSheetRow): PlayerSheetRecord {
                 ? data.attributes
                 : DEFAULT_ATTRS,
         weapon: {
-            icon: data.weapon?.icon || '/icons/weapons/orochimaru-jakkojin.webp',
+            icon: sanitizeMediaUrl(data.weapon?.icon, '/icons/weapons/orochimaru-jakkojin.webp'),
             name: data.weapon?.name || 'Arma Principal',
             description: data.weapon?.description || '',
         },
-        breathingIcon:
-            data.breathingIcon ||
-            (isOni ? '/icons/breathing/resp-sangue.webp' : '/icons/breathing/resp-chamas.webp'),
+        breathingIcon: sanitizeMediaUrl(
+            data.breathingIcon,
+            isOni ? '/icons/breathing/resp-sangue.webp' : '/icons/breathing/resp-chamas.webp'
+        ),
         techHeading:
             data.techHeading ||
             (isOni ? 'Kekkijutsus & Evolução Oni · PDK' : 'Respirações & Formas Conhecidas'),

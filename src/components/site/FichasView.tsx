@@ -7,7 +7,7 @@ import {
     type CharacterStatus,
     type FactionId,
 } from '../../data/characters';
-import type { AuthProfile } from '../../lib/supabaseClient';
+import { isSupabaseConfigured, type AuthProfile } from '../../lib/supabaseClient';
 import {
     deleteRemoteSheet,
     fetchRemoteSheets,
@@ -54,7 +54,8 @@ export function FichasView({
     const [syncError, setSyncError] = useState<string | null>(null);
 
     const isRemoteAuth = Boolean(authProfile);
-    const canShowGmSettings = !authProfile || authProfile.role === 'gm';
+    // Com Supabase ativo, somente sessões autenticadas com role = 'gm' veem Configurações do Mestre.
+    const canShowGmSettings = isSupabaseConfigured ? authProfile?.role === 'gm' : true;
 
     // Quando autenticado via Discord/Supabase, carrega fichas direto do Postgres (respeitando RLS).
     useEffect(() => {
