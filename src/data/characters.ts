@@ -152,6 +152,112 @@ export const CHARACTER_CARDS: readonly CharacterCard[] = [
         notes: ['Registro ativo para o Arco I · Sessão 04.'],
     },
 
+    // ── COMANDO TOEMASA DESCOBERTO EM MESA ──
+    {
+        id: 'npc-ji-hye-fukuko',
+        code: 'CMD · 8ª DIV',
+        discovered: true,
+        name: 'Ji-hye Fukuko',
+        alias: 'Capitã da 8ª Divisão · Cardeal Norte',
+        faction: 'toemasa',
+        factionLabel: 'Toemasa · 8ª Divisão',
+        origin: 'Inteligência, Arquivos e Contrainteligência',
+        style: 'Respiração do Tempo · Cimitarras Gêmeas',
+        status: 'ativo',
+        portrait: 'personagens/ji-hye-fukuko.webp',
+        summary:
+            'Capitã da 8ª Divisão da Toemasa e Cardeal Norte. Comanda inteligência institucional, integridade de registros e contrainteligência portando suas cimitarras de ouro e prata.',
+        notes: [
+            '“Uma estrutura perfeita não salva uma pessoa quando o inesperado acontece.”',
+            'Única usuária conhecida da Respiração do Tempo.',
+        ],
+    },
+    {
+        id: 'npc-kang-jinhyuk',
+        code: 'CMD · 6ª DIV',
+        discovered: true,
+        name: 'Kang Jinhyuk',
+        alias: 'Capitão da 6ª Divisão · Capitão do Trovão',
+        faction: 'toemasa',
+        factionLabel: 'Toemasa · 6ª Divisão',
+        origin: 'Arsenal, Forja e Engenharia de Combate',
+        style: 'Respiração do Trovão',
+        status: 'ativo',
+        portrait: 'personagens/kang-jinhyuk.webp',
+        summary:
+            'Capitão da 6ª Divisão da Toemasa, responsável pelo Bastião das Forjas, armamentos, relíquias e engenharia de combate.',
+        notes: [
+            '“A diferença entre um gênio e um idiota é simples: o gênio sabe quando apostar.”',
+            'Atua também na Câmara das Urnas.',
+        ],
+    },
+    {
+        id: 'npc-alice-von-ataraxia',
+        code: 'V-CMD · 6ª DIV',
+        discovered: true,
+        name: 'Alice von Ataraxia',
+        alias: 'Vice-Capitã da 6ª Divisão',
+        faction: 'toemasa',
+        factionLabel: 'Toemasa · 6ª Divisão',
+        origin: 'Arsenal e Engenharia de Combate',
+        style: 'Respiração do Sangue · Espada Longa',
+        status: 'ativo',
+        portrait: 'personagens/alice-von-ataraxia.webp',
+        summary:
+            'Oficial de segundo comando da 6ª Divisão da Toemasa sob o Capitão Kang Jinhyuk. Porta uma espada longa europeia de aço vermelho e uniforme atravessado por veios escarlates.',
+    },
+    {
+        id: 'npc-han-daewi',
+        code: 'CMD · 4ª DIV',
+        discovered: true,
+        name: 'Han Daewi',
+        alias: 'Capitão da 4ª Divisão',
+        faction: 'toemasa',
+        factionLabel: 'Toemasa · 4ª Divisão',
+        origin: 'Defesa e Fortificação',
+        style: 'Respirações da Tartaruga e do Cristal',
+        status: 'ativo',
+        portrait: 'personagens/han-daewi.webp',
+        summary:
+            'Capitão da 4ª Divisão da Toemasa, especialista em defesa prolongada e sustentação de linha. Combatente de assinatura desarmada e presença discreta de comando.',
+        notes: [
+            '“Eu não preciso que ninguém veja o peso que eu carrego. Só preciso garantir que ele não caia sobre quem não consegue suportar.”',
+        ],
+    },
+    {
+        id: 'npc-yoo-mira',
+        code: 'V-CMD · 4ª DIV',
+        discovered: true,
+        name: 'Yoo Mira',
+        alias: 'Vice-Capitã da 4ª Divisão · A Flor da Muralha',
+        faction: 'toemasa',
+        factionLabel: 'Toemasa · 4ª Divisão',
+        origin: 'Defesa e Fortificação',
+        style: 'Espada tradicional & coordenação defensiva',
+        status: 'ativo',
+        portrait: 'personagens/yoo-mira.webp',
+        summary:
+            'Vice-Capitã da 4ª Divisão da Toemasa. Coordena fortificação, setores, reservas e manutenção de posição ao lado do Capitão Han Daewi.',
+        notes: [
+            '“Uma muralha não é forte porque nunca cede. É forte porque sabe onde distribuir o peso.”',
+        ],
+    },
+    {
+        id: 'npc-kyrgios-rodgraim',
+        code: 'V-CMD · 5ª DIV',
+        discovered: true,
+        name: 'Kyrgios Rodgraim',
+        alias: 'Vice-Capitão da 5ª Divisão',
+        faction: 'toemasa',
+        factionLabel: 'Toemasa · 5ª Divisão',
+        origin: 'Formação, Doutrina e Avaliação',
+        style: 'Doutrina & Eletro-combate',
+        status: 'ativo',
+        portrait: 'personagens/kyrgios-rodgraim.webp',
+        summary:
+            'Vice-Capitão da 5ª Divisão da Toemasa no Quartel da Formação, responsável pela avaliação, doutrina e desenvolvimento tático dos caçadores.',
+    },
+
     // ── OUTROS PERSONAGENS (ELENCO ESSENCIAL, YUSUNG, TOEMASA & DONGBAEK) ──
     {
         id: 'npc-kwon-seong-jin',
