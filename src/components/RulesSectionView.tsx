@@ -17,6 +17,19 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { CORE_RULES_DATA } from '../data/coreRules';
 import { DAMAGE_AND_STATUS_DATA } from '../data/damageAndStatus';
 import { MANEUVERS_DATA } from '../data/maneuvers';
+import {
+    METAMORFOSE_BLOOD_MODS,
+    METAMORFOSE_COMPULSIONS,
+    METAMORFOSE_OUTCOMES,
+    METAMORFOSE_PATHS,
+    METAMORFOSE_QUOTE,
+    ONI_KEKKIJUTSU_EXAMPLES,
+    ONI_PILLARS,
+    ONI_PROGRESSION_TABLE,
+    ONI_PROGRESSION_TIERS,
+    ONI_SPEC_RANK_TIERS,
+    ONI_WEAKNESSES,
+} from '../data/oniSystem';
 import { PROGRESSION_AND_CIVIL_DATA } from '../data/progressionAndCivil';
 import { WEAPONS_AND_GEAR_DATA } from '../data/weaponsAndGear';
 import { AetherionSimulator } from './AetherionSimulator';
@@ -245,6 +258,11 @@ export function RulesSectionView({
     const [progressionTab, setProgressionTab] = useState<'ranks' | 'mastery' | 'nr' | 'civil'>(
         'ranks'
     );
+
+    // Oni Dossier sub-tab
+    const [oniTab, setOniTab] = useState<
+        'overview' | 'metamorfose' | 'progression' | 'kekkijutsu'
+    >('overview');
 
     const deferredManeuverSearch = useDeferredValue(maneuverSearch);
     const deferredStatusSearch = useDeferredValue(statusSearch);
@@ -2042,118 +2060,523 @@ export function RulesSectionView({
             <div className="space-y-6">
                 <SectionHeader
                     title="Dossiê Oni"
-                    subtitle="Linhagem, origens, classes e regras de jogo liberadas pelo Mestre para o lado Oni."
+                    subtitle="Linhagem, Metamorfose, Progressão 1–20, Kekkijutsus, 20 Origens e 10 Classes liberadas para o lado Oni."
                     badge="LIBERADO"
                 />
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <button
-                        type="button"
-                        onClick={() => onNavigateModule('origins-specializations', 'oni-origins')}
-                        className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
-                    >
-                        <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626]">
-                                Linhagem · Origens
-                            </span>
-                            <span className="font-mono text-xs text-[#9CA3B4] tabular-nums">
-                                {oniOrigins.length} registradas
-                            </span>
-                        </div>
-                        <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
-                            Origens de Oni
-                        </h2>
-                        <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
-                            Acesse as origens de Oni liberadas e carregadas via pacote da mesa.
-                        </p>
-                        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
-                            Abrir Origens <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </span>
-                    </button>
+                <UnderlineTabs
+                    ariaLabel="Subseções do Dossiê Oni"
+                    activeId={oniTab}
+                    onChange={setOniTab}
+                    tabs={[
+                        { id: 'overview', label: 'Visão Geral & Fraquezas' },
+                        { id: 'metamorfose', label: 'Metamorfose' },
+                        { id: 'progression', label: 'Progressão 1–20', count: 20 },
+                        {
+                            id: 'kekkijutsu',
+                            label: 'Kekkijutsus',
+                            count: ONI_KEKKIJUTSU_EXAMPLES.length,
+                        },
+                    ]}
+                />
 
-                    <button
-                        type="button"
-                        onClick={() => onNavigateModule('origins-specializations', 'oni-classes')}
-                        className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
-                    >
-                        <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626]">
-                                Linhagem · Classes
-                            </span>
-                            <span className="font-mono text-xs text-[#9CA3B4] tabular-nums">
-                                {oniClasses.length} registradas
-                            </span>
-                        </div>
-                        <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
-                            Classes de Oni
-                        </h2>
-                        <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
-                            Consulte as trilhas, especializações e progressões de combate Oni.
-                        </p>
-                        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
-                            Abrir Classes <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </span>
-                    </button>
+                {oniTab === 'overview' && (
+                    <div className="space-y-6">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    onNavigateModule('origins-specializations', 'oni-origins')
+                                }
+                                className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                            >
+                                <div className="flex items-center justify-between gap-2 mb-2">
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626]">
+                                        Linhagem · Origens d20
+                                    </span>
+                                    <span className="font-mono text-xs text-[#9CA3B4] tabular-nums">
+                                        {oniOrigins.length} registradas
+                                    </span>
+                                </div>
+                                <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
+                                    Origens de Oni
+                                </h2>
+                                <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
+                                    20 linhagens de nascimento Oni com banners, PDV/PDK base e traços próprios.
+                                </p>
+                                <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
+                                    Abrir Origens <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                </span>
+                            </button>
 
-                    <button
-                        type="button"
-                        onClick={() => onNavigateModule('character-builder')}
-                        className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
-                    >
-                        <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D]">
-                                Simulação
-                            </span>
-                            <span className="font-mono text-xs text-[#9CA3B4]">3D</span>
-                        </div>
-                        <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
-                            Lab de Builds &amp; Dados
-                        </h2>
-                        <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
-                            Monte fichas com opções Oni desbloqueadas e teste rolagens na bandeja 3D.
-                        </p>
-                        <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
-                            Abrir Laboratório <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </span>
-                    </button>
-                </div>
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    onNavigateModule('origins-specializations', 'oni-classes')
+                                }
+                                className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                            >
+                                <div className="flex items-center justify-between gap-2 mb-2">
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626]">
+                                        Linhagem · Especializações
+                                    </span>
+                                    <span className="font-mono text-xs text-[#9CA3B4] tabular-nums">
+                                        {oniClasses.length} registradas
+                                    </span>
+                                </div>
+                                <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
+                                    Classes de Oni
+                                </h2>
+                                <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
+                                    10 especializações evolutivas de combate Oni com progressão completa de Ranks.
+                                </p>
+                                <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
+                                    Abrir Classes <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                </span>
+                            </button>
 
-                {unlockedData && (
-                    <div className="space-y-4">
-                        <p className="text-sm text-[#CBD5E1] max-w-[70ch]">{unlockedData.summary}</p>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {unlockedData.sections.map((sec) => (
-                                <div
-                                    key={sec.title}
-                                    className="editorial-frame p-5"
-                                >
-                                    <h3 className="font-display text-base font-bold text-[#ECEAE4] mb-1.5">
-                                        {sec.title}
-                                    </h3>
-                                    <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                                        {sec.body}
+                            <button
+                                type="button"
+                                onClick={() => onNavigateModule('character-builder')}
+                                className="editorial-frame p-5 text-left transition-colors hover:border-[#DC2626]/60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#DC2626]"
+                            >
+                                <div className="flex items-center justify-between gap-2 mb-2">
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D]">
+                                        Simulação
+                                    </span>
+                                    <span className="font-mono text-xs text-[#9CA3B4]">3D</span>
+                                </div>
+                                <h2 className="font-display text-lg font-bold text-[#ECEAE4]">
+                                    Lab de Builds &amp; Dados
+                                </h2>
+                                <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
+                                    Monte fichas com opções Oni desbloqueadas e teste rolagens na bandeja 3D.
+                                </p>
+                                <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
+                                    Abrir Laboratório <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                </span>
+                            </button>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {ONI_PILLARS.map((pillar) => (
+                                <div key={pillar.label} className="editorial-frame p-4">
+                                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D] mb-1">
+                                        Pilar do Sistema Oni
                                     </p>
-                                    {sec.bullets && sec.bullets.length > 0 && (
-                                        <ul className="mt-2.5 space-y-1 text-xs text-[#9CA3B4] list-disc pl-4">
-                                            {sec.bullets.map((b) => (
-                                                <li key={b}>{b}</li>
-                                            ))}
-                                        </ul>
-                                    )}
+                                    <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                        {pillar.label}
+                                    </h3>
+                                    <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
+                                        {pillar.summary}
+                                    </p>
                                 </div>
                             ))}
+                        </div>
+
+                        <div className="space-y-3">
+                            <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                Fraquezas Demoníacas (Sem Exceção)
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {ONI_WEAKNESSES.map((weak) => (
+                                    <div
+                                        key={weak.id}
+                                        className="editorial-frame p-4 border-l-2 border-l-[#DC2626]"
+                                    >
+                                        <h4 className="font-display text-sm font-bold text-[#ECEAE4]">
+                                            {weak.name}
+                                        </h4>
+                                        <p className="mt-1 text-xs font-medium text-[#FCA5A5]">
+                                            {weak.rule}
+                                        </p>
+                                        <p className="mt-1 text-xs text-[#9CA3B4] leading-relaxed">
+                                            {weak.detail}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="editorial-frame p-5 space-y-2">
+                            <h3 className="font-display text-sm font-bold text-[#ECEAE4]">
+                                Recuperação de PDK após a Queda
+                            </h3>
+                            <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                                Onis não recuperam energia como Caçadores. PDK retorna via descanso em
+                                escuridão segura, alimentação, habilidade de origem, Kekkijutsu ou
+                                sangue de Oni superior. Em combate, ao acertar uma mordida e causar
+                                dano, recupera <strong className="text-[#ECEAE4]">PDK igual a 1/4 do dano causado</strong> (arredondado para cima).
+                            </p>
+                        </div>
+
+                        {unlockedData && (
+                            <div className="space-y-4">
+                                <p className="text-sm text-[#CBD5E1] max-w-[70ch]">
+                                    {unlockedData.summary}
+                                </p>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    {unlockedData.sections.map((sec) => (
+                                        <div key={sec.title} className="editorial-frame p-5">
+                                            <h3 className="font-display text-base font-bold text-[#ECEAE4] mb-1.5">
+                                                {sec.title}
+                                            </h3>
+                                            <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                                                {sec.body}
+                                            </p>
+                                            {sec.bullets && sec.bullets.length > 0 && (
+                                                <ul className="mt-2.5 space-y-1 text-xs text-[#9CA3B4] list-disc pl-4">
+                                                    {sec.bullets.map((b) => (
+                                                        <li key={b}>{b}</li>
+                                                    ))}
+                                                </ul>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                )}
+
+                {oniTab === 'metamorfose' && (
+                    <div className="space-y-6">
+                        <blockquote className="editorial-frame p-5 border-l-2 border-l-[#DC2626]">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#DC2626] mb-1.5">
+                                O Julgamento do Sangue
+                            </p>
+                            <p className="font-display text-base italic text-[#ECEAE4]">
+                                “{METAMORFOSE_QUOTE}”
+                            </p>
+                            <p className="mt-2 text-xs text-[#9CA3B4] leading-relaxed">
+                                A metamorfose nunca é automática. O personagem realiza{' '}
+                                <strong className="text-[#ECEAE4]">3 Testes de Resistência</strong>{' '}
+                                consecutivos (<code className="font-mono text-[#C69C4D]">1d20 + Atributo do Caminho</code>).
+                                Força e Destreza não são válidas.
+                            </p>
+                        </blockquote>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <div className="editorial-frame p-5 space-y-3">
+                                <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                    CD da Metamorfose
+                                </h3>
+                                <p className="font-mono text-xs text-[#C69C4D] bg-[#07080C] border border-[#1E2434] px-3 py-2">
+                                    CD = 12 + ⌈Nível / 2⌉ + Modificador do Sangue
+                                </p>
+                                <div className="overflow-x-auto">
+                                    <table className="w-full text-left text-xs">
+                                        <thead>
+                                            <tr className="border-b border-[#1E2434] text-[#9CA3B4] font-mono text-[10px] uppercase">
+                                                <th className="py-2 pr-3">Fonte do Sangue</th>
+                                                <th className="py-2 text-right">Mod.</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-[#1E2434]/60">
+                                            {METAMORFOSE_BLOOD_MODS.map((row) => (
+                                                <tr key={row.source}>
+                                                    <td className="py-2 pr-3 text-[#CBD5E1]">
+                                                        {row.source}
+                                                    </td>
+                                                    <td className="py-2 text-right font-mono font-bold text-[#DC2626]">
+                                                        {row.modifier}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div className="editorial-frame p-5 space-y-4">
+                                <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                    Críticos &amp; Conversão da Ficha
+                                </h3>
+                                <div className="space-y-2 text-xs text-[#CBD5E1]">
+                                    <p>
+                                        <strong className="text-[#ECEAE4]">20 Natural:</strong>{' '}
+                                        conta como <strong>2 sucessos</strong> e preserva uma
+                                        lembrança humana intacta (nome, promessa, técnica, rosto ou
+                                        juramento).
+                                    </p>
+                                    <p>
+                                        <strong className="text-[#FCA5A5]">1 Natural:</strong>{' '}
+                                        conta como <strong>2 falhas</strong> e impõe uma{' '}
+                                        <strong>Marca Grotesca Permanente</strong>.
+                                    </p>
+                                </div>
+                                <div className="border-t border-[#1E2434] pt-3 space-y-1.5 font-mono text-[11px] text-[#9CA3B4]">
+                                    <p>
+                                        <span className="text-[#C69C4D]">PDV Humano:</span> 20 +
+                                        (VIT × 2) + Nível
+                                    </p>
+                                    <p>
+                                        <span className="text-[#C69C4D]">PDV Exterminador:</span>{' '}
+                                        30 + (VIT × 3) + (10 × Nível na Queda)
+                                    </p>
+                                    <p>
+                                        <span className="text-[#C69C4D]">PDK Inicial:</span> PDR
+                                        Máximo anterior (ou PDK da Origem) + (FDV × 3)
+                                    </p>
+                                    <p>
+                                        <span className="text-[#C69C4D]">Atributos:</span> +1 VIT,
+                                        +1 FDV + bônus da Origem Oni
+                                    </p>
+                                    <p>
+                                        <span className="text-[#C69C4D]">Respiração Corrompida:</span>{' '}
+                                        dano elemental vira 50% Elemental / 50% Necrótico (ignora RD
+                                        física e cura comum) e custa PDK.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="space-y-3">
+                            <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                Os 5 Caminhos de Resistência
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                {METAMORFOSE_PATHS.map((path) => (
+                                    <div key={path.id} className="editorial-frame p-4 space-y-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <h4 className="font-display text-sm font-bold text-[#ECEAE4]">
+                                                {path.name}
+                                            </h4>
+                                            <span className="font-mono text-[10px] font-bold px-2 py-0.5 bg-[#1E2434] text-[#C69C4D]">
+                                                1d20 + {path.attribute}
+                                            </span>
+                                        </div>
+                                        <p className="text-xs italic text-[#CBD5E1]">
+                                            “{path.quote}”
+                                        </p>
+                                        <p className="text-xs text-[#9CA3B4]">{path.represents}</p>
+                                        <div className="pt-1 border-t border-[#1E2434]/70 space-y-1 text-[11px]">
+                                            <p className="text-[#CBD5E1]">
+                                                <span className="font-mono uppercase text-[10px] text-[#C69C4D]">
+                                                    Preserva:{' '}
+                                                </span>
+                                                {path.preserves.join('; ')}.
+                                            </p>
+                                            <p className="text-[#9CA3B4]">
+                                                <span className="font-mono uppercase text-[10px] text-[#FCA5A5]">
+                                                    Risco em falhas:{' '}
+                                                </span>
+                                                {path.failureRisks.join('; ')}.
+                                            </p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="space-y-3">
+                            <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                Desfechos do Julgamento (0 a 3+ Sucessos)
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {METAMORFOSE_OUTCOMES.map((out) => (
+                                    <div key={out.id} className="editorial-frame p-4 space-y-2">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <h4 className="font-display text-sm font-bold text-[#ECEAE4]">
+                                                {out.title}
+                                            </h4>
+                                            <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-[#7F1D1D]/40 text-[#FCA5A5]">
+                                                {out.sucessos}
+                                            </span>
+                                        </div>
+                                        <p className="font-mono text-[11px] text-[#C69C4D]">
+                                            {out.result}
+                                        </p>
+                                        <p className="text-xs text-[#CBD5E1]">{out.summary}</p>
+                                        <ul className="space-y-1 text-xs text-[#9CA3B4] list-disc pl-4">
+                                            {out.details.map((d) => (
+                                                <li key={d}>{d}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="editorial-frame p-5 space-y-3">
+                            <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                Tabela de Compulsões (2 Sucessos — A Cicatriz)
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                {METAMORFOSE_COMPULSIONS.map((comp) => (
+                                    <div
+                                        key={comp.name}
+                                        className="border border-[#1E2434] bg-[#07080C]/70 p-3"
+                                    >
+                                        <p className="font-display text-xs font-bold text-[#ECEAE4]">
+                                            {comp.name}
+                                        </p>
+                                        <p className="mt-1 text-xs text-[#9CA3B4] leading-relaxed">
+                                            {comp.effect}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 )}
 
-                {oniOrigins.length === 0 && oniClasses.length === 0 && !unlockedData && (
-                    <div className="editorial-frame p-5 space-y-3">
-                        <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                            O gate do <strong>Dossiê Oni</strong> está liberado na mesa. Para exibir
-                            fichas, origens ou classes Oni customizadas, carregue o pacote JSON nas
-                            Configurações.
+                {oniTab === 'progression' && (
+                    <div className="space-y-6">
+                        <div className="editorial-frame p-5 space-y-2">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D]">
+                                Cálculo Real de PDV &amp; PDK
+                            </p>
+                            <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                                A progressão dos Onis nunca começa do zero: primeiro aplique a
+                                fórmula da <strong className="text-[#ECEAE4]">Origem Oni</strong>,
+                                depois some o ganho acumulado da tabela abaixo.
+                            </p>
+                            <p className="font-mono text-xs text-[#ECEAE4] bg-[#07080C] border border-[#1E2434] px-3 py-2">
+                                PDV/PDK Máximo = Fórmula da Origem Oni + Ganhos Acumulados do Nível
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+                            {ONI_PROGRESSION_TIERS.map((t) => (
+                                <div key={t.range} className="editorial-frame p-3.5">
+                                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#DC2626]">
+                                        {t.range}
+                                    </span>
+                                    <h3 className="mt-1 font-display text-sm font-bold text-[#ECEAE4]">
+                                        {t.label}
+                                    </h3>
+                                    <p className="mt-1 text-[11px] text-[#9CA3B4] leading-relaxed">
+                                        {t.note}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="editorial-frame overflow-x-auto">
+                            <table className="w-full text-left text-xs">
+                                <thead>
+                                    <tr className="border-b border-[#1E2434] bg-[#07080C] font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4]">
+                                        <th className="px-4 py-3">Nível</th>
+                                        <th className="px-4 py-3">Título</th>
+                                        <th className="px-4 py-3">Faixa</th>
+                                        <th className="px-4 py-3">PDV Acumulado (+Origem)</th>
+                                        <th className="px-4 py-3 text-right">PDK Acumulado</th>
+                                    </tr>
+                                </thead>
+                                <tbody className="divide-y divide-[#1E2434]/60">
+                                    {ONI_PROGRESSION_TABLE.map((row) => (
+                                        <tr key={row.level} className="hover:bg-[#121722]/60">
+                                            <td className="px-4 py-2.5 font-mono font-bold text-[#ECEAE4] tabular-nums">
+                                                {String(row.level).padStart(2, '0')}
+                                            </td>
+                                            <td className="px-4 py-2.5 font-medium text-[#ECEAE4]">
+                                                {row.title}
+                                            </td>
+                                            <td className="px-4 py-2.5 text-[#9CA3B4]">
+                                                {row.tier}
+                                            </td>
+                                            <td className="px-4 py-2.5 font-mono text-[#CBD5E1]">
+                                                {row.pdvBonus}
+                                            </td>
+                                            <td className="px-4 py-2.5 text-right font-mono font-bold text-[#C69C4D]">
+                                                {row.pdkBonus}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                            <p className="px-4 py-2.5 border-t border-[#1E2434] text-[11px] text-[#9CA3B4]">
+                                * No Nível 9, o ganho de PDK inclui +10 PDK do nível e +10 PDK
+                                Máximo do Pulso de Sangue Superior.
+                            </p>
+                        </div>
+
+                        <div className="editorial-frame p-5 space-y-3">
+                            <h3 className="font-display text-sm font-bold text-[#ECEAE4]">
+                                Patamares de Rank das Especializações de Oni
+                            </h3>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                                {ONI_SPEC_RANK_TIERS.map((tier) => (
+                                    <div
+                                        key={tier.rank}
+                                        className="border border-[#1E2434] bg-[#07080C] p-3"
+                                    >
+                                        <p className="font-mono text-[10px] text-[#C69C4D]">
+                                            Nv. {tier.levels}
+                                        </p>
+                                        <p className="font-display text-sm font-bold text-[#ECEAE4]">
+                                            {tier.rank}
+                                        </p>
+                                        <p className="mt-0.5 text-[11px] text-[#9CA3B4]">
+                                            {tier.role}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                )}
+
+                {oniTab === 'kekkijutsu' && (
+                    <div className="space-y-4">
+                        <p className="text-xs text-[#9CA3B4] max-w-[75ch] leading-relaxed">
+                            Artes Demoníacas de Sangue manifestam a natureza única do Oni,
+                            alimentadas por <strong className="text-[#ECEAE4]">PDK</strong>.
+                            Abaixo estão registros canônicos de referência do sistema.
                         </p>
-                        <ExpansionNoticeBanner onOpenSettings={onOpenDataManager} />
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            {ONI_KEKKIJUTSU_EXAMPLES.map((kk) => (
+                                <article
+                                    key={kk.id}
+                                    className="editorial-frame p-5 space-y-3 border-t-2 border-t-[#DC2626]"
+                                >
+                                    <div className="flex flex-wrap items-start justify-between gap-2">
+                                        <div>
+                                            <h3 className="font-display text-base font-bold text-[#ECEAE4]">
+                                                {kk.name}
+                                            </h3>
+                                            <p className="font-mono text-[11px] text-[#C69C4D]">
+                                                {kk.subtitle}
+                                            </p>
+                                        </div>
+                                        <span className="font-mono text-[10px] uppercase px-2 py-1 bg-[#7F1D1D]/35 border border-[#DC2626]/40 text-[#FCA5A5]">
+                                            {kk.cost}
+                                        </span>
+                                    </div>
+                                    {kk.cd && (
+                                        <p className="font-mono text-[11px] text-[#CBD5E1]">
+                                            Resistência: {kk.cd}
+                                        </p>
+                                    )}
+                                    <p className="text-xs text-[#CBD5E1] leading-relaxed">
+                                        {kk.description}
+                                    </p>
+                                    <ul className="space-y-1 text-xs text-[#9CA3B4] list-disc pl-4">
+                                        {kk.effects.map((ef) => (
+                                            <li key={ef}>{ef}</li>
+                                        ))}
+                                    </ul>
+                                    {kk.realms && (
+                                        <div className="pt-2 border-t border-[#1E2434] grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            {kk.realms.map((realm) => (
+                                                <div
+                                                    key={realm.name}
+                                                    className="bg-[#07080C] border border-[#1E2434] p-2.5"
+                                                >
+                                                    <p className="font-display text-[11px] font-bold text-[#ECEAE4]">
+                                                        {realm.name}
+                                                    </p>
+                                                    <p className="mt-0.5 text-[11px] text-[#9CA3B4] leading-snug">
+                                                        {realm.description}
+                                                    </p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </article>
+                            ))}
+                        </div>
                     </div>
                 )}
             </div>
