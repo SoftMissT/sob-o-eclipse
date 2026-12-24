@@ -28,6 +28,8 @@ import { IntroOverlay } from './components/site/IntroOverlay';
 import { LivingBackground } from './components/site/LivingBackground';
 import { MapaSection } from './components/site/MapaSection';
 import { MundoSection } from './components/site/MundoSection';
+import { PrivacyPolicyModal } from './components/site/PrivacyPolicyModal';
+import { deleteOwnAccount, exportOwnPersonalData } from './lib/supabaseClient';
 import {
     INITIAL_ROUTE,
     nextRouteState,
@@ -90,6 +92,9 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
     const handledChapterSeq = useRef(0);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [discordNoticeOpen, setDiscordNoticeOpen] = useState(false);
+    const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+    const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+    const [dsarFeedback, setDsarFeedback] = useState<string | null>(null);
     const [fichasMode, setFichasMode] = useState<FichasMode>('arquivo');
     const {
         profile: authProfile,
@@ -467,8 +472,82 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                             )}
                             <button
                                 type="button"
+                                onClick={async () => {
+                                    setDsarFeedback(null);
+                                    const { payload, error } = await exportOwnPersonalData(
+                                        authProfile
+                                    );
+                                    if (error || !payload) {
+                                        setDsarFeedback(
+                                            error ?? 'Não foi possível exportar seus dados.'
+                                        );
+                                        return;
+                                    }
+                                    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+                                        type: 'application/json',
+                                    });
+                                    const url = URL.createObjectURL(blob);
+                                    const a = document.createElement('a');
+                                    a.href = url;
+                                    a.download = `sob-o-eclipse-dados-${authProfile.account_code}.json`;
+                                    a.click();
+                                    URL.revokeObjectURL(url);
+                                    setDsarFeedback('Exportação JSON gerada com sucesso.');
+                                }}
+                                className="w-full py-1.5 px-3 rounded-xs border border-[#263046] hover:border-[#C69C4D] font-mono text-[10px] uppercase tracking-wider text-[#CBD5E1] hover:text-[#ECEAE4] transition-colors"
+                            >
+                                Exportar meus dados (JSON)
+                            </button>
+                            {!confirmDeleteOpen ? (
+                                <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteOpen(true)}
+                                    className="w-full py-1.5 px-3 rounded-xs border border-[#7F1D1D]/70 bg-[#7F1D1D]/15 hover:bg-[#7F1D1D]/30 font-mono text-[10px] uppercase tracking-wider text-[#FCA5A5] transition-colors"
+                                >
+                                    Excluir minha conta (LGPD)
+                                </button>
+                            ) : (
+                                <div className="p-2.5 rounded-xs border border-[#DC2626]/70 bg-[#7F1D1D]/20 space-y-2">
+                                    <p className="text-[11px] text-[#FECACA] leading-snug">
+                                        Esta ação remove permanentemente seu perfil, fichas e diário
+                                        do banco de dados. Confirmar exclusão?
+                                    </p>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        <button
+                                            type="button"
+                                            onClick={() => setConfirmDeleteOpen(false)}
+                                            className="py-1 px-2 rounded-xs border border-[#263046] font-mono text-[10px] uppercase text-[#CBD5E1]"
+                                        >
+                                            Cancelar
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={async () => {
+                                                const { error } = await deleteOwnAccount();
+                                                if (error) {
+                                                    setDsarFeedback(error);
+                                                    return;
+                                                }
+                                                setConfirmDeleteOpen(false);
+                                                setDiscordNoticeOpen(false);
+                                            }}
+                                            className="py-1 px-2 rounded-xs bg-[#DC2626] font-mono text-[10px] font-bold uppercase text-white"
+                                        >
+                                            Confirmar
+                                        </button>
+                                    </div>
+                                </div>
+                            )}
+                            {dsarFeedback && (
+                                <p className="text-[11px] font-mono text-[#C69C4D]">
+                                    {dsarFeedback}
+                                </p>
+                            )}
+                            <button
+                                type="button"
                                 onClick={() => {
                                     void logout();
+                                    setConfirmDeleteOpen(false);
                                     setDiscordNoticeOpen(false);
                                 }}
                                 className="w-full py-1.5 px-3 rounded-xs border border-[#263046] hover:border-[#DC2626] font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4] hover:text-[#ECEAE4] transition-colors"
@@ -506,6 +585,16 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                             >
                                 Abrir Minhas Fichas (Prévia)
                             </button>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setDiscordNoticeOpen(false);
+                                    setPrivacyModalOpen(true);
+                                }}
+                                className="w-full text-center font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4] hover:text-[#C69C4D] underline underline-offset-4 pt-1"
+                            >
+                                Política de Privacidade & LGPD (18+)
+                            </button>
                         </>
                     )}
                 </div>
@@ -529,12 +618,21 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                     <p>
                         <span lang="ko">日蝕 · 일식</span> · Sob o Eclipse
                     </p>
-                    <a
-                        href="#topo"
-                        className="site-footer-link"
-                    >
-                        Voltar à capa
-                    </a>
+                    <div className="flex items-center gap-4">
+                        <button
+                            type="button"
+                            onClick={() => setPrivacyModalOpen(true)}
+                            className="site-footer-link"
+                        >
+                            Privacidade & LGPD
+                        </button>
+                        <a
+                            href="#topo"
+                            className="site-footer-link"
+                        >
+                            Voltar à capa
+                        </a>
+                    </div>
                 </div>
             </footer>
             {/* Sentinela de fim de página do scroll-spy (SCROLL_END_ATTRIBUTE). */}
@@ -542,6 +640,11 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                 data-scroll-end=""
                 aria-hidden="true"
                 className="h-px"
+            />
+
+            <PrivacyPolicyModal
+                isOpen={privacyModalOpen}
+                onClose={() => setPrivacyModalOpen(false)}
             />
 
             {isSearchOpen && (

@@ -63,3 +63,55 @@ export async function fetchCurrentProfile(userId: string): Promise<AuthProfile |
     if (error || !data) return null;
     return data as AuthProfile;
 }
+
+/**
+ * LGPD Art. 18, II e V: exporta em JSON todos os dados pessoais do próprio titular.
+ */
+export async function exportOwnPersonalData(profile: AuthProfile): Promise<{
+    payload: Record<string, unknown> | null;
+    error: string | null;
+}> {
+    if (!supabase) return { payload: null, error: 'Supabase não configurado.' };
+    const { data: sheets, error } = await supabase
+        .from('player_sheets')
+        .select(
+            'id, faction_track, name, level, badge, kicker, hanja, quote, portrait_url, sheet_data, custom_techniques, inventory, diary_entries, checklist, created_at, updated_at'
+        )
+        .eq('owner_id', profile.id);
+
+    if (error) return { payload: null, error: error.message };
+
+    return {
+        payload: {
+            exported_at: new Date().toISOString(),
+            legal_basis_notice:
+                'Exportação de dados pessoais solicitada pelo titular (LGPD Art. 18, II e V).',
+            profile,
+            sheets: sheets ?? [],
+        },
+        error: null,
+    };
+}
+
+/**
+ * LGPD Art. 18, VI: elimina a conta e fichas vinculadas via RPC segura no Postgres + limpa storage local.
+ */
+export async function deleteOwnAccount(): Promise<{ error: string | null }> {
+    if (!supabase) return { error: 'Supabase não configurado.' };
+    const { error } = await supabase.rpc('delete_my_account');
+    if (error) return { error: error.message };
+
+    if (typeof window !== 'undefined' && window.localStorage) {
+        const keysToRemove: string[] = [];
+        for (let i = 0; i < window.localStorage.length; i += 1) {
+            const key = window.localStorage.key(i);
+            if (key && key.startsWith('soe_')) keysToRemove.push(key);
+        }
+        for (const key of keysToRemove) {
+            window.localStorage.removeItem(key);
+        }
+    }
+
+    await supabase.auth.signOut();
+    return { error: null };
+}
