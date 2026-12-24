@@ -287,7 +287,9 @@ export function BuildLabView({ catalog, modules }: BuildLabViewProps) {
 
                         <label className="space-y-1 min-w-0">
                             <span className="block font-mono text-[10px] uppercase text-[#9CA3B4]">
-                                {oniOrigins.length > 0 ? 'Origem (Caçador d12 / Oni d20)' : 'Origem (d12)'}
+                                {oniOrigins.length > 0
+                                    ? 'Origem (Caçador d12 / Oni d20)'
+                                    : 'Origem (d12)'}
                             </span>
                             <select
                                 value={sheet.originId}

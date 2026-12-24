@@ -304,12 +304,18 @@ describe('SiteCursor (marcação, SSR e CSS)', () => {
 
     it('estados do ponto: link e botão 12 px, pressionado 4 px, mira com micro ticks, campo de texto some', () => {
         const block = cursorBlock();
-        expect(block).toMatch(/\[data-state=['"]link['"]\][^{]*\.site-cursor-dot\s*\{[^}]*width:\s*12px/);
-        expect(block).toMatch(/\[data-state=['"]press['"]\]\s*\.site-cursor-dot\s*\{[^}]*width:\s*4px/);
+        expect(block).toMatch(
+            /\[data-state=['"]link['"]\][^{]*\.site-cursor-dot\s*\{[^}]*width:\s*12px/
+        );
+        expect(block).toMatch(
+            /\[data-state=['"]press['"]\]\s*\.site-cursor-dot\s*\{[^}]*width:\s*4px/
+        );
         expect(block).toMatch(
             /\[data-state=['"]aim['"]\]\s*\.site-cursor-dot::before\s*\{[^}]*opacity:\s*1/
         );
-        expect(block).toMatch(/\[data-state=['"]text['"]\]\s*\.site-cursor-dot\s*\{[^}]*opacity:\s*0/);
+        expect(block).toMatch(
+            /\[data-state=['"]text['"]\]\s*\.site-cursor-dot\s*\{[^}]*opacity:\s*0/
+        );
     });
 });
 

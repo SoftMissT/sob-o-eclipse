@@ -62,15 +62,18 @@ export interface OniKekkijutsuExample {
 export const ONI_PILLARS = [
     {
         label: 'Origem Oni',
-        summary: 'Define como o Oni nasceu, seu corpo monstruoso inicial e sua fórmula base de PDV e PDK.',
+        summary:
+            'Define como o Oni nasceu, seu corpo monstruoso inicial e sua fórmula base de PDV e PDK.',
     },
     {
         label: 'Especialização',
-        summary: 'Define como o Oni evolui ao longo de 20 níveis (Ranks D a SS) após sustentar sua dieta.',
+        summary:
+            'Define como o Oni evolui ao longo de 20 níveis (Ranks D a SS) após sustentar sua dieta.',
     },
     {
         label: 'Kekkijutsu',
-        summary: 'Define como o sangue demoníaco se manifesta em artes sobrenaturais alimentadas por PDK.',
+        summary:
+            'Define como o sangue demoníaco se manifesta em artes sobrenaturais alimentadas por PDK.',
     },
 ] as const;
 
@@ -97,7 +100,11 @@ export const METAMORFOSE_PATHS: MetamorfosePath[] = [
         attribute: 'INT',
         quote: 'Isso é apenas poder. Eu posso compreender. Eu posso conter.',
         represents: 'Lógica, memória técnica, análise e preservação racional da identidade.',
-        preserves: ['Memória técnica e nomes de Formas', 'Raciocínio analítico e leitura estratégica', 'Conhecimento de combate'],
+        preserves: [
+            'Memória técnica e nomes de Formas',
+            'Raciocínio analítico e leitura estratégica',
+            'Conhecimento de combate',
+        ],
         failureRisks: [
             'Esquecer nomes ou trocar memórias de lugar',
             'Confundir aliados e inimigos',
@@ -109,8 +116,13 @@ export const METAMORFOSE_PATHS: MetamorfosePath[] = [
         name: 'Instinto',
         attribute: 'SAB',
         quote: 'Eu sinto onde isso está tentando entrar.',
-        represents: 'Percepção interna, alerta, lucidez e leitura do perigo dentro do próprio sangue.',
-        preserves: ['Percepção e leitura de perigo', 'Instinto de caça e autoconsciência corporal', 'Sentir armadilhas, medo e intenção hostil'],
+        represents:
+            'Percepção interna, alerta, lucidez e leitura do perigo dentro do próprio sangue.',
+        preserves: [
+            'Percepção e leitura de perigo',
+            'Instinto de caça e autoconsciência corporal',
+            'Sentir armadilhas, medo e intenção hostil',
+        ],
         failureRisks: [
             'Ouvir fome onde há silêncio ou farejar sangue inexistente',
             'Ver antigos aliados como presas',
@@ -123,7 +135,11 @@ export const METAMORFOSE_PATHS: MetamorfosePath[] = [
         attribute: 'CAR',
         quote: 'Meu nome ainda significa alguma coisa.',
         represents: 'Força de identidade, ego, nome, autoridade pessoal e recusa em ser apagado.',
-        preserves: ['Nome e presença social', 'Controle de aparência e capacidade de mentir', 'Autoridade para comandar ou intimidar'],
+        preserves: [
+            'Nome e presença social',
+            'Controle de aparência e capacidade de mentir',
+            'Autoridade para comandar ou intimidar',
+        ],
         failureRisks: [
             'Obsessão por ser reconhecido e vaidade monstruosa',
             'Raiva ao ser ignorado e crueldade teatral',
@@ -136,7 +152,11 @@ export const METAMORFOSE_PATHS: MetamorfosePath[] = [
         attribute: 'FDV',
         quote: 'Existe algo que eu não vou abandonar.',
         represents: 'Promessa, ódio, amor, missão, fé ou laço emocional que impede o colapso.',
-        preserves: ['Memórias emocionais, laços e promessas', 'Autocontrole e resistência a controle mental', 'Recusa em obedecer instintos imediatos'],
+        preserves: [
+            'Memórias emocionais, laços e promessas',
+            'Autocontrole e resistência a controle mental',
+            'Recusa em obedecer instintos imediatos',
+        ],
         failureRisks: [
             'Amor vira posse; proteção vira prisão',
             'Justiça vira punição; luto vira fome',
@@ -263,34 +283,168 @@ export const ONI_WEAKNESSES: OniWeakness[] = [
 ];
 
 export const ONI_PROGRESSION_TIERS = [
-    { range: 'Níveis 1–6', label: 'Onis fora das Doze Kizuki', note: 'Personagens jogáveis, ameaças locais e antagonistas recorrentes.' },
-    { range: 'Nível 7', label: 'Candidato às Doze Kizuki', note: 'Limiar de ascensão antes do batismo de sangue das Luas.' },
-    { range: 'Níveis 8–13', label: 'Luas Inferiores (6ª a 1ª)', note: 'Chefes, rivais de arco e ameaças regionais.' },
-    { range: 'Níveis 14–19', label: 'Luas Superiores (6ª a 1ª)', note: 'Forças de campanha capazes de redefinir regiões inteiras.' },
-    { range: 'Nível 20', label: 'Rei dos Onis', note: 'Ameaça final ou entidade central da crônica.' },
+    {
+        range: 'Níveis 1–6',
+        label: 'Onis fora das Doze Kizuki',
+        note: 'Personagens jogáveis, ameaças locais e antagonistas recorrentes.',
+    },
+    {
+        range: 'Nível 7',
+        label: 'Candidato às Doze Kizuki',
+        note: 'Limiar de ascensão antes do batismo de sangue das Luas.',
+    },
+    {
+        range: 'Níveis 8–13',
+        label: 'Luas Inferiores (6ª a 1ª)',
+        note: 'Chefes, rivais de arco e ameaças regionais.',
+    },
+    {
+        range: 'Níveis 14–19',
+        label: 'Luas Superiores (6ª a 1ª)',
+        note: 'Forças de campanha capazes de redefinir regiões inteiras.',
+    },
+    {
+        range: 'Nível 20',
+        label: 'Rei dos Onis',
+        note: 'Ameaça final ou entidade central da crônica.',
+    },
 ] as const;
 
 export const ONI_PROGRESSION_TABLE: OniProgressionRow[] = [
-    { level: 1, title: 'Oni Recém-Transformado', tier: 'Fora das Kizuki', pdvBonus: 'Base da Origem', pdkBonus: 'Base da Origem' },
+    {
+        level: 1,
+        title: 'Oni Recém-Transformado',
+        tier: 'Fora das Kizuki',
+        pdvBonus: 'Base da Origem',
+        pdkBonus: 'Base da Origem',
+    },
     { level: 2, title: 'Oni Faminto', tier: 'Fora das Kizuki', pdvBonus: '+1d4', pdkBonus: '+4' },
-    { level: 3, title: 'Oni Sanguinário', tier: 'Fora das Kizuki', pdvBonus: '+2d4', pdkBonus: '+8' },
-    { level: 4, title: 'Oni Predador', tier: 'Fora das Kizuki', pdvBonus: '+2d4 + 1d6', pdkBonus: '+14' },
-    { level: 5, title: 'Oni Notório', tier: 'Fora das Kizuki', pdvBonus: '+2d4 + 2d6', pdkBonus: '+20' },
-    { level: 6, title: 'Oni Aberrante', tier: 'Fora das Kizuki', pdvBonus: '+2d4 + 3d6', pdkBonus: '+26' },
-    { level: 7, title: 'Candidato às Doze Kizuki', tier: 'Candidato', pdvBonus: '+4d4 + 3d6', pdkBonus: '+34' },
-    { level: 8, title: 'Lua Inferior Seis', tier: 'Lua Inferior', pdvBonus: '+6d4 + 3d6', pdkBonus: '+42' },
-    { level: 9, title: 'Lua Inferior Cinco', tier: 'Lua Inferior', pdvBonus: '+8d4 + 3d6', pdkBonus: '+62*' },
-    { level: 10, title: 'Lua Inferior Quatro', tier: 'Lua Inferior', pdvBonus: '+8d4 + 5d6', pdkBonus: '+72' },
-    { level: 11, title: 'Lua Inferior Três', tier: 'Lua Inferior', pdvBonus: '+8d4 + 7d6', pdkBonus: '+82' },
-    { level: 12, title: 'Lua Inferior Dois', tier: 'Lua Inferior', pdvBonus: '+8d4 + 9d6', pdkBonus: '+94' },
-    { level: 13, title: 'Lua Inferior Um', tier: 'Lua Inferior', pdvBonus: '+8d4 + 9d6 + 30 + VIT', pdkBonus: '+106' },
-    { level: 14, title: 'Lua Superior Seis', tier: 'Lua Superior', pdvBonus: '+8d4 + 9d6 + 60 + (VIT × 2)', pdkBonus: '+120' },
-    { level: 15, title: 'Lua Superior Cinco', tier: 'Lua Superior', pdvBonus: '+8d4 + 9d6 + 90 + (VIT × 3)', pdkBonus: '+134' },
-    { level: 16, title: 'Lua Superior Quatro', tier: 'Lua Superior', pdvBonus: '+8d4 + 9d6 + 130 + (VIT × 4)', pdkBonus: '+150' },
-    { level: 17, title: 'Lua Superior Três', tier: 'Lua Superior', pdvBonus: '+8d4 + 9d6 + 170 + (VIT × 5)', pdkBonus: '+166' },
-    { level: 18, title: 'Lua Superior Dois', tier: 'Lua Superior', pdvBonus: '+8d4 + 9d6 + 210 + (VIT × 6)', pdkBonus: '+184' },
-    { level: 19, title: 'Lua Superior Um', tier: 'Lua Superior', pdvBonus: '+8d4 + 9d6 + 250 + (VIT × 7)', pdkBonus: '+204' },
-    { level: 20, title: 'Rei dos Onis', tier: 'Rei dos Onis', pdvBonus: '+8d4 + 9d6 + 300 + (VIT × 12)', pdkBonus: '+254' },
+    {
+        level: 3,
+        title: 'Oni Sanguinário',
+        tier: 'Fora das Kizuki',
+        pdvBonus: '+2d4',
+        pdkBonus: '+8',
+    },
+    {
+        level: 4,
+        title: 'Oni Predador',
+        tier: 'Fora das Kizuki',
+        pdvBonus: '+2d4 + 1d6',
+        pdkBonus: '+14',
+    },
+    {
+        level: 5,
+        title: 'Oni Notório',
+        tier: 'Fora das Kizuki',
+        pdvBonus: '+2d4 + 2d6',
+        pdkBonus: '+20',
+    },
+    {
+        level: 6,
+        title: 'Oni Aberrante',
+        tier: 'Fora das Kizuki',
+        pdvBonus: '+2d4 + 3d6',
+        pdkBonus: '+26',
+    },
+    {
+        level: 7,
+        title: 'Candidato às Doze Kizuki',
+        tier: 'Candidato',
+        pdvBonus: '+4d4 + 3d6',
+        pdkBonus: '+34',
+    },
+    {
+        level: 8,
+        title: 'Lua Inferior Seis',
+        tier: 'Lua Inferior',
+        pdvBonus: '+6d4 + 3d6',
+        pdkBonus: '+42',
+    },
+    {
+        level: 9,
+        title: 'Lua Inferior Cinco',
+        tier: 'Lua Inferior',
+        pdvBonus: '+8d4 + 3d6',
+        pdkBonus: '+62*',
+    },
+    {
+        level: 10,
+        title: 'Lua Inferior Quatro',
+        tier: 'Lua Inferior',
+        pdvBonus: '+8d4 + 5d6',
+        pdkBonus: '+72',
+    },
+    {
+        level: 11,
+        title: 'Lua Inferior Três',
+        tier: 'Lua Inferior',
+        pdvBonus: '+8d4 + 7d6',
+        pdkBonus: '+82',
+    },
+    {
+        level: 12,
+        title: 'Lua Inferior Dois',
+        tier: 'Lua Inferior',
+        pdvBonus: '+8d4 + 9d6',
+        pdkBonus: '+94',
+    },
+    {
+        level: 13,
+        title: 'Lua Inferior Um',
+        tier: 'Lua Inferior',
+        pdvBonus: '+8d4 + 9d6 + 30 + VIT',
+        pdkBonus: '+106',
+    },
+    {
+        level: 14,
+        title: 'Lua Superior Seis',
+        tier: 'Lua Superior',
+        pdvBonus: '+8d4 + 9d6 + 60 + (VIT × 2)',
+        pdkBonus: '+120',
+    },
+    {
+        level: 15,
+        title: 'Lua Superior Cinco',
+        tier: 'Lua Superior',
+        pdvBonus: '+8d4 + 9d6 + 90 + (VIT × 3)',
+        pdkBonus: '+134',
+    },
+    {
+        level: 16,
+        title: 'Lua Superior Quatro',
+        tier: 'Lua Superior',
+        pdvBonus: '+8d4 + 9d6 + 130 + (VIT × 4)',
+        pdkBonus: '+150',
+    },
+    {
+        level: 17,
+        title: 'Lua Superior Três',
+        tier: 'Lua Superior',
+        pdvBonus: '+8d4 + 9d6 + 170 + (VIT × 5)',
+        pdkBonus: '+166',
+    },
+    {
+        level: 18,
+        title: 'Lua Superior Dois',
+        tier: 'Lua Superior',
+        pdvBonus: '+8d4 + 9d6 + 210 + (VIT × 6)',
+        pdkBonus: '+184',
+    },
+    {
+        level: 19,
+        title: 'Lua Superior Um',
+        tier: 'Lua Superior',
+        pdvBonus: '+8d4 + 9d6 + 250 + (VIT × 7)',
+        pdkBonus: '+204',
+    },
+    {
+        level: 20,
+        title: 'Rei dos Onis',
+        tier: 'Rei dos Onis',
+        pdvBonus: '+8d4 + 9d6 + 300 + (VIT × 12)',
+        pdkBonus: '+254',
+    },
 ];
 
 export const ONI_SPEC_RANK_TIERS: OniRankTier[] = [
@@ -309,7 +463,8 @@ export const ONI_KEKKIJUTSU_EXAMPLES: OniKekkijutsuExample[] = [
         subtitle: 'Kijutsu: Fushichō no Namida',
         cost: '4 PDK + 3 PDK de ativação',
         cd: 'FDV · CD 10 + (CAR + SAB) do Oni',
-        description: 'Aponta na direção de um alvo e projeta uma presença demoníaca que quebra a coragem da vítima.',
+        description:
+            'Aponta na direção de um alvo e projeta uma presença demoníaca que quebra a coragem da vítima.',
         effects: ['Em falha no teste de FDV, o alvo sofre Amedrontado por 3 turnos.'],
     },
     {
@@ -317,7 +472,8 @@ export const ONI_KEKKIJUTSU_EXAMPLES: OniKekkijutsuExample[] = [
         name: 'Tempestade de Destruição',
         subtitle: 'Kekkijutsu: Arashi no Hōkai',
         cost: '18 PDK (12 + 6)',
-        description: 'Traça um círculo no ar com o próprio sangue e dispara uma rajada devastadora de relâmpagos e estrondo.',
+        description:
+            'Traça um círculo no ar com o próprio sangue e dispara uma rajada devastadora de relâmpagos e estrondo.',
         effects: ['5d12 de dano Trovejante (12 PDK)', '5d4 de dano Sonoro (6 PDK)'],
     },
     {
@@ -334,12 +490,34 @@ export const ONI_KEKKIJUTSU_EXAMPLES: OniKekkijutsuExample[] = [
             'Duração do Domínio aumenta em ⌈INT / 2⌉ turnos sem custo extra de PDK; concede vantagem em testes de Bloqueio.',
         ],
         realms: [
-            { name: 'Jigoku-kai (Submundo)', description: 'Mar de lava e montanhas espinhentas onde os presos sofrem dor indescritível.' },
-            { name: 'Gaki-kai (Espíritos Famintos)', description: 'Corpos esqueléticos e fome insaciável que leva os presos a devorarem uns aos outros.' },
-            { name: 'Chikushō-kai (Feras Selvagens)', description: 'Lei do mais forte: caçar para se alimentar e sobreviver aos predadores.' },
-            { name: 'Shura-kai (Asuras e Guerra)', description: 'Sangue eterno e batalhas sem fim onde matar é rotina.' },
-            { name: 'Jin-kai (Mundo dos Humanos)', description: 'Instabilidade extrema entre tristeza, alegria, fúria e risos.' },
-            { name: 'Ten-kai (Mundo Celestial)', description: 'Aparente felicidade onde qualquer pensamento instável derruba para os outros cinco reinos.' },
+            {
+                name: 'Jigoku-kai (Submundo)',
+                description:
+                    'Mar de lava e montanhas espinhentas onde os presos sofrem dor indescritível.',
+            },
+            {
+                name: 'Gaki-kai (Espíritos Famintos)',
+                description:
+                    'Corpos esqueléticos e fome insaciável que leva os presos a devorarem uns aos outros.',
+            },
+            {
+                name: 'Chikushō-kai (Feras Selvagens)',
+                description:
+                    'Lei do mais forte: caçar para se alimentar e sobreviver aos predadores.',
+            },
+            {
+                name: 'Shura-kai (Asuras e Guerra)',
+                description: 'Sangue eterno e batalhas sem fim onde matar é rotina.',
+            },
+            {
+                name: 'Jin-kai (Mundo dos Humanos)',
+                description: 'Instabilidade extrema entre tristeza, alegria, fúria e risos.',
+            },
+            {
+                name: 'Ten-kai (Mundo Celestial)',
+                description:
+                    'Aparente felicidade onde qualquer pensamento instável derruba para os outros cinco reinos.',
+            },
         ],
     },
     {

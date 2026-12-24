@@ -50,7 +50,8 @@ describe('HeroAtmosphere', () => {
 
     it('mantém o peso das camadas abaixo de 2 MB', () => {
         const total = Object.values(HERO_LAYERS).reduce(
-            (sum, file) => sum + fs.statSync(new URL(`../../../public/${file}`, import.meta.url)).size,
+            (sum, file) =>
+                sum + fs.statSync(new URL(`../../../public/${file}`, import.meta.url)).size,
             0
         );
         expect(total).toBeLessThan(2 * 1024 * 1024);

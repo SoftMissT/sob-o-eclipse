@@ -68,7 +68,12 @@ export function HeroAtmosphere({ base }: { base: string }) {
     } as CSSProperties;
 
     return (
-        <div ref={rootRef} className="hero-atmo" style={layerVars} aria-hidden="true">
+        <div
+            ref={rootRef}
+            className="hero-atmo"
+            style={layerVars}
+            aria-hidden="true"
+        >
             <div className="hero-stage">
                 <img
                     src={`${base}${HERO_PAINTING}`}

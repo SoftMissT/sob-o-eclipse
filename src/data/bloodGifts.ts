@@ -21,7 +21,8 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
         id: 'sem-habilidade',
         rollRange: '01–25',
         name: 'Sem Habilidade',
-        summary: 'Sem bônus sanguíneo, sem maldição. Evolui puramente por Origem, Respiração, Especialização e escolhas.',
+        summary:
+            'Sem bônus sanguíneo, sem maldição. Evolui puramente por Origem, Respiração, Especialização e escolhas.',
         tiers: [
             { level: 1, name: 'Sem Dom', effect: 'Sem bônus, sem maldição.' },
             {
@@ -58,7 +59,8 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: 'Após defender 2× contra o mesmo inimigo, a próxima Defesa contra ele tem Vantagem e concede Resistência ao dano físico; pode gastar 2 PDR para devolver dano de Concussão igual à FOR.',
             },
         ],
-        costNote: 'Dano Sonoro e Trovejante causam +1d4 contra você; armadura pesada impõe -2 Bloqueio/Esquiva.',
+        costNote:
+            'Dano Sonoro e Trovejante causam +1d4 contra você; armadura pesada impõe -2 Bloqueio/Esquiva.',
     },
     {
         id: 'audicao-sobrenatural',
@@ -82,7 +84,8 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: 'Detecção sobe para 18m. 1×/combate, Reação ao ouvir ataque contra você ou aliado: +3 Defesa. Pode gastar 1 PDR para estender Amedrontado em +1 rodada.',
             },
         ],
-        costNote: 'Dano Sonoro causa +1d4 contra você; ambientes muito ruidosos podem impor Desvantagem em SAB/INT/CAR.',
+        costNote:
+            'Dano Sonoro causa +1d4 contra você; ambientes muito ruidosos podem impor Desvantagem em SAB/INT/CAR.',
     },
     {
         id: 'visao-agucada',
@@ -106,7 +109,8 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: '1×/combate, ao ver técnica especial/Kekkijutsu, declara "Eu vi": na próxima repetição ganha Vantagem na Defesa (aliados avisados: +2 Defesa).',
             },
         ],
-        costNote: 'Após 5 rodadas de combate, teste VIT CD 12; falha impõe -1 Acerto e -2 Percepção visual até o fim do combate.',
+        costNote:
+            'Após 5 rodadas de combate, teste VIT CD 12; falha impõe -1 Acerto e -2 Percepção visual até o fim do combate.',
     },
     {
         id: 'olfato-sobrenatural',
@@ -130,7 +134,8 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: 'Detecção sobe para 100m (distingue comum, Lua Inferior ou Superior). 1×/combate, ignora cobertura parcial, postura defensiva e distrações visuais; +1d6 contra Oni.',
             },
         ],
-        costNote: 'Sangue intenso, fumaça, gás venenoso ou 3+ Onis exigem VIT CD 14; falha impõe Desvantagem olfativa e -1 Acerto por 1 rodada.',
+        costNote:
+            'Sangue intenso, fumaça, gás venenoso ou 3+ Onis exigem VIT CD 14; falha impõe Desvantagem olfativa e -1 Acerto por 1 rodada.',
     },
     {
         id: 'metamorfose-carnivora',
@@ -154,13 +159,15 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: 'Mordida sobe para 1d8 + FOR. 1×/sessão, ao morder Oni poderoso: VIT CD 18 para usar uma habilidade básica do Kekkijutsu dele até o fim da cena (custo em PDV); falha causa 1d8 Necrótico.',
             },
         ],
-        costNote: 'Com sangue intenso ou ao morder Oni, teste SAB CD 14 (CD 16 no Nv12); falha obriga a atacar o alvo sangrando/demoníaco mais próximo.',
+        costNote:
+            'Com sangue intenso ou ao morder Oni, teste SAB CD 14 (CD 16 no Nv12); falha obriga a atacar o alvo sangrando/demoníaco mais próximo.',
     },
     {
         id: 'tsuyoi',
         rollRange: '81–91',
         name: 'Tsuyoi (O Inabalável)',
-        summary: 'Constituição sobre-humana, dano crescente quando ferido e recusa biológica à morte.',
+        summary:
+            'Constituição sobre-humana, dano crescente quando ferido e recusa biológica à morte.',
         tiers: [
             {
                 level: 1,
@@ -178,13 +185,15 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: '1×/combate, ao chegar a 0 PDV: VIT CD 15 para permanecer com 1 PDV e +2 Acerto/Defesa/resistência por 2 rodadas. Bônus sobe para +4 PDV/nível (retroativo).',
             },
         ],
-        costNote: 'Fugir ou recusar um desafio ligado ao seu valor central impõe -2 Acerto/Defesa até restaurar a honra.',
+        costNote:
+            'Fugir ou recusar um desafio ligado ao seu valor central impõe -2 Acerto/Defesa até restaurar a honra.',
     },
     {
         id: 'marechi',
         rollRange: '92–98',
         name: 'Marechi (O Sangue Raro)',
-        summary: 'Sangue irresistível para Onis: mais PDR, vantagem ofensiva e intoxicação sanguínea.',
+        summary:
+            'Sangue irresistível para Onis: mais PDR, vantagem ofensiva e intoxicação sanguínea.',
         tiers: [
             {
                 level: 1,
@@ -202,13 +211,15 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: 'Oni que ingerir seu sangue testa VIT CD 10 + FDV: falha = Atordoado 1 rodada; sucesso = +2 dano contra você por 1 rodada e fica obcecado por você.',
             },
         ],
-        costNote: 'Abaixo de 75% PDV, Onis ganham +2 Acerto contra você e tendem a priorizá-lo à distância.',
+        costNote:
+            'Abaixo de 75% PDV, Onis ganham +2 Acerto contra você e tendem a priorizá-lo à distância.',
     },
     {
         id: 'oketsu',
         rollRange: '99',
         name: 'Ōketsu (O Sangue Real)',
-        summary: 'Linhagem régia com vantagem plena contra Onis, aura intimidadora e ressonância Nichirin.',
+        summary:
+            'Linhagem régia com vantagem plena contra Onis, aura intimidadora e ressonância Nichirin.',
         tiers: [
             {
                 level: 1,
@@ -226,13 +237,15 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: 'Margem de Crítico com Nichirin contra Onis sobe +1. Ao critar um Oni, recupera 2 PDR (1×/rodada).',
             },
         ],
-        costNote: 'Após combates contra Onis, teste VIT CD 14 (CD 16 no Nv12) ou sofre 1d6 Necrótico e -1 VIT até descanso longo. Aura causa 2 Necrótico automático.',
+        costNote:
+            'Após combates contra Onis, teste VIT CD 14 (CD 16 no Nv12) ou sofre 1d6 Necrótico e -1 VIT até descanso longo. Aura causa 2 Necrótico automático.',
     },
     {
         id: 'marca-do-destino',
         rollRange: '100',
         name: 'Marca do Destino',
-        summary: 'Dom raríssimo de afinidade primordial: atributo permanente elevado e detecção crescente de Onis.',
+        summary:
+            'Dom raríssimo de afinidade primordial: atributo permanente elevado e detecção crescente de Onis.',
         tiers: [
             {
                 level: 1,
@@ -250,6 +263,7 @@ export const BLOOD_GIFTS_DATA: BloodGiftRule[] = [
                 effect: 'Detecção sobe para 30m (direção exata, distância e patamar: comum, Lua Inferior ou Superior). Interações avançadas são reveladas quando o módulo de Marca for liberado pelo Mestre.',
             },
         ],
-        costNote: 'A partir do Nível 12, a Marca se torna impossível de ocultar em tensão ou combate, atraindo atenção prioritária de Onis poderosos.',
+        costNote:
+            'A partir do Nível 12, a Marca se torna impossível de ocultar em tensão ou combate, atraindo atenção prioritária de Onis poderosos.',
     },
 ];

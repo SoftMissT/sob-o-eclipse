@@ -1,5 +1,4 @@
 export type ModulePhase = 'phase1' | 'phase1-sealed' | 'phase2';
-
 export type ModuleId =
     | 'overview'
     | 'core-rules'
@@ -15,7 +14,6 @@ export type ModuleId =
     | 'oni-dossier'
     | 'worldbuilding'
     | 'chronicles';
-
 export interface ModuleReleaseConfig {
     id: ModuleId;
     key: string;
@@ -26,15 +24,12 @@ export interface ModuleReleaseConfig {
     sealNotice: string;
     releasedAt: string | null;
 }
-
 export interface GmConfigExport {
     schema: 'sob-o-eclipse-gm-config.v1';
     exportedAt: string;
     modules: ModuleReleaseConfig[];
 }
-
 export type AttributeKey = 'VIT' | 'FOR' | 'DEX' | 'INT' | 'SAB' | 'CAR' | 'FDV';
-
 export interface AttributeRule {
     key: AttributeKey;
     name: string;
@@ -51,7 +46,6 @@ export interface AttributeRule {
     summary: string;
     mechanicalFocus: string;
 }
-
 export interface ActionTypeRule {
     id: string;
     name: string;
@@ -59,7 +53,6 @@ export interface ActionTypeRule {
     summary: string;
     details: string[];
 }
-
 export interface RestRule {
     id: string;
     name: string;
@@ -71,19 +64,16 @@ export interface RestRule {
     statusCleared: string;
     notes: string[];
 }
-
 export interface DeathTestOutcome {
     rollRange: string;
     label: string;
     effect: string;
     tone: 'success' | 'neutral' | 'warning' | 'danger';
 }
-
 export interface FinalDeterminationCd {
     situation: string;
     cd: number;
 }
-
 export interface CoreRulesData {
     coreRollNote: string;
     naturalAttributeCap: number;
@@ -104,11 +94,8 @@ export interface CoreRulesData {
         finalDeterminationOutcomes: string[];
     };
 }
-
 export type ManeuverCost = 1 | 2 | 3 | 4 | 5;
-
 export type ManeuverCategory = 'ofensiva' | 'defensiva' | 'mobilidade' | 'tatica';
-
 export interface ManeuverRule {
     id: string;
     name: string;
@@ -117,7 +104,6 @@ export interface ManeuverRule {
     effect: string;
     category: ManeuverCategory;
 }
-
 export interface CombatBreathRules {
     formulaLabel: string;
     startOfCombat: string;
@@ -127,14 +113,11 @@ export interface CombatBreathRules {
     usageLimit: string;
     distinctionRule: string;
 }
-
 export interface ManeuversData {
     breathRules: CombatBreathRules;
     maneuvers: ManeuverRule[];
 }
-
 export type DamageCategory = 'common' | 'special' | 'elemental';
-
 export interface DamageTypeRule {
     id: string;
     name: string;
@@ -142,7 +125,6 @@ export interface DamageTypeRule {
     summary: string;
     relatedStatus?: string;
 }
-
 export interface StatusRule {
     id: string;
     name: string;
@@ -150,18 +132,15 @@ export interface StatusRule {
     summary: string;
     keyRestriction?: string;
 }
-
 export interface DamageAndStatusData {
     damageTypes: DamageTypeRule[];
     statuses: StatusRule[];
 }
-
 export interface OriginAbility {
     level: number;
     name: string;
     description: string;
 }
-
 export interface OriginRule {
     id: string;
     rollNumber: number;
@@ -180,16 +159,13 @@ export interface OriginRule {
     abilities: OriginAbility[];
     awaitingFullPack?: boolean;
 }
-
 export type SpecializationRank = 'C' | 'B' | 'A' | 'S' | 'SS';
-
 export interface SpecializationRankRule {
     rank: SpecializationRank;
     title?: string;
     description: string;
     awaitingFullPack?: boolean;
 }
-
 export interface SpecializationRule {
     id: string;
     foundryKey: string;
@@ -203,7 +179,6 @@ export interface SpecializationRule {
     ranks: SpecializationRankRule[];
     awaitingFullPack?: boolean;
 }
-
 export interface BreathingForm {
     order: number;
     nrRequired: number;
@@ -213,7 +188,6 @@ export interface BreathingForm {
     folegoCost?: string;
     description: string;
 }
-
 export interface BreathingStyle {
     id: string;
     slug: string;
@@ -224,7 +198,6 @@ export interface BreathingStyle {
     forms: BreathingForm[];
     awaitingFullPack?: boolean;
 }
-
 export interface WeaponPropertyRule {
     id: string;
     name: string;
@@ -232,7 +205,6 @@ export interface WeaponPropertyRule {
     summary: string;
     mechanics: string[];
 }
-
 export interface NichirinColorRule {
     id: string;
     slug: string;
@@ -241,7 +213,6 @@ export interface NichirinColorRule {
     swatchHex: string;
     note: string;
 }
-
 export interface WeaponExample {
     id: string;
     name: string;
@@ -249,7 +220,6 @@ export interface WeaponExample {
     note: string;
     awaitingFullPack?: boolean;
 }
-
 export interface WeaponsAndGearData {
     proficiencyRule: {
         title: string;
@@ -260,14 +230,12 @@ export interface WeaponsAndGearData {
     nichirinColors: NichirinColorRule[];
     basicArsenal: WeaponExample[];
 }
-
 export interface RankTier {
     level: number;
     foundryLevelKey: string;
     rankName: string;
     milestone?: string;
 }
-
 export interface MasteryAbilityEntry {
     level: number;
     name: string;
@@ -276,7 +244,6 @@ export interface MasteryAbilityEntry {
     limit?: string;
     description: string;
 }
-
 export interface MasteryExtensionTier {
     levelsLabel: string;
     minLevel: number;
@@ -286,20 +253,17 @@ export interface MasteryExtensionTier {
     inEvaluation: boolean;
     abilities?: MasteryAbilityEntry[];
 }
-
 export interface NrUnlockEntry {
     nr: number;
     primaryLevel: number;
     secondaryLevel: number;
 }
-
 export interface CivilSportModule {
     id: string;
     name: string;
     context: string;
     summary: string;
 }
-
 export interface ProgressionAndCivilData {
     noXpRule: {
         title: string;
@@ -316,9 +280,7 @@ export interface ProgressionAndCivilData {
     nrProgression: NrUnlockEntry[];
     civilSports: CivilSportModule[];
 }
-
 export type AttributesMap = Record<AttributeKey, number>;
-
 export interface CharacterSheet {
     id: string;
     name: string;
@@ -337,7 +299,6 @@ export interface CharacterSheet {
     notes: string;
     updatedAt: string;
 }
-
 export interface DerivedCharacterStats {
     maxPdv: number;
     maxPdr: number;
@@ -350,7 +311,6 @@ export interface DerivedCharacterStats {
     hitAttributeLabel: string;
     hitAttributeValue: number;
 }
-
 export interface UnlockedModuleContent {
     summary: string;
     sections: Array<{
@@ -359,7 +319,6 @@ export interface UnlockedModuleContent {
         bullets?: string[];
     }>;
 }
-
 export interface ContentPackV1 {
     schema: 'content-pack.v1';
     packName: string;
@@ -373,14 +332,12 @@ export interface ContentPackV1 {
     basicArsenal?: WeaponExample[];
     unlockedModuleContent?: Partial<Record<ModuleId, UnlockedModuleContent>>;
 }
-
 export interface SobOEclipseActorV1 {
     schema: 'sob-o-eclipse-actor.v1';
     exportedAt: string;
     character: CharacterSheet;
     derived: DerivedCharacterStats;
 }
-
 export interface FoundryCsbProps {
     nvl_pj: string;
     atr_vit_valor_config: number;
@@ -396,7 +353,6 @@ export interface FoundryCsbProps {
     metal_escolhido: string;
     acerto_label: 'acerto_label_for' | 'acerto_label_dex';
 }
-
 export interface FoundryCsbActor {
     name: string;
     type: 'character';

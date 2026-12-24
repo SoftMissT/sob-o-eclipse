@@ -18,10 +18,7 @@ function usePreloadAdjacent(urls: ReadonlyArray<string | undefined>, currentInde
     useEffect(() => {
         if (typeof Image === 'undefined' || urls.length === 0) return;
         const n = urls.length;
-        const targets = [
-            urls[(currentIndex + 1) % n],
-            urls[(currentIndex - 1 + n) % n],
-        ];
+        const targets = [urls[(currentIndex + 1) % n], urls[(currentIndex - 1 + n) % n]];
         for (const url of targets) {
             if (!url) continue;
             const img = new Image();
@@ -69,9 +66,7 @@ export function EntityShowcasePage({
     );
 
     usePreloadAdjacent(
-        kind === 'classes'
-            ? classes.map((c) => c.bannerImage)
-            : origins.map((o) => o.bannerImage),
+        kind === 'classes' ? classes.map((c) => c.bannerImage) : origins.map((o) => o.bannerImage),
         kind === 'classes' ? classIndex : originIndex
     );
 
