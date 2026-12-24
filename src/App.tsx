@@ -39,6 +39,7 @@ import { SiteHeader } from './components/site/SiteHeader';
 import { SistemaSection } from './components/site/SistemaSection';
 import { GM_RELEASE_CONFIG } from './config/gmReleaseConfig';
 import { MESA_SESSIONS } from './data/mesa';
+import { useDiscordAuth } from './hooks/useDiscordAuth';
 import type { ContentPackV1, ModuleId } from './types/system';
 import {
     applyGmPreviewOverrides,
@@ -90,6 +91,13 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [discordNoticeOpen, setDiscordNoticeOpen] = useState(false);
     const [fichasMode, setFichasMode] = useState<FichasMode>('arquivo');
+    const {
+        profile: authProfile,
+        authError,
+        isSupabaseConfigured,
+        loginWithDiscord,
+        logout,
+    } = useDiscordAuth();
     const searchButtonRef = useRef<HTMLButtonElement>(null);
     const searchReturnFocus = useRef<HTMLElement | null>(null);
     const searchNavigated = useRef(false);
@@ -314,6 +322,7 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                 return (
                     <FichasView
                         initialMode={fichasMode}
+                        authProfile={authProfile}
                         onConnectDiscord={() => setDiscordNoticeOpen(true)}
                     />
                 );
@@ -399,7 +408,11 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                 >
                     <div className="flex items-center justify-between gap-2">
                         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8EA1E1]">
-                            Discord OAuth · Onda 2
+                            {authProfile
+                                ? authProfile.role === 'gm'
+                                    ? 'Sessão Ativa · GM Master'
+                                    : 'Sessão Ativa · Jogador'
+                                : 'Login com Discord'}
                         </p>
                         <button
                             type="button"
@@ -409,21 +422,92 @@ export default function App({ initialHash }: { initialHash?: string } = {}) {
                             Fechar
                         </button>
                     </div>
-                    <p className="text-xs text-[#D6D2C9] leading-relaxed">
-                        O login via Discord conectará sua conta ao Supabase (RLS) para liberar suas
-                        fichas atribuídas pelo Mestre, diário privado e dados 3D salvos.
-                    </p>
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setDiscordNoticeOpen(false);
-                            setFichasMode('minhas-fichas');
-                            navigate('#/fichas');
-                        }}
-                        className="w-full py-2 px-3 rounded-xs bg-[#5865F2] hover:bg-[#4752C4] font-mono text-[11px] font-bold uppercase tracking-wider text-[#ECEAE4] transition-colors"
-                    >
-                        Abrir Minhas Fichas (Prévia)
-                    </button>
+                    {authProfile ? (
+                        <div className="space-y-2.5">
+                            <div className="flex items-center gap-2.5 p-2.5 rounded-xs border border-[#1E2434] bg-chapter-black">
+                                {authProfile.avatar_url && (
+                                    <img
+                                        src={authProfile.avatar_url}
+                                        alt={authProfile.display_name}
+                                        className="w-9 h-9 rounded-full border border-[#5865F2]/60 shrink-0"
+                                    />
+                                )}
+                                <div className="min-w-0">
+                                    <p className="text-xs font-semibold text-[#ECEAE4] truncate">
+                                        {authProfile.display_name}
+                                    </p>
+                                    <p className="font-mono text-[10px] text-[#C69C4D] tracking-wider">
+                                        {authProfile.account_code}
+                                    </p>
+                                </div>
+                            </div>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setDiscordNoticeOpen(false);
+                                    setFichasMode('minhas-fichas');
+                                    navigate('#/fichas');
+                                }}
+                                className="w-full py-2 px-3 rounded-xs bg-[#5865F2] hover:bg-[#4752C4] font-mono text-[11px] font-bold uppercase tracking-wider text-[#ECEAE4] transition-colors"
+                            >
+                                Abrir Minhas Fichas
+                            </button>
+                            {authProfile.role === 'gm' && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setDiscordNoticeOpen(false);
+                                        setFichasMode('config-gm');
+                                        navigate('#/fichas');
+                                    }}
+                                    className="w-full py-2 px-3 rounded-xs border border-[#C69C4D]/60 bg-[#C69C4D]/12 hover:bg-[#C69C4D]/22 font-mono text-[11px] font-bold uppercase tracking-wider text-[#C69C4D] transition-colors"
+                                >
+                                    Configurações do Mestre
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    void logout();
+                                    setDiscordNoticeOpen(false);
+                                }}
+                                className="w-full py-1.5 px-3 rounded-xs border border-[#263046] hover:border-[#DC2626] font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4] hover:text-[#ECEAE4] transition-colors"
+                            >
+                                Sair da Conta
+                            </button>
+                        </div>
+                    ) : (
+                        <>
+                            <p className="text-xs text-[#D6D2C9] leading-relaxed">
+                                Entre com o Discord para acessar suas fichas atribuídas pelo Mestre,
+                                seu código único da conta e seu diário privado sincronizado no
+                                Supabase.
+                            </p>
+                            {authError && (
+                                <p className="text-[11px] text-[#FCA5A5] font-mono">{authError}</p>
+                            )}
+                            {isSupabaseConfigured && (
+                                <button
+                                    type="button"
+                                    onClick={() => void loginWithDiscord()}
+                                    className="w-full py-2 px-3 rounded-xs bg-[#5865F2] hover:bg-[#4752C4] font-mono text-[11px] font-bold uppercase tracking-wider text-[#ECEAE4] transition-colors"
+                                >
+                                    Entrar com Discord
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setDiscordNoticeOpen(false);
+                                    setFichasMode('minhas-fichas');
+                                    navigate('#/fichas');
+                                }}
+                                className="w-full py-2 px-3 rounded-xs border border-[#263046] hover:border-[#C69C4D] font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4] transition-colors"
+                            >
+                                Abrir Minhas Fichas (Prévia)
+                            </button>
+                        </>
+                    )}
                 </div>
             )}
 

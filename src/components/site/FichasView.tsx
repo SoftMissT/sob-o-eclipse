@@ -7,6 +7,12 @@ import {
     type CharacterStatus,
     type FactionId,
 } from '../../data/characters';
+import type { AuthProfile } from '../../lib/supabaseClient';
+import {
+    deleteRemoteSheet,
+    fetchRemoteSheets,
+    upsertRemoteSheet,
+} from '../../lib/supabaseSheets';
 import {
     loadPlayerSheets,
     savePlayerSheets,
@@ -19,6 +25,7 @@ export type FichasMode = 'arquivo' | 'minhas-fichas' | 'config-gm';
 
 interface FichasViewProps {
     initialMode?: FichasMode;
+    authProfile?: AuthProfile | null;
     onConnectDiscord?: () => void;
 }
 
@@ -34,16 +41,92 @@ function prefersReducedMotion(): boolean {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export function FichasView({ initialMode = 'arquivo', onConnectDiscord }: FichasViewProps = {}) {
+export function FichasView({
+    initialMode = 'arquivo',
+    authProfile = null,
+    onConnectDiscord,
+}: FichasViewProps = {}) {
     const [mode, setMode] = useState<FichasMode>(initialMode);
     const [selectedFaction, setSelectedFaction] = useState<FactionId>('todas');
     const [activeCard, setActiveCard] = useState<CharacterCard | null>(null);
     const [playerSheets, setPlayerSheets] = useState<PlayerSheetRecord[]>(() => loadPlayerSheets());
     const [previewSheetId, setPreviewSheetId] = useState<string | null>(null);
+    const [syncError, setSyncError] = useState<string | null>(null);
 
+    const isRemoteAuth = Boolean(authProfile);
+    const canShowGmSettings = !authProfile || authProfile.role === 'gm';
+
+    // Quando autenticado via Discord/Supabase, carrega fichas direto do Postgres (respeitando RLS).
     useEffect(() => {
-        savePlayerSheets(playerSheets);
-    }, [playerSheets]);
+        if (!authProfile) return;
+        let active = true;
+        void fetchRemoteSheets().then(({ sheets, error }) => {
+            if (!active) return;
+            if (error) {
+                setSyncError(error);
+                return;
+            }
+            setSyncError(null);
+            setPlayerSheets(sheets);
+        });
+        return () => {
+            active = false;
+        };
+    }, [authProfile]);
+
+    // Em modo prévia local (sem login), persiste em localStorage.
+    useEffect(() => {
+        if (!isRemoteAuth) {
+            savePlayerSheets(playerSheets);
+        }
+    }, [playerSheets, isRemoteAuth]);
+
+    // Handler unificado que aplica atualização otimista e sincroniza com Supabase quando logado.
+    const handleChangePlayerSheets = (
+        updater: (prev: PlayerSheetRecord[]) => PlayerSheetRecord[]
+    ) => {
+        setPlayerSheets((prev) => {
+            const next = updater(prev);
+            if (!isRemoteAuth) return next;
+
+            const prevById = new Map(prev.map((s) => [s.id, s]));
+            const nextById = new Map(next.map((s) => [s.id, s]));
+
+            // Removidas
+            for (const oldSheet of prev) {
+                if (!nextById.has(oldSheet.id)) {
+                    void deleteRemoteSheet(oldSheet.id).then(({ error }) => {
+                        if (error) setSyncError(error);
+                    });
+                }
+            }
+
+            // Criadas ou atualizadas
+            for (const item of next) {
+                const before = prevById.get(item.id);
+                if (!before) {
+                    const tempId = item.id;
+                    void upsertRemoteSheet(item, true).then(({ sheet, error }) => {
+                        if (error) {
+                            setSyncError(error);
+                            return;
+                        }
+                        if (sheet) {
+                            setPlayerSheets((curr) =>
+                                curr.map((s) => (s.id === tempId ? sheet : s))
+                            );
+                        }
+                    });
+                } else if (before !== item) {
+                    void upsertRemoteSheet(item, false).then(({ error }) => {
+                        if (error) setSyncError(error);
+                    });
+                }
+            }
+
+            return next;
+        });
+    };
 
     useEffect(() => {
         setMode(initialMode);
@@ -217,32 +300,51 @@ export function FichasView({ initialMode = 'arquivo', onConnectDiscord }: Fichas
                     >
                         Minhas Fichas (Jogador)
                     </button>
-                    <button
-                        type="button"
-                        role="tab"
-                        aria-selected={mode === 'config-gm'}
-                        onClick={() => setMode('config-gm')}
-                        className={`shrink-0 min-h-11 inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 rounded-t-sm transition-colors ${
-                            mode === 'config-gm'
-                                ? 'border-[#C69C4D] text-[#ECEAE4] bg-[#141A26]/85'
-                                : 'border-transparent text-[#C69C4D]/80 hover:text-[#ECEAE4] hover:bg-[#0E121C]'
-                        }`}
-                    >
-                        Configurações do Mestre
-                    </button>
+                    {canShowGmSettings && (
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={mode === 'config-gm'}
+                            onClick={() => setMode('config-gm')}
+                            className={`shrink-0 min-h-11 inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 rounded-t-sm transition-colors ${
+                                mode === 'config-gm'
+                                    ? 'border-[#C69C4D] text-[#ECEAE4] bg-[#141A26]/85'
+                                    : 'border-transparent text-[#C69C4D]/80 hover:text-[#ECEAE4] hover:bg-[#0E121C]'
+                            }`}
+                        >
+                            Configurações do Mestre
+                        </button>
+                    )}
                 </div>
+
+                {syncError && (
+                    <div
+                        role="alert"
+                        className="mb-4 editorial-frame px-4 py-2.5 border-[#DC2626]/60 text-xs text-[#FCA5A5] flex items-center justify-between gap-3"
+                    >
+                        <span>Sincronização Supabase: {syncError}</span>
+                        <button
+                            type="button"
+                            onClick={() => setSyncError(null)}
+                            className="font-mono text-[10px] uppercase tracking-wider text-[#ECEAE4]"
+                        >
+                            Fechar
+                        </button>
+                    </div>
+                )}
 
                 {mode === 'minhas-fichas' ? (
                     <PlayerSheetView
                         sheets={playerSheets}
-                        onChangeSheets={setPlayerSheets}
+                        onChangeSheets={handleChangePlayerSheets}
                         initialSheetId={previewSheetId}
+                        discordUserLabel={authProfile?.display_name ?? null}
                         onConnectDiscord={onConnectDiscord}
                     />
-                ) : mode === 'config-gm' ? (
+                ) : mode === 'config-gm' && canShowGmSettings ? (
                     <GmSettingsView
                         sheets={playerSheets}
-                        onChangeSheets={setPlayerSheets}
+                        onChangeSheets={handleChangePlayerSheets}
                         onOpenSheetPreview={(sheetId) => {
                             setPreviewSheetId(sheetId);
                             setMode('minhas-fichas');
