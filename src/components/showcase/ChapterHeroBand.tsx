@@ -59,7 +59,7 @@ export function ChapterHeroBand({
             <div className="sis-chapter-hero-inner">
                 <div className="sis-chapter-hero-copy">
                     <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                        <EclipseMark className="w-4 h-4 text-[#f1e8dd]/80 shrink-0" />
+                        <EclipseMark className="w-4 h-4 text-chapter-bone/80 shrink-0" />
                         <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C69C4D]">
                             Sistema · Sob o Eclipse
                         </span>

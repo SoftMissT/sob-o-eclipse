@@ -3,12 +3,7 @@ import type { ModuleId, ModuleReleaseConfig } from '../../types/system';
 import type { MergedSystemCatalog } from '../../utils/contentStore';
 import { RulesSectionView } from '../RulesSectionView';
 import { SealedModuleView, SealedVaultView } from '../SealedModuleView';
-import {
-    ChapterTabStrip,
-    isListedModule,
-    SEALED_VAULT_ID,
-    type SystemTargetId,
-} from '../Sidebar';
+import { ChapterTabStrip, isListedModule, SEALED_VAULT_ID, type SystemTargetId } from '../Sidebar';
 import { ChapterFrame } from './ChapterFrame';
 
 interface SistemaSectionProps {
@@ -53,10 +48,10 @@ export function SistemaSection({
 
         const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
         if (motion.matches) return;
-        const entrance = contentRef.current?.animate?.(
-            [{ opacity: 0.72 }, { opacity: 1 }],
-            { duration: 140, easing: 'ease-out' }
-        );
+        const entrance = contentRef.current?.animate?.([{ opacity: 0.72 }, { opacity: 1 }], {
+            duration: 140,
+            easing: 'ease-out',
+        });
         if (!entrance) return;
 
         const respectReducedMotion = () => {
@@ -106,7 +101,7 @@ export function SistemaSection({
             id="sistema"
             lede="Regras de referência da campanha, capítulo a capítulo. Navegação unificada em tela cheia."
         >
-            <div className="sticky top-(--site-header-h) z-20 mt-4 bg-[#07080C]/92 border-y border-[#1E2434]/80">
+            <div className="sticky top-(--site-header-h) z-20 mt-4 bg-chapter-black/92 border-y border-[#1E2434]/80">
                 <div className="max-w-384 mx-auto px-4 sm:px-8 lg:px-12">
                     <ChapterTabStrip
                         modules={modules}

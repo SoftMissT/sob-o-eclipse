@@ -256,9 +256,9 @@ export function RulesSectionView({
     );
 
     // Oni Dossier sub-tab
-    const [oniTab, setOniTab] = useState<
-        'overview' | 'metamorfose' | 'progression' | 'kekkijutsu'
-    >('overview');
+    const [oniTab, setOniTab] = useState<'overview' | 'metamorfose' | 'progression' | 'kekkijutsu'>(
+        'overview'
+    );
 
     const deferredManeuverSearch = useDeferredValue(maneuverSearch);
     const deferredStatusSearch = useDeferredValue(statusSearch);
@@ -1058,7 +1058,10 @@ export function RulesSectionView({
                     hanja={moduleConfig.hanja}
                     stats={[
                         { label: 'Manobras', value: String(catalog.maneuvers.length) },
-                        { label: 'Tipos de Dano', value: String(DAMAGE_AND_STATUS_DATA.damageTypes.length) },
+                        {
+                            label: 'Tipos de Dano',
+                            value: String(DAMAGE_AND_STATUS_DATA.damageTypes.length),
+                        },
                         { label: 'Status', value: String(DAMAGE_AND_STATUS_DATA.statuses.length) },
                     ]}
                 />
@@ -2288,10 +2291,15 @@ export function RulesSectionView({
                                     Origens de Oni
                                 </h2>
                                 <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
-                                    20 linhagens de nascimento Oni com banners, PDV/PDK base e traços próprios.
+                                    20 linhagens de nascimento Oni com banners, PDV/PDK base e
+                                    traços próprios.
                                 </p>
                                 <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
-                                    Abrir Origens <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    Abrir Origens{' '}
+                                    <ArrowRight
+                                        className="w-3.5 h-3.5"
+                                        aria-hidden="true"
+                                    />
                                 </span>
                             </button>
 
@@ -2314,10 +2322,15 @@ export function RulesSectionView({
                                     Classes de Oni
                                 </h2>
                                 <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
-                                    10 especializações evolutivas de combate Oni com progressão completa de Ranks.
+                                    10 especializações evolutivas de combate Oni com progressão
+                                    completa de Ranks.
                                 </p>
                                 <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
-                                    Abrir Classes <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    Abrir Classes{' '}
+                                    <ArrowRight
+                                        className="w-3.5 h-3.5"
+                                        aria-hidden="true"
+                                    />
                                 </span>
                             </button>
 
@@ -2336,17 +2349,25 @@ export function RulesSectionView({
                                     Lab de Builds &amp; Dados
                                 </h2>
                                 <p className="mt-1.5 text-xs text-[#9CA3B4] leading-relaxed">
-                                    Monte fichas com opções Oni desbloqueadas e teste rolagens na bandeja 3D.
+                                    Monte fichas com opções Oni desbloqueadas e teste rolagens na
+                                    bandeja 3D.
                                 </p>
                                 <span className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-[#ECEAE4]">
-                                    Abrir Laboratório <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    Abrir Laboratório{' '}
+                                    <ArrowRight
+                                        className="w-3.5 h-3.5"
+                                        aria-hidden="true"
+                                    />
                                 </span>
                             </button>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {ONI_PILLARS.map((pillar) => (
-                                <div key={pillar.label} className="editorial-frame p-4">
+                                <div
+                                    key={pillar.label}
+                                    className="editorial-frame p-4"
+                                >
                                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C69C4D] mb-1">
                                         Pilar do Sistema Oni
                                     </p>
@@ -2389,10 +2410,14 @@ export function RulesSectionView({
                                 Recuperação de PDK após a Queda
                             </h3>
                             <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                                Onis não recuperam energia como Caçadores. PDK retorna via descanso em
-                                escuridão segura, alimentação, habilidade de origem, Kekkijutsu ou
-                                sangue de Oni superior. Em combate, ao acertar uma mordida e causar
-                                dano, recupera <strong className="text-[#ECEAE4]">PDK igual a 1/4 do dano causado</strong> (arredondado para cima).
+                                Onis não recuperam energia como Caçadores. PDK retorna via descanso
+                                em escuridão segura, alimentação, habilidade de origem, Kekkijutsu
+                                ou sangue de Oni superior. Em combate, ao acertar uma mordida e
+                                causar dano, recupera{' '}
+                                <strong className="text-[#ECEAE4]">
+                                    PDK igual a 1/4 do dano causado
+                                </strong>{' '}
+                                (arredondado para cima).
                             </p>
                         </div>
 
@@ -2403,7 +2428,10 @@ export function RulesSectionView({
                                 </p>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {unlockedData.sections.map((sec) => (
-                                        <div key={sec.title} className="editorial-frame p-5">
+                                        <div
+                                            key={sec.title}
+                                            className="editorial-frame p-5"
+                                        >
                                             <h3 className="font-display text-base font-bold text-[#ECEAE4] mb-1.5">
                                                 {sec.title}
                                             </h3>
@@ -2437,8 +2465,11 @@ export function RulesSectionView({
                             <p className="mt-2 text-xs text-[#9CA3B4] leading-relaxed">
                                 A metamorfose nunca é automática. O personagem realiza{' '}
                                 <strong className="text-[#ECEAE4]">3 Testes de Resistência</strong>{' '}
-                                consecutivos (<code className="font-mono text-[#C69C4D]">1d20 + Atributo do Caminho</code>).
-                                Força e Destreza não são válidas.
+                                consecutivos (
+                                <code className="font-mono text-[#C69C4D]">
+                                    1d20 + Atributo do Caminho
+                                </code>
+                                ). Força e Destreza não são válidas.
                             </p>
                         </blockquote>
 
@@ -2447,7 +2478,7 @@ export function RulesSectionView({
                                 <h3 className="font-display text-base font-bold text-[#ECEAE4]">
                                     CD da Metamorfose
                                 </h3>
-                                <p className="font-mono text-xs text-[#C69C4D] bg-[#07080C] border border-[#1E2434] px-3 py-2">
+                                <p className="font-mono text-xs text-[#C69C4D] bg-chapter-black border border-[#1E2434] px-3 py-2">
                                     CD = 12 + ⌈Nível / 2⌉ + Modificador do Sangue
                                 </p>
                                 <div className="overflow-x-auto">
@@ -2484,8 +2515,8 @@ export function RulesSectionView({
                                         juramento).
                                     </p>
                                     <p>
-                                        <strong className="text-[#FCA5A5]">1 Natural:</strong>{' '}
-                                        conta como <strong>2 falhas</strong> e impõe uma{' '}
+                                        <strong className="text-[#FCA5A5]">1 Natural:</strong> conta
+                                        como <strong>2 falhas</strong> e impõe uma{' '}
                                         <strong>Marca Grotesca Permanente</strong>.
                                     </p>
                                 </div>
@@ -2495,8 +2526,8 @@ export function RulesSectionView({
                                         (VIT × 2) + Nível
                                     </p>
                                     <p>
-                                        <span className="text-[#C69C4D]">PDV Exterminador:</span>{' '}
-                                        30 + (VIT × 3) + (10 × Nível na Queda)
+                                        <span className="text-[#C69C4D]">PDV Exterminador:</span> 30
+                                        + (VIT × 3) + (10 × Nível na Queda)
                                     </p>
                                     <p>
                                         <span className="text-[#C69C4D]">PDK Inicial:</span> PDR
@@ -2507,7 +2538,9 @@ export function RulesSectionView({
                                         +1 FDV + bônus da Origem Oni
                                     </p>
                                     <p>
-                                        <span className="text-[#C69C4D]">Respiração Corrompida:</span>{' '}
+                                        <span className="text-[#C69C4D]">
+                                            Respiração Corrompida:
+                                        </span>{' '}
                                         dano elemental vira 50% Elemental / 50% Necrótico (ignora RD
                                         física e cura comum) e custa PDK.
                                     </p>
@@ -2521,7 +2554,10 @@ export function RulesSectionView({
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                 {METAMORFOSE_PATHS.map((path) => (
-                                    <div key={path.id} className="editorial-frame p-4 space-y-2">
+                                    <div
+                                        key={path.id}
+                                        className="editorial-frame p-4 space-y-2"
+                                    >
                                         <div className="flex items-center justify-between gap-2">
                                             <h4 className="font-display text-sm font-bold text-[#ECEAE4]">
                                                 {path.name}
@@ -2559,7 +2595,10 @@ export function RulesSectionView({
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {METAMORFOSE_OUTCOMES.map((out) => (
-                                    <div key={out.id} className="editorial-frame p-4 space-y-2">
+                                    <div
+                                        key={out.id}
+                                        className="editorial-frame p-4 space-y-2"
+                                    >
                                         <div className="flex items-center justify-between gap-2">
                                             <h4 className="font-display text-sm font-bold text-[#ECEAE4]">
                                                 {out.title}
@@ -2590,7 +2629,7 @@ export function RulesSectionView({
                                 {METAMORFOSE_COMPULSIONS.map((comp) => (
                                     <div
                                         key={comp.name}
-                                        className="border border-[#1E2434] bg-[#07080C]/70 p-3"
+                                        className="border border-[#1E2434] bg-chapter-black/70 p-3"
                                     >
                                         <p className="font-display text-xs font-bold text-[#ECEAE4]">
                                             {comp.name}
@@ -2616,14 +2655,17 @@ export function RulesSectionView({
                                 fórmula da <strong className="text-[#ECEAE4]">Origem Oni</strong>,
                                 depois some o ganho acumulado da tabela abaixo.
                             </p>
-                            <p className="font-mono text-xs text-[#ECEAE4] bg-[#07080C] border border-[#1E2434] px-3 py-2">
+                            <p className="font-mono text-xs text-[#ECEAE4] bg-chapter-black border border-[#1E2434] px-3 py-2">
                                 PDV/PDK Máximo = Fórmula da Origem Oni + Ganhos Acumulados do Nível
                             </p>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
                             {ONI_PROGRESSION_TIERS.map((t) => (
-                                <div key={t.range} className="editorial-frame p-3.5">
+                                <div
+                                    key={t.range}
+                                    className="editorial-frame p-3.5"
+                                >
                                     <span className="font-mono text-[10px] uppercase tracking-wider text-[#DC2626]">
                                         {t.range}
                                     </span>
@@ -2682,7 +2724,7 @@ export function RulesSectionView({
                                 {ONI_SPEC_RANK_TIERS.map((tier) => (
                                     <div
                                         key={tier.rank}
-                                        className="border border-[#1E2434] bg-[#07080C] p-3"
+                                        className="border border-[#1E2434] bg-chapter-black p-3"
                                     >
                                         <p className="font-mono text-[10px] text-[#C69C4D]">
                                             Nv. {tier.levels}
@@ -2704,8 +2746,8 @@ export function RulesSectionView({
                     <div className="space-y-4">
                         <p className="text-xs text-[#9CA3B4] max-w-[75ch] leading-relaxed">
                             Artes Demoníacas de Sangue manifestam a natureza única do Oni,
-                            alimentadas por <strong className="text-[#ECEAE4]">PDK</strong>.
-                            Abaixo estão registros canônicos de referência do sistema.
+                            alimentadas por <strong className="text-[#ECEAE4]">PDK</strong>. Abaixo
+                            estão registros canônicos de referência do sistema.
                         </p>
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                             {ONI_KEKKIJUTSU_EXAMPLES.map((kk) => (
@@ -2744,7 +2786,7 @@ export function RulesSectionView({
                                             {kk.realms.map((realm) => (
                                                 <div
                                                     key={realm.name}
-                                                    className="bg-[#07080C] border border-[#1E2434] p-2.5"
+                                                    className="bg-chapter-black border border-[#1E2434] p-2.5"
                                                 >
                                                     <p className="font-display text-[11px] font-bold text-[#ECEAE4]">
                                                         {realm.name}
