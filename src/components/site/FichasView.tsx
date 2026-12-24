@@ -7,9 +7,15 @@ import {
     type CharacterStatus,
     type FactionId,
 } from '../../data/characters';
+import {
+    loadPlayerSheets,
+    savePlayerSheets,
+    type PlayerSheetRecord,
+} from '../../utils/playerSheetsStore';
+import { GmSettingsView } from './GmSettingsView';
 import { PlayerSheetView } from './PlayerSheetView';
 
-export type FichasMode = 'arquivo' | 'minhas-fichas';
+export type FichasMode = 'arquivo' | 'minhas-fichas' | 'config-gm';
 
 interface FichasViewProps {
     initialMode?: FichasMode;
@@ -32,6 +38,12 @@ export function FichasView({ initialMode = 'arquivo', onConnectDiscord }: Fichas
     const [mode, setMode] = useState<FichasMode>(initialMode);
     const [selectedFaction, setSelectedFaction] = useState<FactionId>('todas');
     const [activeCard, setActiveCard] = useState<CharacterCard | null>(null);
+    const [playerSheets, setPlayerSheets] = useState<PlayerSheetRecord[]>(() => loadPlayerSheets());
+    const [previewSheetId, setPreviewSheetId] = useState<string | null>(null);
+
+    useEffect(() => {
+        savePlayerSheets(playerSheets);
+    }, [playerSheets]);
 
     useEffect(() => {
         setMode(initialMode);
@@ -205,246 +217,285 @@ export function FichasView({ initialMode = 'arquivo', onConnectDiscord }: Fichas
                     >
                         Minhas Fichas (Jogador)
                     </button>
+                    <button
+                        type="button"
+                        role="tab"
+                        aria-selected={mode === 'config-gm'}
+                        onClick={() => setMode('config-gm')}
+                        className={`shrink-0 min-h-11 inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold whitespace-nowrap border-b-2 rounded-t-sm transition-colors ${
+                            mode === 'config-gm'
+                                ? 'border-[#C69C4D] text-[#ECEAE4] bg-[#141A26]/85'
+                                : 'border-transparent text-[#C69C4D]/80 hover:text-[#ECEAE4] hover:bg-[#0E121C]'
+                        }`}
+                    >
+                        Configurações do Mestre
+                    </button>
                 </div>
 
                 {mode === 'minhas-fichas' ? (
-                    <PlayerSheetView onConnectDiscord={onConnectDiscord} />
+                    <PlayerSheetView
+                        sheets={playerSheets}
+                        onChangeSheets={setPlayerSheets}
+                        initialSheetId={previewSheetId}
+                        onConnectDiscord={onConnectDiscord}
+                    />
+                ) : mode === 'config-gm' ? (
+                    <GmSettingsView
+                        sheets={playerSheets}
+                        onChangeSheets={setPlayerSheets}
+                        onOpenSheetPreview={(sheetId) => {
+                            setPreviewSheetId(sheetId);
+                            setMode('minhas-fichas');
+                        }}
+                    />
                 ) : (
                     <>
-                {/* Filtros de facção */}
-                <div className="fichas-toolbar">
-                    <div
-                        className="fichas-filters"
-                        role="tablist"
-                        aria-label="Filtrar por facção"
-                    >
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected={selectedFaction === 'todas'}
-                            className="fichas-filter-pill"
-                            onClick={() => setSelectedFaction('todas')}
-                        >
-                            <span>Todas</span>
-                            <span className="fichas-filter-count">{countsByFaction.todas}</span>
-                        </button>
-                        {FACTIONS.map((faction) => (
-                            <button
-                                key={faction.id}
-                                type="button"
-                                role="tab"
-                                aria-selected={selectedFaction === faction.id}
-                                className="fichas-filter-pill"
-                                onClick={() => setSelectedFaction(faction.id)}
-                            >
-                                <ruby
-                                    className="fichas-filter-hanja"
-                                    lang="ko"
-                                    aria-hidden="true"
-                                >
-                                    {faction.hanja}
-                                    <rt>{faction.hangul}</rt>
-                                </ruby>
-                                <span>{faction.label}</span>
-                                <span className="fichas-filter-count">
-                                    {countsByFaction[faction.id]}
-                                </span>
-                            </button>
-                        ))}
-                    </div>
-
-                    <div
-                        className="fichas-carousel-nav"
-                        aria-label="Controles do carrossel"
-                    >
-                        <button
-                            type="button"
-                            className="fichas-nav-btn"
-                            aria-label="Card anterior"
-                            onClick={() => scrollByCard(-1)}
-                        >
-                            <ChevronLeft
-                                className="size-5"
-                                aria-hidden="true"
-                            />
-                        </button>
-                        <button
-                            type="button"
-                            className="fichas-nav-btn"
-                            aria-label="Próximo card"
-                            onClick={() => scrollByCard(1)}
-                        >
-                            <ChevronRight
-                                className="size-5"
-                                aria-hidden="true"
-                            />
-                        </button>
-                    </div>
-                </div>
-
-                {activeFactionInfo && (
-                    <p className="fichas-faction-note">
-                        <Shield
-                            className="size-3.5 shrink-0 text-(--accent-gold)"
-                            aria-hidden="true"
-                        />
-                        <span>{activeFactionInfo.note}</span>
-                    </p>
-                )}
-
-                {/* Carrossel 9:16 */}
-                <div
-                    className="fichas-carousel-shell"
-                    role="region"
-                    aria-roledescription="carrossel"
-                    aria-label="Arquivo de personagens 9:16"
-                >
-                    <div
-                        key={selectedFaction}
-                        ref={trackRef}
-                        className="fichas-carousel-track fichas-carousel-track--swap"
-                        onPointerDown={onPointerDown}
-                        onPointerMove={onPointerMove}
-                        onPointerUp={onPointerUp}
-                        onPointerCancel={onPointerUp}
-                    >
-                        {filteredCards.map((card, index) => (
+                        {/* Filtros de facção */}
+                        <div className="fichas-toolbar">
                             <div
-                                key={card.id}
-                                className="fichas-card-slot"
-                                style={{ '--stagger-i': Math.min(index, 6) } as CSSProperties}
+                                className="fichas-filters"
+                                role="tablist"
+                                aria-label="Filtrar por facção"
                             >
-                                {card.discovered ? (
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={selectedFaction === 'todas'}
+                                    className="fichas-filter-pill"
+                                    onClick={() => setSelectedFaction('todas')}
+                                >
+                                    <span>Todas</span>
+                                    <span className="fichas-filter-count">
+                                        {countsByFaction.todas}
+                                    </span>
+                                </button>
+                                {FACTIONS.map((faction) => (
                                     <button
+                                        key={faction.id}
                                         type="button"
-                                        className="fichas-card fichas-card--discovered"
-                                        data-status={card.status}
-                                        onClick={(event) => {
-                                            if (dragState.current.moved) {
-                                                dragState.current.moved = false;
-                                                return;
-                                            }
-                                            openCard(card, event.currentTarget);
-                                        }}
-                                        aria-label={`Abrir dossiê de ${card.name} (${card.factionLabel})`}
+                                        role="tab"
+                                        aria-selected={selectedFaction === faction.id}
+                                        className="fichas-filter-pill"
+                                        onClick={() => setSelectedFaction(faction.id)}
                                     >
-                                        <span
-                                            className="fichas-card-media"
+                                        <ruby
+                                            className="fichas-filter-hanja"
+                                            lang="ko"
                                             aria-hidden="true"
                                         >
-                                            {card.portrait ? (
-                                                <img
-                                                    src={`${import.meta.env.BASE_URL}${card.portrait}`}
-                                                    alt=""
-                                                    loading="lazy"
-                                                    decoding="async"
-                                                    draggable={false}
-                                                />
-                                            ) : (
-                                                <span className="fichas-card-placeholder">
-                                                    <span className="fichas-card-eclipse" />
-                                                    <span className="fichas-card-ratio">9:16</span>
-                                                </span>
-                                            )}
-                                        </span>
-
-                                        <span
-                                            className="fichas-card-scrim"
-                                            aria-hidden="true"
-                                        />
-
-                                        <span className="fichas-card-top">
-                                            <span className="fichas-card-code">{card.code}</span>
-                                            <span
-                                                className="fichas-card-status"
-                                                data-status={card.status}
-                                            >
-                                                {STATUS_LABELS[card.status]}
-                                            </span>
-                                        </span>
-
-                                        <span className="fichas-card-bottom">
-                                            <span className="fichas-card-faction">
-                                                {card.factionLabel}
-                                            </span>
-                                            <span className="fichas-card-name">{card.name}</span>
-                                            {card.style && (
-                                                <span className="fichas-card-style">
-                                                    {card.style}
-                                                </span>
-                                            )}
-                                            <span
-                                                className="fichas-card-cta"
-                                                aria-hidden="true"
-                                            >
-                                                <span>Abrir dossiê</span>
-                                                <ArrowRight className="size-3.5" />
-                                            </span>
+                                            {faction.hanja}
+                                            <rt>{faction.hangul}</rt>
+                                        </ruby>
+                                        <span>{faction.label}</span>
+                                        <span className="fichas-filter-count">
+                                            {countsByFaction[faction.id]}
                                         </span>
                                     </button>
-                                ) : (
-                                    <article
-                                        className="fichas-card fichas-card--sealed"
-                                        aria-label={`Registro classificado: ${card.factionLabel}`}
-                                    >
-                                        <span
-                                            className="fichas-sealed-grid"
-                                            aria-hidden="true"
-                                        />
-                                        <span className="fichas-card-top">
-                                            <span className="fichas-card-code">{card.code}</span>
-                                            <span
-                                                className="fichas-card-status"
-                                                data-status={card.status}
-                                            >
-                                                {STATUS_LABELS[card.status]}
-                                            </span>
-                                        </span>
+                                ))}
+                            </div>
 
-                                        <div className="fichas-sealed-center">
-                                            <ruby
-                                                className="fichas-sealed-seal dojang-seal"
-                                                lang="ko"
-                                                aria-hidden="true"
+                            <div
+                                className="fichas-carousel-nav"
+                                aria-label="Controles do carrossel"
+                            >
+                                <button
+                                    type="button"
+                                    className="fichas-nav-btn"
+                                    aria-label="Card anterior"
+                                    onClick={() => scrollByCard(-1)}
+                                >
+                                    <ChevronLeft
+                                        className="size-5"
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                                <button
+                                    type="button"
+                                    className="fichas-nav-btn"
+                                    aria-label="Próximo card"
+                                    onClick={() => scrollByCard(1)}
+                                >
+                                    <ChevronRight
+                                        className="size-5"
+                                        aria-hidden="true"
+                                    />
+                                </button>
+                            </div>
+                        </div>
+
+                        {activeFactionInfo && (
+                            <p className="fichas-faction-note">
+                                <Shield
+                                    className="size-3.5 shrink-0 text-(--accent-gold)"
+                                    aria-hidden="true"
+                                />
+                                <span>{activeFactionInfo.note}</span>
+                            </p>
+                        )}
+
+                        {/* Carrossel 9:16 */}
+                        <div
+                            className="fichas-carousel-shell"
+                            role="region"
+                            aria-roledescription="carrossel"
+                            aria-label="Arquivo de personagens 9:16"
+                        >
+                            <div
+                                key={selectedFaction}
+                                ref={trackRef}
+                                className="fichas-carousel-track fichas-carousel-track--swap"
+                                onPointerDown={onPointerDown}
+                                onPointerMove={onPointerMove}
+                                onPointerUp={onPointerUp}
+                                onPointerCancel={onPointerUp}
+                            >
+                                {filteredCards.map((card, index) => (
+                                    <div
+                                        key={card.id}
+                                        className="fichas-card-slot"
+                                        style={
+                                            { '--stagger-i': Math.min(index, 6) } as CSSProperties
+                                        }
+                                    >
+                                        {card.discovered ? (
+                                            <button
+                                                type="button"
+                                                className="fichas-card fichas-card--discovered"
+                                                data-status={card.status}
+                                                onClick={(event) => {
+                                                    if (dragState.current.moved) {
+                                                        dragState.current.moved = false;
+                                                        return;
+                                                    }
+                                                    openCard(card, event.currentTarget);
+                                                }}
+                                                aria-label={`Abrir dossiê de ${card.name} (${card.factionLabel})`}
                                             >
-                                                封印
-                                                <rt>봉인</rt>
-                                            </ruby>
-                                            <p className="fichas-sealed-question">???</p>
-                                            <p className="fichas-sealed-label">
-                                                <Lock
-                                                    className="size-3.5 shrink-0"
+                                                <span
+                                                    className="fichas-card-media"
+                                                    aria-hidden="true"
+                                                >
+                                                    {card.portrait ? (
+                                                        <img
+                                                            src={`${import.meta.env.BASE_URL}${card.portrait}`}
+                                                            alt=""
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                            draggable={false}
+                                                        />
+                                                    ) : (
+                                                        <span className="fichas-card-placeholder">
+                                                            <span className="fichas-card-eclipse" />
+                                                            <span className="fichas-card-ratio">
+                                                                9:16
+                                                            </span>
+                                                        </span>
+                                                    )}
+                                                </span>
+
+                                                <span
+                                                    className="fichas-card-scrim"
                                                     aria-hidden="true"
                                                 />
-                                                <span>Registro selado pelo Mestre</span>
-                                            </p>
-                                            <div
-                                                className="fichas-sealed-bars"
-                                                aria-hidden="true"
-                                            >
-                                                <span style={{ width: '78%' }} />
-                                                <span style={{ width: '54%' }} />
-                                                <span style={{ width: '66%' }} />
-                                            </div>
-                                        </div>
 
-                                        <div className="fichas-card-bottom">
-                                            <span className="fichas-card-faction">
-                                                {card.factionLabel}
-                                            </span>
-                                            <span
-                                                className="fichas-card-cta fichas-card-cta--sealed"
-                                                aria-hidden="true"
+                                                <span className="fichas-card-top">
+                                                    <span className="fichas-card-code">
+                                                        {card.code}
+                                                    </span>
+                                                    <span
+                                                        className="fichas-card-status"
+                                                        data-status={card.status}
+                                                    >
+                                                        {STATUS_LABELS[card.status]}
+                                                    </span>
+                                                </span>
+
+                                                <span className="fichas-card-bottom">
+                                                    <span className="fichas-card-faction">
+                                                        {card.factionLabel}
+                                                    </span>
+                                                    <span className="fichas-card-name">
+                                                        {card.name}
+                                                    </span>
+                                                    {card.style && (
+                                                        <span className="fichas-card-style">
+                                                            {card.style}
+                                                        </span>
+                                                    )}
+                                                    <span
+                                                        className="fichas-card-cta"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <span>Abrir dossiê</span>
+                                                        <ArrowRight className="size-3.5" />
+                                                    </span>
+                                                </span>
+                                            </button>
+                                        ) : (
+                                            <article
+                                                className="fichas-card fichas-card--sealed"
+                                                aria-label={`Registro classificado: ${card.factionLabel}`}
                                             >
-                                                Aguardando descoberta em mesa
-                                            </span>
-                                        </div>
-                                    </article>
-                                )}
+                                                <span
+                                                    className="fichas-sealed-grid"
+                                                    aria-hidden="true"
+                                                />
+                                                <span className="fichas-card-top">
+                                                    <span className="fichas-card-code">
+                                                        {card.code}
+                                                    </span>
+                                                    <span
+                                                        className="fichas-card-status"
+                                                        data-status={card.status}
+                                                    >
+                                                        {STATUS_LABELS[card.status]}
+                                                    </span>
+                                                </span>
+
+                                                <div className="fichas-sealed-center">
+                                                    <ruby
+                                                        className="fichas-sealed-seal dojang-seal"
+                                                        lang="ko"
+                                                        aria-hidden="true"
+                                                    >
+                                                        封印
+                                                        <rt>봉인</rt>
+                                                    </ruby>
+                                                    <p className="fichas-sealed-question">???</p>
+                                                    <p className="fichas-sealed-label">
+                                                        <Lock
+                                                            className="size-3.5 shrink-0"
+                                                            aria-hidden="true"
+                                                        />
+                                                        <span>Registro selado pelo Mestre</span>
+                                                    </p>
+                                                    <div
+                                                        className="fichas-sealed-bars"
+                                                        aria-hidden="true"
+                                                    >
+                                                        <span style={{ width: '78%' }} />
+                                                        <span style={{ width: '54%' }} />
+                                                        <span style={{ width: '66%' }} />
+                                                    </div>
+                                                </div>
+
+                                                <div className="fichas-card-bottom">
+                                                    <span className="fichas-card-faction">
+                                                        {card.factionLabel}
+                                                    </span>
+                                                    <span
+                                                        className="fichas-card-cta fichas-card-cta--sealed"
+                                                        aria-hidden="true"
+                                                    >
+                                                        Aguardando descoberta em mesa
+                                                    </span>
+                                                </div>
+                                            </article>
+                                        )}
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                </div>
+                        </div>
                     </>
                 )}
             </div>

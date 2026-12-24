@@ -1,301 +1,32 @@
-import { Plus } from 'lucide-react';
+import { KeyRound, Lock, Minus, Plus, Unlock } from 'lucide-react';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { loadFromStorage, saveToStorage } from '../../utils/contentStore';
-
-interface PlayerTechnique {
-    meta: string;
-    name: string;
-    description: string;
-}
-
-interface PlayerInventoryItem {
-    name: string;
-    category: 'Armas' | 'Equipamentos' | 'Consumíveis' | 'Materiais';
-    qty: number;
-    weight: string;
-    note: string;
-}
-
-interface PlayerDiaryEntry {
-    id: string;
-    date: string;
-    title: string;
-    body: string;
-}
-
-interface PlayerChecklistItem {
-    id: string;
-    text: string;
-    done: boolean;
-}
-
-export interface PlayerSheetRecord {
-    id: string;
-    track: 'hunter' | 'oni';
-    name: string;
-    level: number;
-    playerLevel: number;
-    badge: string;
-    kicker: string;
-    hanja: string;
-    quote: string;
-    portrait: string;
-    meta: ReadonlyArray<readonly [string, string]>;
-    vitals: {
-        pdv: readonly [number, number];
-        energy: readonly [number, number];
-        folego: readonly [number, number];
-    };
-    attributes: ReadonlyArray<readonly [string, number, string]>;
-    weapon: {
-        icon: string;
-        name: string;
-        description: string;
-    };
-    breathingIcon: string;
-    techHeading: string;
-    techniques: PlayerTechnique[];
-    inventoryMeta: string;
-    inventory: PlayerInventoryItem[];
-    checklist: PlayerChecklistItem[];
-    diary: PlayerDiaryEntry[];
-}
-
-const STORAGE_KEY = 'soe_player_sheets_v1';
-
-const INITIAL_SHEETS: PlayerSheetRecord[] = [
-    {
-        id: 'jong-un',
-        track: 'hunter',
-        name: 'Jong-Un',
-        level: 6,
-        playerLevel: 4,
-        badge: 'Caçador · Suchinoto',
-        kicker: 'Corporação de Exterminadores · Suchinoto',
-        hanja: '劍',
-        quote: '“A lâmina responde quando a mente se cala.”',
-        portrait: '/banners/origens/org-11.webp',
-        meta: [
-            ['Origem', 'Samurai (d12 #11)'],
-            ['Classe', 'Mestre de Batalha · Rank B'],
-            ['Dom 1d100', 'Visão Aguçada'],
-            ['Honra', '140 MH'],
-        ],
-        vitals: { pdv: [74, 88], energy: [26, 34], folego: [5, 6] },
-        attributes: [
-            ['VIT', 4, '#dc2626'],
-            ['FOR', 5, '#f59e0b'],
-            ['DEX', 5, '#3b82f6'],
-            ['INT', 3, '#eab308'],
-            ['SAB', 3, '#94a3b8'],
-            ['CAR', 2, '#a855f7'],
-            ['FDV', 4, '#14b8a6'],
-        ],
-        weapon: {
-            icon: '/icons/weapons/orochimaru-jakkojin.webp',
-            name: 'Orochimaru Jakkojin · Serpente do Dia Fechado',
-            description:
-                'Katana articulada de aço escuro · Aetherion Dourada Estágio II · Corte 1d10 + 4.',
-        },
-        breathingIcon: '/icons/breathing/resp-chamas.webp',
-        techHeading: 'Respirações & Formas Conhecidas · NR 2',
-        techniques: [
-            {
-                meta: 'NR 1 · 5 PDR',
-                name: '1ª Forma · Mar de Fogo',
-                description:
-                    'Avanço linear em arco ascendente com lâmina flamejante. Causa dano da arma + 1d8 Flamejante.',
-            },
-            {
-                meta: 'NR 2 · 8 PDR',
-                name: '2ª Forma · Sol Nascente',
-                description:
-                    'Corte circular que apara projéteis e aplica Queimadura em acerto crítico.',
-            },
-            {
-                meta: 'Origem · Nv. 6',
-                name: 'Iaidō: O Golpe do Desembainhar',
-                description:
-                    '1×/combate no primeiro turno com a espada embainhada: +2 no Acerto e maximiza o dado base da arma.',
-            },
-        ],
-        inventoryMeta: 'Peso: 9.7 / 60 kg · 140 Moedas de Honra',
-        inventory: [
-            {
-                name: 'Orochimaru Jakkojin',
-                category: 'Armas',
-                qty: 1,
-                weight: '4.0 kg',
-                note: 'Equipada · Aetherion Dourada',
-            },
-            {
-                name: 'Uniforme da Corporação',
-                category: 'Equipamentos',
-                qty: 1,
-                weight: '2.0 kg',
-                note: 'Proteção contra cortes leves',
-            },
-            {
-                name: 'Bandagens de Campo',
-                category: 'Consumíveis',
-                qty: 5,
-                weight: '0.5 kg',
-                note: 'Estanca Sangramento',
-            },
-            {
-                name: 'Flor de Glicínia',
-                category: 'Materiais',
-                qty: 6,
-                weight: '0.6 kg',
-                note: '+50% dano em Onis',
-            },
-            {
-                name: 'Minério Escarlate',
-                category: 'Materiais',
-                qty: 4,
-                weight: '2.0 kg',
-                note: 'Forja de Estágio Aetherion',
-            },
-        ],
-        checklist: [
-            {
-                id: 'c1',
-                text: 'Investigar os vestígios deixados na névoa da Sessão 06',
-                done: true,
-            },
-            {
-                id: 'c2',
-                text: 'Descobrir o significado do símbolo gravado no portão',
-                done: false,
-            },
-            {
-                id: 'c3',
-                text: 'Repor bandagens e glicínia antes da próxima missão',
-                done: false,
-            },
-        ],
-        diary: [
-            {
-                id: 'd1',
-                date: 'Sessão 06 · 23/12/2026',
-                title: 'O Nome que a Névoa Não Apaga',
-                body: 'Entramos no distrito sob neblina fechada. O cheiro de ferro velho veio antes de qualquer silhueta.',
-            },
-        ],
-    },
-    {
-        id: 'kurogane',
-        track: 'oni',
-        name: 'Kurogane',
-        level: 8,
-        playerLevel: 4,
-        badge: 'Oni · Lua Inferior VI',
-        kicker: 'Doze Kizuki · Lua Inferior Seis',
-        hanja: '鬼',
-        quote: '“O sangue lembra o que o sol tenta apagar.”',
-        portrait: '/banners/oni-classes/oni-cls-09.webp',
-        meta: [
-            ['Origem Oni', 'Vampiro de Linhagem (d20 #20)'],
-            ['Classe Oni', 'Titan · Rank C'],
-            ['Fraquezas', 'Sol, Glicínia e Nichirin'],
-        ],
-        vitals: { pdv: [118, 134], energy: [52, 68], folego: [6, 6] },
-        attributes: [
-            ['VIT', 6, '#dc2626'],
-            ['FOR', 6, '#f59e0b'],
-            ['DEX', 4, '#3b82f6'],
-            ['INT', 2, '#eab308'],
-            ['SAB', 3, '#94a3b8'],
-            ['CAR', 4, '#a855f7'],
-            ['FDV', 5, '#14b8a6'],
-        ],
-        weapon: {
-            icon: '/icons/weapons/weal-and-woe.webp',
-            name: 'Weal and Woe · Lanças Gêmeas de Obsidiana',
-            description: 'Lanças gêmeas sombrias forjadas para combate de impacto e alcance médio.',
-        },
-        breathingIcon: '/icons/breathing/resp-sangue.webp',
-        techHeading: 'Kekkijutsus & Evolução Oni · PDK',
-        techniques: [
-            {
-                meta: 'Kekkijutsu · 7 PDK',
-                name: 'Lágrimas da Fênix',
-                description:
-                    'Força teste de FDV (CD 10 + CAR + SAB); em falha, aplica Amedrontado por 3 turnos.',
-            },
-            {
-                meta: 'Titan · 2 PDK',
-                name: 'Carregar (Nv. 5)',
-                description: 'Investida em linha reta de 7 + DEX + FOR metros com impacto brutal.',
-            },
-            {
-                meta: 'Kekkijutsu · 17 PDK',
-                name: 'Rikudō Rin’ne',
-                description:
-                    'Viagem astral pelos Seis Reinos; Restrição de Movimento por 5 turnos e Amedrontado por 2 turnos ao sair.',
-            },
-        ],
-        inventoryMeta: 'Peso: 6.5 / 80 kg · Relíquias Sombrias',
-        inventory: [
-            {
-                name: 'Weal and Woe',
-                category: 'Armas',
-                qty: 1,
-                weight: '4.5 kg',
-                note: 'Lanças Gêmeas equipadas',
-            },
-            {
-                name: 'Manto de Obsidiana',
-                category: 'Equipamentos',
-                qty: 1,
-                weight: '1.5 kg',
-                note: 'Oculta presença sob névoa noturna',
-            },
-            {
-                name: 'Frasco de Sangue Antigo',
-                category: 'Consumíveis',
-                qty: 2,
-                weight: '0.5 kg',
-                note: 'Recupera PDK em emergência',
-            },
-        ],
-        checklist: [
-            {
-                id: 'o1',
-                text: 'Mapear as rotas de patrulha da Corporação no Distrito Leste',
-                done: true,
-            },
-            {
-                id: 'o2',
-                text: 'Evitar confronto direto antes do pôr do sol',
-                done: false,
-            },
-        ],
-        diary: [
-            {
-                id: 'od1',
-                date: 'Anotação Privada · 20/12/2026',
-                title: 'Sinais na Neblina',
-                body: 'Senti o cheiro de aço Nichirin recente perto do santuário. Um dos Caçadores carrega sangue raro.',
-            },
-        ],
-    },
-];
+import type {
+    PlayerInventoryItem,
+    PlayerSheetRecord,
+} from '../../utils/playerSheetsStore';
 
 const INV_CATEGORIES = ['Todos', 'Armas', 'Equipamentos', 'Consumíveis', 'Materiais'] as const;
 type InvCategoryFilter = (typeof INV_CATEGORIES)[number];
 type SheetTabId = 'ficha' | 'inventario' | 'diario';
 
 interface PlayerSheetViewProps {
+    sheets: PlayerSheetRecord[];
+    onChangeSheets: (updater: (prev: PlayerSheetRecord[]) => PlayerSheetRecord[]) => void;
+    initialSheetId?: string | null;
     discordUserLabel?: string | null;
     onConnectDiscord?: () => void;
 }
 
-export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSheetViewProps) {
-    const [sheets, setSheets] = useState<PlayerSheetRecord[]>(() =>
-        loadFromStorage<PlayerSheetRecord[]>(STORAGE_KEY, INITIAL_SHEETS)
+export function PlayerSheetView({
+    sheets,
+    onChangeSheets,
+    initialSheetId,
+    discordUserLabel,
+    onConnectDiscord,
+}: PlayerSheetViewProps) {
+    const [activeSheetId, setActiveSheetId] = useState<string>(
+        initialSheetId ?? sheets[0]?.id ?? 'jong-un'
     );
-    const [activeSheetId, setActiveSheetId] = useState<string>(sheets[0]?.id ?? 'jong-un');
     const [activeTab, setActiveTab] = useState<SheetTabId>('ficha');
     const [invFilter, setInvFilter] = useState<InvCategoryFilter>('Todos');
 
@@ -316,8 +47,10 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
     const [diaryBody, setDiaryBody] = useState('');
 
     useEffect(() => {
-        saveToStorage(STORAGE_KEY, sheets);
-    }, [sheets]);
+        if (initialSheetId && sheets.some((s) => s.id === initialSheetId)) {
+            setActiveSheetId(initialSheetId);
+        }
+    }, [initialSheetId, sheets]);
 
     // Pré-carrega os retratos e ícones para troca sem flicker.
     useEffect(() => {
@@ -336,20 +69,59 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
         [sheets, activeSheetId]
     );
 
-    if (!current) return null;
+    if (!current) {
+        return (
+            <div className="editorial-frame p-8 text-center space-y-2">
+                <p className="font-display text-lg text-[#F1E8DD]">
+                    Nenhuma ficha atribuída a esta conta ainda.
+                </p>
+                <p className="text-xs text-[#9CA3B4]">
+                    O Mestre pode cadastrar e vincular sua ficha na aba Configurações do Mestre.
+                </p>
+            </div>
+        );
+    }
 
     const isOni = current.track === 'oni';
+    const perms = current.permissions;
     const filteredInv =
         invFilter === 'Todos'
             ? current.inventory
             : current.inventory.filter((item) => item.category === invFilter);
 
     const updateCurrent = (updater: (sheet: PlayerSheetRecord) => PlayerSheetRecord) => {
-        setSheets((prev) => prev.map((s) => (s.id === current.id ? updater(s) : s)));
+        onChangeSheets((prev) => prev.map((s) => (s.id === current.id ? updater(s) : s)));
+    };
+
+    const adjustVital = (vitalKey: 'pdv' | 'energy' | 'folego', delta: number) => {
+        if (!perms.allowEditSheet) return;
+        updateCurrent((s) => {
+            const [cur, max] = s.vitals[vitalKey];
+            const next = Math.max(0, Math.min(max, cur + delta));
+            return {
+                ...s,
+                vitals: {
+                    ...s.vitals,
+                    [vitalKey]: [next, max],
+                },
+            };
+        });
+    };
+
+    const adjustAttribute = (attrIdx: number, delta: number) => {
+        if (!perms.allowEditSheet) return;
+        updateCurrent((s) => ({
+            ...s,
+            attributes: s.attributes.map((tuple, idx): [string, number, string] =>
+                idx === attrIdx
+                    ? [tuple[0], Math.max(0, Math.min(20, tuple[1] + delta)), tuple[2]]
+                    : tuple
+            ),
+        }));
     };
 
     const handleAddTechnique = () => {
-        if (!techName.trim() || !techDesc.trim()) return;
+        if (!perms.allowEditTechniques || !techName.trim() || !techDesc.trim()) return;
         updateCurrent((s) => ({
             ...s,
             techniques: [
@@ -368,7 +140,7 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
     };
 
     const handleAddItem = () => {
-        if (!itemName.trim()) return;
+        if (!perms.allowEditInventory || !itemName.trim()) return;
         updateCurrent((s) => ({
             ...s,
             inventory: [
@@ -390,7 +162,7 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
     };
 
     const handleAddDiary = () => {
-        if (!diaryTitle.trim() || !diaryBody.trim()) return;
+        if (!perms.allowEditDiary || !diaryTitle.trim() || !diaryBody.trim()) return;
         updateCurrent((s) => ({
             ...s,
             diary: [
@@ -408,6 +180,7 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
     };
 
     const toggleCheck = (id: string) => {
+        if (!perms.allowEditDiary) return;
         updateCurrent((s) => ({
             ...s,
             checklist: s.checklist.map((item) =>
@@ -418,7 +191,7 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
 
     return (
         <div className="space-y-6">
-            {/* Faixa de seleção de fichas atribuídas pelo Mestre */}
+            {/* Faixa de seleção de fichas atribuídas pelo Mestre + Código Único */}
             <div className="editorial-frame px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div
                     className="flex flex-wrap items-center gap-2"
@@ -436,6 +209,8 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
                                 onClick={() => {
                                     setActiveSheetId(s.id);
                                     setInvFilter('Todos');
+                                    setTechFormOpen(false);
+                                    setInvFormOpen(false);
                                 }}
                                 className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xs border text-xs font-medium transition-colors ${
                                     selected
@@ -452,9 +227,31 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
                     })}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9CA3B4]">
-                        Fichas gerenciadas pelo Mestre
+                <div className="flex flex-wrap items-center gap-2.5">
+                    <span
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border border-[#C69C4D]/40 bg-[#C69C4D]/10 font-mono text-[10px] uppercase tracking-wider text-[#C69C4D]"
+                        title="Código alfanumérico único da conta no banco de dados"
+                    >
+                        <KeyRound className="size-3" aria-hidden="true" />
+                        <span>{current.accountCode}</span>
+                    </span>
+                    <span
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border font-mono text-[10px] uppercase tracking-wider ${
+                            perms.allowEditSheet
+                                ? 'border-[#10B981]/50 bg-[#064E3B]/25 text-[#34D399]'
+                                : 'border-[#263046] bg-chapter-black text-[#9CA3B4]'
+                        }`}
+                    >
+                        {perms.allowEditSheet ? (
+                            <Unlock className="size-3" aria-hidden="true" />
+                        ) : (
+                            <Lock className="size-3" aria-hidden="true" />
+                        )}
+                        <span>
+                            {perms.allowEditSheet
+                                ? 'Edição liberada pelo Mestre'
+                                : 'Ficha travada pelo Mestre'}
+                        </span>
                     </span>
                     {!discordUserLabel && onConnectDiscord && (
                         <button
@@ -490,9 +287,11 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
                             <span className="dojang-seal w-10 h-10 text-lg shrink-0">
                                 {current.hanja}
                             </span>
-                            <p className="text-xs italic text-[#F1E8DD] leading-snug">
-                                {current.quote}
-                            </p>
+                            {current.quote && (
+                                <p className="text-xs italic text-[#F1E8DD] leading-snug">
+                                    {current.quote}
+                                </p>
+                            )}
                         </div>
                     </div>
                 </aside>
@@ -536,71 +335,75 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
 
                         {/* Barras PDV / PDR-PDK / Fôlego */}
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                            <div className="editorial-frame p-3.5">
-                                <div className="flex items-baseline justify-between mb-2">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9CA3B4]">
-                                        PDV · Vida
-                                    </span>
-                                    <span className="font-mono text-sm font-bold tabular-nums text-[#ECEAE4]">
-                                        {current.vitals.pdv[0]} / {current.vitals.pdv[1]}
-                                    </span>
-                                </div>
-                                <div className="h-1.5 rounded-xs bg-[#141824] overflow-hidden">
-                                    <div
-                                        className="h-full bg-linear-to-r from-[#991B1B] to-[#DC2626]"
-                                        style={{
-                                            width: `${(current.vitals.pdv[0] / current.vitals.pdv[1]) * 100}%`,
-                                        }}
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="editorial-frame p-3.5">
-                                <div className="flex items-baseline justify-between mb-2">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9CA3B4]">
-                                        {isOni ? 'PDK · Fluxo Demoníaco' : 'PDR · Respiração'}
-                                    </span>
-                                    <span className="font-mono text-sm font-bold tabular-nums text-[#ECEAE4]">
-                                        {current.vitals.energy[0]} / {current.vitals.energy[1]}
-                                    </span>
-                                </div>
-                                <div className="h-1.5 rounded-xs bg-[#141824] overflow-hidden">
-                                    <div
-                                        className={
-                                            isOni
-                                                ? 'h-full bg-linear-to-r from-[#6D28D9] to-[#C026D3]'
-                                                : 'h-full bg-linear-to-r from-[#0284C7] to-[#38BDF8]'
-                                        }
-                                        style={{
-                                            width: `${(current.vitals.energy[0] / current.vitals.energy[1]) * 100}%`,
-                                        }}
-                                    />
-                                </div>
-                            </div>
-
-                            <div className="editorial-frame p-3.5">
-                                <div className="flex items-baseline justify-between mb-2">
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9CA3B4]">
-                                        Fôlego
-                                    </span>
-                                    <span className="font-mono text-sm font-bold tabular-nums text-[#ECEAE4]">
-                                        {current.vitals.folego[0]} / {current.vitals.folego[1]}
-                                    </span>
-                                </div>
-                                <div className="h-1.5 rounded-xs bg-[#141824] overflow-hidden">
-                                    <div
-                                        className="h-full bg-linear-to-r from-[#A16207] to-[#C69C4D]"
-                                        style={{
-                                            width: `${(current.vitals.folego[0] / current.vitals.folego[1]) * 100}%`,
-                                        }}
-                                    />
-                                </div>
-                            </div>
+                            {(
+                                [
+                                    [
+                                        'pdv',
+                                        'PDV · Vida',
+                                        'from-[#991B1B] to-[#DC2626]',
+                                    ],
+                                    [
+                                        'energy',
+                                        isOni ? 'PDK · Fluxo Demoníaco' : 'PDR · Respiração',
+                                        isOni
+                                            ? 'from-[#6D28D9] to-[#C026D3]'
+                                            : 'from-[#0284C7] to-[#38BDF8]',
+                                    ],
+                                    [
+                                        'folego',
+                                        'Fôlego',
+                                        'from-[#A16207] to-[#C69C4D]',
+                                    ],
+                                ] as const
+                            ).map(([vitalKey, label, gradient]) => {
+                                const [cur, max] = current.vitals[vitalKey];
+                                const pct = max > 0 ? Math.min(100, (cur / max) * 100) : 0;
+                                return (
+                                    <div key={vitalKey} className="editorial-frame p-3.5">
+                                        <div className="flex items-center justify-between gap-2 mb-2">
+                                            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9CA3B4]">
+                                                {label}
+                                            </span>
+                                            <div className="flex items-center gap-1.5">
+                                                {perms.allowEditSheet && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => adjustVital(vitalKey, -1)}
+                                                        aria-label={`Diminuir ${label}`}
+                                                        className="w-5 h-5 inline-flex items-center justify-center rounded-xs border border-[#263046] bg-chapter-black text-[#CBD5E1] hover:border-[#C69C4D]"
+                                                    >
+                                                        <Minus className="size-3" />
+                                                    </button>
+                                                )}
+                                                <span className="font-mono text-sm font-bold tabular-nums text-[#ECEAE4]">
+                                                    {cur} / {max}
+                                                </span>
+                                                {perms.allowEditSheet && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => adjustVital(vitalKey, 1)}
+                                                        aria-label={`Aumentar ${label}`}
+                                                        className="w-5 h-5 inline-flex items-center justify-center rounded-xs border border-[#263046] bg-chapter-black text-[#CBD5E1] hover:border-[#C69C4D]"
+                                                    >
+                                                        <Plus className="size-3" />
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
+                                        <div className="h-1.5 rounded-xs bg-[#141824] overflow-hidden">
+                                            <div
+                                                className={`h-full bg-linear-to-r ${gradient}`}
+                                                style={{ width: `${pct}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
 
                         {/* 7 Atributos */}
                         <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
-                            {current.attributes.map(([key, val, color]) => (
+                            {current.attributes.map(([key, val, color], idx) => (
                                 <div
                                     key={key}
                                     className="rounded-xs bg-[#0A0D14]/90 border border-[#1E2434] p-2.5 text-center"
@@ -612,6 +415,26 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
                                     <strong className="block font-display text-xl font-bold text-[#F1E8DD] mt-0.5 tabular-nums">
                                         {val}
                                     </strong>
+                                    {perms.allowEditSheet && (
+                                        <div className="mt-1.5 flex items-center justify-center gap-1">
+                                            <button
+                                                type="button"
+                                                onClick={() => adjustAttribute(idx, -1)}
+                                                aria-label={`Diminuir ${key}`}
+                                                className="w-5 h-5 inline-flex items-center justify-center rounded-xs border border-[#263046] bg-chapter-black text-[#CBD5E1] hover:border-[#C69C4D]"
+                                            >
+                                                <Minus className="size-2.5" />
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => adjustAttribute(idx, 1)}
+                                                aria-label={`Aumentar ${key}`}
+                                                className="w-5 h-5 inline-flex items-center justify-center rounded-xs border border-[#263046] bg-chapter-black text-[#CBD5E1] hover:border-[#C69C4D]"
+                                            >
+                                                <Plus className="size-2.5" />
+                                            </button>
+                                        </div>
+                                    )}
                                 </div>
                             ))}
                         </div>
@@ -695,20 +518,27 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
                                             {current.techHeading}
                                         </p>
                                     </div>
-                                    <button
-                                        type="button"
-                                        onClick={() => setTechFormOpen((v) => !v)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-[#C69C4D]/55 bg-[#C69C4D]/10 hover:bg-[#7F1D1D]/30 hover:border-[#DC2626] font-mono text-[11px] uppercase tracking-wider text-[#C69C4D] hover:text-[#ECEAE4] transition-colors"
-                                    >
-                                        <Plus
-                                            className="w-3.5 h-3.5"
-                                            aria-hidden="true"
-                                        />
-                                        Adicionar Forma / Técnica
-                                    </button>
+                                    {perms.allowEditTechniques ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => setTechFormOpen((v) => !v)}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-[#C69C4D]/55 bg-[#C69C4D]/10 hover:bg-[#7F1D1D]/30 hover:border-[#DC2626] font-mono text-[11px] uppercase tracking-wider text-[#C69C4D] hover:text-[#ECEAE4] transition-colors"
+                                        >
+                                            <Plus
+                                                className="w-3.5 h-3.5"
+                                                aria-hidden="true"
+                                            />
+                                            Adicionar Forma / Técnica
+                                        </button>
+                                    ) : (
+                                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4]">
+                                            <Lock className="size-3" aria-hidden="true" />
+                                            Bloqueado pelo Mestre
+                                        </span>
+                                    )}
                                 </div>
 
-                                {techFormOpen && (
+                                {techFormOpen && perms.allowEditTechniques && (
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xs bg-chapter-black border border-[#C69C4D]/40">
                                         <input
                                             type="text"
@@ -750,24 +580,30 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
                                 )}
 
                                 <div className="divide-y divide-[#1E2434]/80">
-                                    {current.techniques.map((tech, idx) => (
-                                        <div
-                                            key={`${tech.name}-${idx}`}
-                                            className="py-3.5 first:pt-1 last:pb-0 grid grid-cols-1 sm:grid-cols-[150px_minmax(0,1fr)] gap-1.5 sm:gap-4"
-                                        >
-                                            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C69C4D] pt-0.5">
-                                                {tech.meta}
-                                            </span>
-                                            <div>
-                                                <h4 className="font-display text-base font-bold text-[#F1E8DD]">
-                                                    {tech.name}
-                                                </h4>
-                                                <p className="text-xs sm:text-sm text-[#9CA3B4] mt-1 leading-relaxed">
-                                                    {tech.description}
-                                                </p>
+                                    {current.techniques.length > 0 ? (
+                                        current.techniques.map((tech, idx) => (
+                                            <div
+                                                key={`${tech.name}-${idx}`}
+                                                className="py-3.5 first:pt-1 last:pb-0 grid grid-cols-1 sm:grid-cols-[150px_minmax(0,1fr)] gap-1.5 sm:gap-4"
+                                            >
+                                                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#C69C4D] pt-0.5">
+                                                    {tech.meta}
+                                                </span>
+                                                <div>
+                                                    <h4 className="font-display text-base font-bold text-[#F1E8DD]">
+                                                        {tech.name}
+                                                    </h4>
+                                                    <p className="text-xs sm:text-sm text-[#9CA3B4] mt-1 leading-relaxed">
+                                                        {tech.description}
+                                                    </p>
+                                                </div>
                                             </div>
-                                        </div>
-                                    ))}
+                                        ))
+                                    ) : (
+                                        <p className="py-4 text-xs text-[#9CA3B4]">
+                                            Nenhuma forma ou técnica registrada nesta ficha.
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                         </div>
@@ -798,21 +634,28 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
                                     <span className="font-mono text-xs text-[#C69C4D]">
                                         {current.inventoryMeta}
                                     </span>
-                                    <button
-                                        type="button"
-                                        onClick={() => setInvFormOpen((v) => !v)}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-[#C69C4D]/55 bg-[#C69C4D]/10 hover:bg-[#7F1D1D]/30 hover:border-[#DC2626] font-mono text-[11px] uppercase tracking-wider text-[#C69C4D] hover:text-[#ECEAE4] transition-colors"
-                                    >
-                                        <Plus
-                                            className="w-3.5 h-3.5"
-                                            aria-hidden="true"
-                                        />
-                                        Adicionar Item
-                                    </button>
+                                    {perms.allowEditInventory ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => setInvFormOpen((v) => !v)}
+                                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-[#C69C4D]/55 bg-[#C69C4D]/10 hover:bg-[#7F1D1D]/30 hover:border-[#DC2626] font-mono text-[11px] uppercase tracking-wider text-[#C69C4D] hover:text-[#ECEAE4] transition-colors"
+                                        >
+                                            <Plus
+                                                className="w-3.5 h-3.5"
+                                                aria-hidden="true"
+                                            />
+                                            Adicionar Item
+                                        </button>
+                                    ) : (
+                                        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4]">
+                                            <Lock className="size-3" aria-hidden="true" />
+                                            Bloqueado pelo Mestre
+                                        </span>
+                                    )}
                                 </div>
                             </div>
 
-                            {invFormOpen && (
+                            {invFormOpen && perms.allowEditInventory && (
                                 <div className="editorial-frame p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <input
                                         type="text"
@@ -924,59 +767,73 @@ export function PlayerSheetView({ discordUserLabel, onConnectDiscord }: PlayerSh
                     {/* ABA 3: DIÁRIO EDITÁVEL */}
                     {activeTab === 'diario' && (
                         <div className="space-y-5">
-                            <div className="editorial-frame p-5 space-y-3">
-                                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C69C4D]">
-                                    Nova Entrada no Diário · Privado (Você e o Mestre)
-                                </p>
-                                <input
-                                    type="text"
-                                    value={diaryTitle}
-                                    onChange={(e) => setDiaryTitle(e.target.value)}
-                                    placeholder="Título da anotação (ex.: Sessão 07 · Pistas no santuário)"
-                                    className="w-full bg-chapter-black border border-[#1E2434] rounded-xs px-3 py-2 text-sm text-[#ECEAE4]"
-                                />
-                                <textarea
-                                    value={diaryBody}
-                                    onChange={(e) => setDiaryBody(e.target.value)}
-                                    placeholder="Escreva aqui o diário do personagem, juramentos, pistas ou anotações pessoais..."
-                                    className="w-full min-h-28 bg-chapter-black border border-[#1E2434] rounded-xs px-3 py-2 text-sm text-[#ECEAE4] leading-relaxed"
-                                />
-                                <div className="flex justify-end">
-                                    <button
-                                        type="button"
-                                        onClick={handleAddDiary}
-                                        className="px-4 py-2 rounded-xs bg-[#B91C1C] hover:bg-[#DC2626] font-mono text-[11px] font-bold uppercase tracking-wider text-[#ECEAE4] transition-colors"
-                                    >
-                                        Salvar Entrada
-                                    </button>
+                            {perms.allowEditDiary ? (
+                                <div className="editorial-frame p-5 space-y-3">
+                                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C69C4D]">
+                                        Nova Entrada no Diário · Privado (Você e o Mestre)
+                                    </p>
+                                    <input
+                                        type="text"
+                                        value={diaryTitle}
+                                        onChange={(e) => setDiaryTitle(e.target.value)}
+                                        placeholder="Título da anotação (ex.: Sessão 07 · Pistas no santuário)"
+                                        className="w-full bg-chapter-black border border-[#1E2434] rounded-xs px-3 py-2 text-sm text-[#ECEAE4]"
+                                    />
+                                    <textarea
+                                        value={diaryBody}
+                                        onChange={(e) => setDiaryBody(e.target.value)}
+                                        placeholder="Escreva aqui o diário do personagem, juramentos, pistas ou anotações pessoais..."
+                                        className="w-full min-h-28 bg-chapter-black border border-[#1E2434] rounded-xs px-3 py-2 text-sm text-[#ECEAE4] leading-relaxed"
+                                    />
+                                    <div className="flex justify-end">
+                                        <button
+                                            type="button"
+                                            onClick={handleAddDiary}
+                                            className="px-4 py-2 rounded-xs bg-[#B91C1C] hover:bg-[#DC2626] font-mono text-[11px] font-bold uppercase tracking-wider text-[#ECEAE4] transition-colors"
+                                        >
+                                            Salvar Entrada
+                                        </button>
+                                    </div>
                                 </div>
-                            </div>
+                            ) : (
+                                <div className="editorial-frame px-4 py-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#9CA3B4]">
+                                    <Lock className="size-3.5" aria-hidden="true" />
+                                    <span>Edição do Diário bloqueada pelo Mestre</span>
+                                </div>
+                            )}
 
                             <div className="editorial-frame p-5 space-y-2">
                                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C69C4D] mb-2">
                                     Checklist de Pistas
                                 </p>
                                 <div className="divide-y divide-[#1E2434]/70">
-                                    {current.checklist.map((item) => (
-                                        <label
-                                            key={item.id}
-                                            className="flex items-center gap-3 py-2.5 text-sm text-[#CBD5E1] cursor-pointer"
-                                        >
-                                            <input
-                                                type="checkbox"
-                                                checked={item.done}
-                                                onChange={() => toggleCheck(item.id)}
-                                                className="accent-[#DC2626]"
-                                            />
-                                            <span
-                                                className={
-                                                    item.done ? 'line-through text-[#9CA3B4]' : ''
-                                                }
+                                    {current.checklist.length > 0 ? (
+                                        current.checklist.map((item) => (
+                                            <label
+                                                key={item.id}
+                                                className="flex items-center gap-3 py-2.5 text-sm text-[#CBD5E1] cursor-pointer"
                                             >
-                                                {item.text}
-                                            </span>
-                                        </label>
-                                    ))}
+                                                <input
+                                                    type="checkbox"
+                                                    checked={item.done}
+                                                    disabled={!perms.allowEditDiary}
+                                                    onChange={() => toggleCheck(item.id)}
+                                                    className="accent-[#DC2626]"
+                                                />
+                                                <span
+                                                    className={
+                                                        item.done ? 'line-through text-[#9CA3B4]' : ''
+                                                    }
+                                                >
+                                                    {item.text}
+                                                </span>
+                                            </label>
+                                        ))
+                                    ) : (
+                                        <p className="py-2 text-xs text-[#9CA3B4]">
+                                            Nenhum objetivo cadastrado.
+                                        </p>
+                                    )}
                                 </div>
                             </div>
 
