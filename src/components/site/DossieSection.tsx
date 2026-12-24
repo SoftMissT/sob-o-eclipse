@@ -48,7 +48,7 @@ export function DossieSection({ modules, onOpenChapter }: DossieSectionProps) {
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
                 {/* Hero Banner 16:9 Oficial da Campanha (sem listras / sem distorção) */}
-                <div className="relative overflow-hidden rounded-xs border border-[#F1E8DD]/15 bg-chapter-black shadow-2xl">
+                <div className="relative overflow-hidden rounded-xs border border-chapter-bone/15 bg-chapter-black shadow-2xl">
                     <div className="relative w-full aspect-video">
                         <img
                             src={`${base}foundry/capa/capa-01.webp`}
@@ -66,7 +66,7 @@ export function DossieSection({ modules, onOpenChapter }: DossieSectionProps) {
                                 <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C69C4D]">
                                     Arco I · Retorno Sombrio · Sessão Atual: 07
                                 </p>
-                                <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#F1E8DD] leading-tight">
+                                <h2 className="font-display text-2xl sm:text-4xl font-bold text-chapter-bone leading-tight">
                                     A caça aos Onis atravessa as ruas da Coreia do Sul contemporânea.
                                 </h2>
                             </div>
@@ -100,7 +100,7 @@ export function DossieSection({ modules, onOpenChapter }: DossieSectionProps) {
                                             aria-hidden="true"
                                         />
                                     </div>
-                                    <h3 className="font-display text-xl font-bold text-[#F1E8DD]">
+                                    <h3 className="font-display text-xl font-bold text-chapter-bone">
                                         {item.title}
                                     </h3>
                                     <p className="text-sm text-[#9CA3B4] leading-relaxed">

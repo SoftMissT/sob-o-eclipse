@@ -1,9 +1,6 @@
 import { KeyRound, Lock, Minus, Plus, Unlock } from 'lucide-react';
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
-import type {
-    PlayerInventoryItem,
-    PlayerSheetRecord,
-} from '../../utils/playerSheetsStore';
+import type { PlayerInventoryItem, PlayerSheetRecord } from '../../utils/playerSheetsStore';
 
 const INV_CATEGORIES = ['Todos', 'Armas', 'Equipamentos', 'Consumíveis', 'Materiais'] as const;
 type InvCategoryFilter = (typeof INV_CATEGORIES)[number];
@@ -72,7 +69,7 @@ export function PlayerSheetView({
     if (!current) {
         return (
             <div className="editorial-frame p-8 text-center space-y-2">
-                <p className="font-display text-lg text-[#F1E8DD]">
+                <p className="font-display text-lg text-chapter-bone">
                     Nenhuma ficha atribuída a esta conta ainda.
                 </p>
                 <p className="text-xs text-[#9CA3B4]">
@@ -232,7 +229,10 @@ export function PlayerSheetView({
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs border border-[#C69C4D]/40 bg-[#C69C4D]/10 font-mono text-[10px] uppercase tracking-wider text-[#C69C4D]"
                         title="Código alfanumérico único da conta no banco de dados"
                     >
-                        <KeyRound className="size-3" aria-hidden="true" />
+                        <KeyRound
+                            className="size-3"
+                            aria-hidden="true"
+                        />
                         <span>{current.accountCode}</span>
                     </span>
                     <span
@@ -243,9 +243,15 @@ export function PlayerSheetView({
                         }`}
                     >
                         {perms.allowEditSheet ? (
-                            <Unlock className="size-3" aria-hidden="true" />
+                            <Unlock
+                                className="size-3"
+                                aria-hidden="true"
+                            />
                         ) : (
-                            <Lock className="size-3" aria-hidden="true" />
+                            <Lock
+                                className="size-3"
+                                aria-hidden="true"
+                            />
                         )}
                         <span>
                             {perms.allowEditSheet
@@ -267,8 +273,8 @@ export function PlayerSheetView({
 
             {/* Grid principal: Retrato 9:16 Sticky à esquerda + Conteúdo amplo à direita */}
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(260px,340px)_minmax(0,1fr)] gap-7 xl:gap-10 items-start">
-                <aside className="lg:sticky lg:top-24 max-w-[340px] w-full mx-auto lg:mx-0">
-                    <div className="relative w-full aspect-9/16 rounded-sm overflow-hidden border border-[#F1E8DD]/15 bg-[#141118] shadow-2xl">
+                <aside className="lg:sticky lg:top-24 max-w-85 w-full mx-auto lg:mx-0">
+                    <div className="relative w-full aspect-9/16 rounded-sm overflow-hidden border border-chapter-bone/15 bg-chapter-paper shadow-2xl">
                         <img
                             src={current.portrait}
                             alt={`Retrato 9:16 de ${current.name}`}
@@ -288,7 +294,7 @@ export function PlayerSheetView({
                                 {current.hanja}
                             </span>
                             {current.quote && (
-                                <p className="text-xs italic text-[#F1E8DD] leading-snug">
+                                <p className="text-xs italic text-chapter-bone leading-snug">
                                     {current.quote}
                                 </p>
                             )}
@@ -303,7 +309,7 @@ export function PlayerSheetView({
                             {current.kicker}
                         </p>
                         <div className="flex flex-wrap items-baseline justify-between gap-3">
-                            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F1E8DD]">
+                            <h2 className="font-display text-3xl sm:text-4xl font-bold text-chapter-bone">
                                 {current.name}
                             </h2>
                             <div className="flex flex-wrap items-center gap-2.5">
@@ -315,7 +321,7 @@ export function PlayerSheetView({
                                 </span>
                                 <span className="px-3 py-1.5 rounded-xs border border-[#1E2434] bg-[#0A0D14]/90 font-mono text-[11px] uppercase tracking-wider text-[#B4BAC8]">
                                     Nível da Ficha{' '}
-                                    <strong className="font-display text-base text-[#F1E8DD] ml-1 tabular-nums">
+                                    <strong className="font-display text-base text-chapter-bone ml-1 tabular-nums">
                                         {String(current.level).padStart(2, '0')}
                                     </strong>
                                 </span>
@@ -337,11 +343,7 @@ export function PlayerSheetView({
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                             {(
                                 [
-                                    [
-                                        'pdv',
-                                        'PDV · Vida',
-                                        'from-[#991B1B] to-[#DC2626]',
-                                    ],
+                                    ['pdv', 'PDV · Vida', 'from-[#991B1B] to-[#DC2626]'],
                                     [
                                         'energy',
                                         isOni ? 'PDK · Fluxo Demoníaco' : 'PDR · Respiração',
@@ -349,17 +351,16 @@ export function PlayerSheetView({
                                             ? 'from-[#6D28D9] to-[#C026D3]'
                                             : 'from-[#0284C7] to-[#38BDF8]',
                                     ],
-                                    [
-                                        'folego',
-                                        'Fôlego',
-                                        'from-[#A16207] to-[#C69C4D]',
-                                    ],
+                                    ['folego', 'Fôlego', 'from-[#A16207] to-[#C69C4D]'],
                                 ] as const
                             ).map(([vitalKey, label, gradient]) => {
                                 const [cur, max] = current.vitals[vitalKey];
                                 const pct = max > 0 ? Math.min(100, (cur / max) * 100) : 0;
                                 return (
-                                    <div key={vitalKey} className="editorial-frame p-3.5">
+                                    <div
+                                        key={vitalKey}
+                                        className="editorial-frame p-3.5"
+                                    >
                                         <div className="flex items-center justify-between gap-2 mb-2">
                                             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9CA3B4]">
                                                 {label}
@@ -412,7 +413,7 @@ export function PlayerSheetView({
                                     <span className="block font-mono text-[10px] tracking-[0.14em] text-[#9CA3B4]">
                                         {key}
                                     </span>
-                                    <strong className="block font-display text-xl font-bold text-[#F1E8DD] mt-0.5 tabular-nums">
+                                    <strong className="block font-display text-xl font-bold text-chapter-bone mt-0.5 tabular-nums">
                                         {val}
                                     </strong>
                                     {perms.allowEditSheet && (
@@ -491,13 +492,13 @@ export function PlayerSheetView({
                                 <img
                                     src={current.weapon.icon}
                                     alt={current.weapon.name}
-                                    className="w-28 h-28 object-contain rounded-sm border border-[#F1E8DD]/15 bg-chapter-black p-1.5"
+                                    className="w-28 h-28 object-contain rounded-sm border border-chapter-bone/15 bg-chapter-black p-1.5"
                                 />
                                 <div>
                                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C69C4D] mb-1">
                                         Arma Equipada
                                     </p>
-                                    <h3 className="font-display text-lg font-bold text-[#F1E8DD]">
+                                    <h3 className="font-display text-lg font-bold text-chapter-bone">
                                         {current.weapon.name}
                                     </h3>
                                     <p className="text-xs sm:text-sm text-[#CBD5E1] mt-1 leading-relaxed">
@@ -512,7 +513,7 @@ export function PlayerSheetView({
                                         <img
                                             src={current.breathingIcon}
                                             alt={current.techHeading}
-                                            className="w-12 h-12 object-contain rounded-sm border border-[#F1E8DD]/15 bg-chapter-black"
+                                            className="w-12 h-12 object-contain rounded-sm border border-chapter-bone/15 bg-chapter-black"
                                         />
                                         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#C69C4D]">
                                             {current.techHeading}
@@ -532,7 +533,10 @@ export function PlayerSheetView({
                                         </button>
                                     ) : (
                                         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4]">
-                                            <Lock className="size-3" aria-hidden="true" />
+                                            <Lock
+                                                className="size-3"
+                                                aria-hidden="true"
+                                            />
                                             Bloqueado pelo Mestre
                                         </span>
                                     )}
@@ -590,7 +594,7 @@ export function PlayerSheetView({
                                                     {tech.meta}
                                                 </span>
                                                 <div>
-                                                    <h4 className="font-display text-base font-bold text-[#F1E8DD]">
+                                                    <h4 className="font-display text-base font-bold text-chapter-bone">
                                                         {tech.name}
                                                     </h4>
                                                     <p className="text-xs sm:text-sm text-[#9CA3B4] mt-1 leading-relaxed">
@@ -648,7 +652,10 @@ export function PlayerSheetView({
                                         </button>
                                     ) : (
                                         <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#9CA3B4]">
-                                            <Lock className="size-3" aria-hidden="true" />
+                                            <Lock
+                                                className="size-3"
+                                                aria-hidden="true"
+                                            />
                                             Bloqueado pelo Mestre
                                         </span>
                                     )}
@@ -797,7 +804,10 @@ export function PlayerSheetView({
                                 </div>
                             ) : (
                                 <div className="editorial-frame px-4 py-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#9CA3B4]">
-                                    <Lock className="size-3.5" aria-hidden="true" />
+                                    <Lock
+                                        className="size-3.5"
+                                        aria-hidden="true"
+                                    />
                                     <span>Edição do Diário bloqueada pelo Mestre</span>
                                 </div>
                             )}
@@ -822,7 +832,9 @@ export function PlayerSheetView({
                                                 />
                                                 <span
                                                     className={
-                                                        item.done ? 'line-through text-[#9CA3B4]' : ''
+                                                        item.done
+                                                            ? 'line-through text-[#9CA3B4]'
+                                                            : ''
                                                     }
                                                 >
                                                     {item.text}
@@ -847,7 +859,7 @@ export function PlayerSheetView({
                                             <span>{entry.date}</span>
                                             <span>Privado</span>
                                         </div>
-                                        <h3 className="font-display text-lg font-bold text-[#F1E8DD] mt-1.5">
+                                        <h3 className="font-display text-lg font-bold text-chapter-bone mt-1.5">
                                             {entry.title}
                                         </h3>
                                         <p className="text-sm text-[#CBD5E1] mt-2 leading-relaxed whitespace-pre-wrap">

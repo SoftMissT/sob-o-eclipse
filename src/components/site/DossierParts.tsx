@@ -24,7 +24,7 @@ export function MediaSlot({ ratio, caption, src, alt }: MediaSlotProps) {
         return (
             <figure className="media-slot-figure">
                 <div
-                    className="relative w-full overflow-hidden rounded-xs border border-[#F1E8DD]/15 bg-chapter-black shadow-2xl"
+                    className="relative w-full overflow-hidden rounded-xs border border-chapter-bone/15 bg-chapter-black shadow-2xl"
                     style={{ aspectRatio: ratio }}
                 >
                     <img

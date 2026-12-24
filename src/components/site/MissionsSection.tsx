@@ -140,7 +140,7 @@ export function MissionsSection() {
                                     </div>
 
                                     <div className="space-y-2">
-                                        <h2 className="font-display text-xl sm:text-2xl font-bold text-[#F1E8DD]">
+                                        <h2 className="font-display text-xl sm:text-2xl font-bold text-chapter-bone">
                                             {mission.title}
                                         </h2>
                                         <p className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#9CA3B4]">
@@ -190,7 +190,7 @@ export function MissionsSection() {
                             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#C69C4D]">
                                 Guia de Recompensas · Moedas de Honra (MH)
                             </p>
-                            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#F1E8DD]">
+                            <h2 className="font-display text-2xl sm:text-3xl font-bold text-chapter-bone">
                                 Salário da Corporação por Classe de Missão
                             </h2>
                             <p className="text-sm text-[#9CA3B4] max-w-3xl">
